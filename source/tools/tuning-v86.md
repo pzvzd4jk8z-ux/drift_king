@@ -1,0 +1,19 @@
+# Drift King V86 — workshop and tuning
+## Mechanical system
+Stage 0 / 1 / 1+ / 2 / 2+ / 3 are game-defined coherent recipes, not universal real-world tuner standards. Every card has a computed power estimate, actual package price, installed state and list of required hardware. The underlying engine simulation preserves stock handling unless a setting is changed, with different power curves, spool response, supporting-system capacity, mass and bounded heat soak. Naturally aspirated recipes stay NA; optional turbo or centrifugal/mechanical compressor conversions are mutually exclusive. Rotary porting and reinforced seals are distinct from piston engines; an RX-7 uses the stock sequential twin arrangement, upgraded twins or a single turbo in the upgraded engine bay. JZA80 hybrid supports the stock fuel/charge cooler within this game's capacity model; RX-7 needs stronger cooling. Brakes, suspension, drift-compound tires and existing gearing/differential/weight/steering settings change physics, not only UI. 
+- Factory AE86 4A-GE 16V, approximately 123 simulated hp; old 20V is a separate swap. Previous owners retain their 20V and get the correct factory engine in the inventory.
+- Separate active style/chassis/motor setups per vehicle and per installed engine type. New engine parts are purchased by engine family. Old paid parts migrate without recharging, active legacy builds receive necessary supporting components, and old motors remain in the inventory. Style previews do not write temporary choices into saves.
+- Examples of modeled power, not dyno claims: S15 238 / 263 / 270 / 295 / 354 / 538 hp; RX-7 318 / 346 / 356 / 384 / 450 / 652; AE86 123 / 127 / 132 / 145 / 158 / 173. 
+## Styling
+OEM+, Touge, D1 Circuit, Night Run coherent bodywork combinations: first click fits/preview, second click buys only missing components. Existing separately adjustable arches, sills, wing, diffuser, camber and colors remain. 3 additional physical wheel-spoke designs, 3 new livery masks, 3 new paint finishes (actual paint-only roughness/clearcoat/metalness), additional palette, caliper colors, 2 extra neon colors. Engine bay upgrades show actual cooler, ECU and other hardware; new compressor geometry is separate from turbos. Stage and bodywork cards do not change gameplay HUD, resolution, traffic, foliage or map boundaries.
+## Verification
+- 528 stage configurations across eight chassis and ten engine types, all monotonic; exact dependencies, single-conversion and supercharger mutually exclusive, no double billing, separate car state, stock engine migration/inventory, previous paid parts, free preview rollback verified using actual production code.
+- Native geometry renders of three new wheel types and two SR20 configurations. Eight actual GLB shaders receive new finish/livery uniforms; all eight optical damage and kit regressions passed. Existing 240Hz drift, exhaust, loading and V85 performance tests passed.
+- Browser QA used an isolated copy of the real menu markup/styles and production tuning functions with garage rendering stubbed, verified Stage 2+ purchase, styling selection, and naturally aspirated path after switching vehicles. Native rendering is not a live Safari/WebGL test. Actual mobile FPS and final paint appearance on the phone are unverified.
+## References used
+Toyota original 4A-GE 16V / AE86: https://global.toyota/en/newsroom/toyota/36254910.html
+Honda centrifugal supercharger alternative: https://vortechsuperchargers.com/products/scienceofspeed-honda-s2000-stage-1-supercharger-systems
+RX-7 FD single turbo: https://www.greddy.com/products/turbine-kit-fd3s-t78-33d-11540032
+JZA80 supporting hardware example: https://www.greddy.com/products/turbo-kit-jza80-td06sh-25g-10cm-act-11510033
+Fuel system capacity and E85: https://support.haltech.com/portal/en/kb/articles/bosch-injectors
+Turbo/charge air cooler: https://www.garrettmotion.com/racing-and-performance/powermax-direct-fit-performance-products/

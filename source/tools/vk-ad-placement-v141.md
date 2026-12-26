@@ -1,0 +1,5 @@
+# V141 VK reward button
+
+Move the single rewarded-ad button from Settings into the garage header, beside the current balance, showing the actual configured reward (¥5 000). It is only mounted in VK mode and hidden together with the garage/balance in a race. Default standalone game navigation and HUD are unchanged. Existing VK saving status stays in Settings; V140 ad request and payout behavior remains unchanged. The explicit test flag `?vk=1` may show a disabled button when the real bridge cannot be loaded.
+
+Responsive flex layout and compact portrait title, with a 44px-high touch target. Tested actual CSS and DOM in Chrome in an isolated header fixture at 844×390, 667×375, 568×320, 375×812 and 320×640, including balance ¥9 999 999: no navigation, title or wallet overlap; click reaches the mocked handler. The full game in cloud Chrome cannot start WebGL, so no real VK/iOS ad or in-game GPU check. `node tests/vk-ad-placement-v141.cjs` and V140 cloud/ads mock regression pass. Build archive reproduced with the V140 packaging script; nothing pushed to the user's GitHub.

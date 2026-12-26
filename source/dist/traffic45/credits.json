@@ -1,0 +1,172 @@
+[
+  {
+    "key": "prius",
+    "title": "Toyota Prius",
+    "author": "bumbeishvili",
+    "author_url": "https://sketchfab.com/bumbeishvili",
+    "model_url": "https://sketchfab.com/3d-models/2009331e9eae41a2bf9e52454b746c64",
+    "license": "CC BY 4.0",
+    "dataset_url": "https://huggingface.co/datasets/allenai/objaverse/resolve/main/glbs/000-000/2009331e9eae41a2bf9e52454b746c64.glb"
+  },
+  {
+    "key": "swift",
+    "title": "Suzuki Swift",
+    "author": "Casacade Models",
+    "author_url": "https://sketchfab.com/CasacadeOperations",
+    "model_url": "https://sketchfab.com/3d-models/218c3c0c6afd4d0eb343bd50d8868fd0",
+    "license": "CC BY 4.0",
+    "dataset_url": "https://huggingface.co/datasets/allenai/objaverse/resolve/main/glbs/000-007/218c3c0c6afd4d0eb343bd50d8868fd0.glb"
+  },
+  {
+    "key": "civic",
+    "title": "Honda civic",
+    "author": "Aldios",
+    "author_url": "https://sketchfab.com/Aldios",
+    "model_url": "https://sketchfab.com/3d-models/ff844e296f214e709c0d0691d031c68b",
+    "license": "CC BY 4.0",
+    "dataset_url": "https://huggingface.co/datasets/allenai/objaverse/resolve/main/glbs/000-093/ff844e296f214e709c0d0691d031c68b.glb"
+  },
+  {
+    "key": "corolla",
+    "title": "TOYOTA COROLLA 90",
+    "author": "kmbawuazo",
+    "author_url": "https://sketchfab.com/kmbawuazo",
+    "model_url": "https://sketchfab.com/3d-models/6699e40b2cab442f9557e19c7d2ea5f6",
+    "license": "CC BY 4.0",
+    "dataset_url": "https://huggingface.co/datasets/allenai/objaverse/resolve/main/glbs/000-064/6699e40b2cab442f9557e19c7d2ea5f6.glb"
+  },
+  {
+    "key": "hilux",
+    "title": "Toyota Hilux",
+    "author": "David_Holiday",
+    "author_url": "https://sketchfab.com/David_Holiday",
+    "model_url": "https://sketchfab.com/3d-models/417915f419f945c8a424b2a7943eb25a",
+    "license": "CC BY 4.0",
+    "dataset_url": "https://huggingface.co/datasets/allenai/objaverse/resolve/main/glbs/000-009/417915f419f945c8a424b2a7943eb25a.glb"
+  },
+  {
+    "key": "hiace",
+    "title": "Toyota Hiace 1982",
+    "author": "Raed Almaharmah",
+    "author_url": "https://sketchfab.com/raedalmaharmah6",
+    "model_url": "https://sketchfab.com/3d-models/bb0b919780374dc2b190af711e3201d7",
+    "license": "CC BY 4.0",
+    "dataset_url": "https://huggingface.co/datasets/allenai/objaverse/resolve/main/glbs/000-158/bb0b919780374dc2b190af711e3201d7.glb"
+  },
+  {
+    "key": "jimnyja",
+    "title": "SUZUKI Jimny JA11",
+    "author": "higan69",
+    "author_url": "https://sketchfab.com/higan69",
+    "model_url": "https://sketchfab.com/3d-models/9f53946a57484cee9da85dc6694cbca5",
+    "license": "CC BY 4.0",
+    "dataset_url": "https://huggingface.co/datasets/allenai/objaverse/resolve/main/glbs/000-144/9f53946a57484cee9da85dc6694cbca5.glb"
+  },
+  {
+    "key": "subaru",
+    "title": "Day 102: Subaru DL 4WD",
+    "author": "alexdelker",
+    "author_url": "https://sketchfab.com/alexdelker",
+    "model_url": "https://sketchfab.com/3d-models/96baa2683f3b4d0591b92633defb4e82",
+    "license": "CC BY 4.0",
+    "dataset_url": "https://huggingface.co/datasets/allenai/objaverse/resolve/main/glbs/000-042/96baa2683f3b4d0591b92633defb4e82.glb"
+  },
+  {
+    "key": "isuzu2",
+    "title": "Isuzu",
+    "author": "Qqs_Ch",
+    "author_url": "https://sketchfab.com/Qqs_Ch",
+    "model_url": "https://sketchfab.com/3d-models/58234153e62847afb25640e9e2b7ab8c",
+    "license": "CC BY 4.0",
+    "dataset_url": "https://huggingface.co/datasets/allenai/objaverse/resolve/main/glbs/000-036/58234153e62847afb25640e9e2b7ab8c.glb"
+  },
+  {
+    "key": "isuzu",
+    "title": "Isuzu FFR",
+    "author": "mekanismo",
+    "author_url": "https://sketchfab.com/mekanismo",
+    "model_url": "https://sketchfab.com/3d-models/29931659dfe84909a226a625cf5a8f75",
+    "license": "CC BY 4.0",
+    "dataset_url": "https://huggingface.co/datasets/allenai/objaverse/resolve/main/glbs/000-112/29931659dfe84909a226a625cf5a8f75.glb",
+    "v169_restored_source_sha256": "7a3f4e314a8a20efaf86bff010f9853b15546888d7768be5225f16094b91bf88"
+  },
+  {
+    "key": "rosa",
+    "title": "Mitsubishi Fuso Rosa",
+    "author": "Raed Almaharmah",
+    "author_url": "https://sketchfab.com/raedalmaharmah6",
+    "model_url": "https://sketchfab.com/3d-models/5c095be867aa4660ada952ec6c503408",
+    "license": "CC BY 4.0",
+    "dataset_url": "https://huggingface.co/datasets/allenai/objaverse/resolve/main/glbs/000-074/5c095be867aa4660ada952ec6c503408.glb"
+  },
+  {
+    "key": "scania",
+    "title": "Scania truck",
+    "author": "PAndras",
+    "author_url": "https://sketchfab.com/PusztaiAndras",
+    "model_url": "https://sketchfab.com/3d-models/59889032d0ad457c81d7e058c79eedf8",
+    "license": "CC BY 4.0",
+    "dataset_url": "https://huggingface.co/datasets/allenai/objaverse/resolve/main/glbs/000-011/59889032d0ad457c81d7e058c79eedf8.glb"
+  },
+  {
+    "key": "trailer",
+    "title": "Truck Trailer",
+    "author": "cmitche1",
+    "author_url": "https://sketchfab.com/cmitche1",
+    "model_url": "https://sketchfab.com/3d-models/cd9a5677626f4b648a4a3b1e0d9ca5b9",
+    "license": "CC BY 4.0",
+    "dataset_url": "https://huggingface.co/datasets/allenai/objaverse/resolve/main/glbs/000-140/cd9a5677626f4b648a4a3b1e0d9ca5b9.glb"
+  },
+  {
+    "key": "vfr",
+    "title": "Honda VFR 400",
+    "author": "ROY",
+    "author_url": "https://sketchfab.com/roy.gearloft.in",
+    "model_url": "https://sketchfab.com/3d-models/2c5b7dfb22e94b3cbdd6abcba9aea222",
+    "license": "CC BY 4.0",
+    "dataset_url": "https://huggingface.co/datasets/allenai/objaverse/resolve/main/glbs/000-147/2c5b7dfb22e94b3cbdd6abcba9aea222.glb"
+  },
+  {
+    "key": "p930-shell148",
+    "title": "FREE 1975 Porsche 911 (930) Turbo",
+    "author": "Lionsharp Studios",
+    "author_url": "https://sketchfab.com/lionsharp",
+    "model_url": "https://sketchfab.com/3d-models/free-1975-porsche-911-930-turbo-8568d9d14a994b9cae59499f0dbed21e",
+    "license": "CC BY 4.0",
+    "dataset_url": "https://github.com/SafetImamovic/oxide/blob/HEAD/crates/examples/auto/resources/free_1975_porsche_911_930_turbo.glb",
+    "modifications": "Baked body coordinate geometry and independent panels; modified materials and Yoshida aero, sport cabin, wheels and mechanical integration."
+  },
+  {
+    "key": "prius-v167",
+    "title": "Toyota Prius (CARLA)",
+    "author": "CARLA Team / Computer Vision Center, Universitat Autònoma de Barcelona",
+    "author_url": "https://github.com/carla-simulator/carla",
+    "model_url": "https://carla.readthedocs.io/en/0.9.16/catalogue_vehicles/",
+    "license": "CC BY 4.0",
+    "dataset_url": "https://huggingface.co/datasets/mehmetkeremturkcan/valdrada/resolve/main/Content/models/carla/Carla/Static/Car/4Wheeled/Toyota_Prius/SK_Toyota_Prius.glb",
+    "sha256": "66fc0e0c9068efd3c4782ebca65342e2c2cd7941787edef335b1f9ea6706bc3e",
+    "modifications": "Scaled, remapped materials, integrated game wheels and adapted for traffic damage. Redistribution by Valdrada."
+  },
+  {
+    "key": "rosa-v167",
+    "title": "Mitsubishi Fuso Rosa (CARLA)",
+    "author": "CARLA Team / Computer Vision Center, Universitat Autònoma de Barcelona",
+    "author_url": "https://github.com/carla-simulator/carla",
+    "model_url": "https://carla.readthedocs.io/en/0.9.16/catalogue_vehicles/",
+    "license": "CC BY 4.0",
+    "dataset_url": "https://huggingface.co/datasets/mehmetkeremturkcan/valdrada/resolve/main/Content/models/carla/Carla/Static/Bus/Mitsubishi_FusoRosa/SK_Mitsubishi_FusoRosa.glb",
+    "sha256": "719e21cb01edc03b12478350b6fba4853c958ebaabef84692a9d09088cb40628",
+    "modifications": "Scaled, remapped materials, integrated game wheels and adapted for traffic damage. Redistribution by Valdrada."
+  },
+  {
+    "key": "corolla-v167",
+    "title": "Toyota Corolla Modelo 90",
+    "author": "kmbawuazo",
+    "author_url": "https://sketchfab.com/kmbawuazo",
+    "model_url": "https://sketchfab.com/3d-models/toyota-corolla-modelo-90-8fe23dd4bf8542b49c3a574b33e377c3",
+    "license": "CC BY 4.0",
+    "dataset_url": "https://huggingface.co/datasets/allenai/objaverse/resolve/main/glbs/000-113/8fe23dd4bf8542b49c3a574b33e377c3.glb",
+    "sha256": "f3856089bbb16b003c8c3035dc5241d11aaf31b565747ee2f24987bd508a50ab",
+    "modifications": "Scaled, original wheel assemblies replaced and materials adapted, optimized for distant camera."
+  }
+]

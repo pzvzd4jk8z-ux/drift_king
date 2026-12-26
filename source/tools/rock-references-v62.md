@@ -1,0 +1,15 @@
+# V62 — actual rock surface geometry, not a stretched rock picture
+
+References inspected at road level:
+- [Irohazaka photographed road cut](https://drive-2020.com/Kanto/Tochigi/No208.html): steep dark-gray bank, angular weathered face into the mountain rather than an even green mound.
+- [Autumn ascent at Irohazaka](https://tama-cy.hateblo.jp/entry/2014/10/04/231841): exposed gray cliff and vegetation at the crown.
+- [MLIT report on Irohazaka slope](https://www.ktr.mlit.go.jp/ktr_content/content/000090452.pdf): erosion and exposed joint planes.
+- [Geology of nearby Kegon Gorge andesite cliffs](https://www.ktr.mlit.go.jp/ktr_content/content/000001119.pdf). The fictional game road is not a literal scan of a particular Japanese cliff.
+
+Real source geometry and photos, CC0:
+- [Mountainside](https://polyhaven.com/a/mountainside), Dario Barresi (photography) / Rico Cilliers (processing). Downloaded the public 1K glTF, binary, diffuse, AO/rough/metal, and OpenGL normal from the Poly Haven CDN. Cropped five distinct cliff panels and three narrow joint-cover panels from the photogrammetric triangle mesh; decimated with Blender, preserved original UVs and actual surface shape. Plane-adjusted only to orient the rock cut upright; real surface residual relief retained up to 2.05 m along the road. Neutral gray/brown grading guided by the references, subtle actual lichen color retained.
+- [Rock Moss Set 01](https://polyhaven.com/a/rock_moss_set_01), Kless Gyzen. Six independent actual meshes replace the generated icosahedrons, decimated to 86 triangles per boulder; original diffuse/normal UVs retained.
+- Recess support uses the V56/V57 CC0 mossy-rock image neutralized only inside deep joints; no continuous rounded stone surface as foreground. Real scan joint-cover fragments conceal seams, leaf-litter soil cap joins the crest to terrain, small rooted vegetation clusters use the existing shader.
+- tools/rock-scans-v62.py regenerates cropped/optimized packed source data and calibrated scan textures from public original GLTF, BIN and 1K JPGs. Replace the ROCK_SCAN62 constant in the game with the JSON output; retain the license and attribution.
+
+V62 actual scene stats: 54 main rock panels, 48 narrow scan-fragment joints, 34,142 scan triangles along ~456 m of cut, 1,404 recessed support and 1,404 soil-cap triangles, 544 small foliage triangles. No GPU displacement or added render passes; spatial batching and frustum culling. Estimated visible rock geometry 13,445 triangles mean and 31,887 maximum across 652 forward/back camera poses; 21 maximum draw calls for scans and supports combined. Minimum nearest road-edge clearance ~1.04 m at all tested vertices near road height. Guardrail, asphalt and physical terrain are unchanged. Static geometry never swaps or rotates. Rock textures preloaded before driving. V61 trees/wind/camera/HUD preserved. Native preview 30 samples of actual mesh geometry at the same camera across V61 and V62; verified no GL errors. Native lighting approximate; not real iPhone FPS.

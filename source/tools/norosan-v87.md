@@ -1,0 +1,11 @@
+# Norosan Speed Park (V87)
+
+References:
+- Kure city historical bulletin, page 3: https://www.city.kure.lg.jp/uploaded/attachment/11911.pdf (1969 opening, closure 1974, 300 m straight, control tower, stands).
+- Official Kure tourism cherry blossom information: https://kure-trip.jp/events/11 and https://www.city.kure.lg.jp/soshiki/67/m000233.html (Mt Noro cherry varieties and spring avenues).
+- Historic January 1975 GSI aerial, period Auto Technic map and variant diagrams collected at https://soramame-race-circuit.blogspot.com/2019/08/blog-post_12.html (GSI specification 863219). Short clockwise course independently traced and scaled to 1.38 km; 15 m road width, 33 m modeled height range, max grade 15.6%. Modeled route is an artistic reconstruction of an intact driving course, not a survey of today's remains.
+- https://www.naito-park.net/fan/genji/kaijyo/NORO/index8.html (historical account of layout and facilities). https://haikyo.info/s/15011.html (2023 condition of remains, cracks and abandoned restaurant).
+
+Visual treatment is hypothetical spring restoration of the road with flowers from the surrounding region: not a claim that the real abandoned track is covered with cherry trees. Textured aged asphalt, weathered shoulder, original layout's hairpins and grade, low barriers, empty facilities, varied trees, meadow, cherry petal scatter. Low-detail trees are permanent world-space geometry, not camera billboards. No image taken from these sources is redistributed inside the game. The road texture was authored deterministically using tools/norosan-road-v87.js, baked once to avoid the mobile CPU generating millions of pixels on loading. Detail and draw cost bounded by the fixed spatial tiles; GPU wind uses existing shader and tiny uniform. Mobile arena bloom disabled like Touge without changing game resolution. Existing tune data, three other routes, HUD camera/pedal placement unchanged. Tilt controls and deviceorientation permission requests removed.
+
+Verification: tests/norosan-v87.cjs covers track length, elevation, non-adjacent separation, nearest projections and both rail sides; native preview driver (MAP=arena) checks road terrain separation and 5 clipping zones. Native rendered screenshots are of the actual exported mesh, with approximate lighting, not a live Safari test. Real iPhone GPU frame rate remains unmeasured.

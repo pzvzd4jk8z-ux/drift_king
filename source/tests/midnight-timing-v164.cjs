@@ -1,0 +1,11 @@
+const fs=require('fs'),vm=require('vm'),assert=require('assert');const s=fs.readFileSync('dist/index.html','utf8'),mod=fs.readFileSync('tools/midnight146-module.js','utf8');assert(s.includes(mod));const pure=s.slice(s.indexOf('/*PURE-START*/'),s.indexOf('/*PURE-END*/')),types=s.slice(s.indexOf('function trafficTypes43()'),s.indexOf('// Per-asset axle positions, measured'));
+const api=vm.runInNewContext(pure+types+mod+`\nlet traffic,tutorial143=false,QS=new URLSearchParams('midnight=test'),VK={on:false},save={midnight146:true},audio={whoosh(){}};function midnightUnlock146(){};({Track,TRACKS,mnPlan146,mnTick146,mnPoint146,mnMap152,mnWrap146,mnMakeCar146,MN146_PROFILES,TrafficSim,bind(t){traffic=t}})`,{console,URLSearchParams,Math});
+const t=new api.Track(api.TRACKS.wangan),m=api.mnPlan146(t),fleet=new api.TrafficSim(t,{n:0,no:0});m.ready=true;api.bind(fleet);let ss=2400;
+function tick(vv,advance=true){if(advance)ss=api.mnWrap146(ss+vv/60,t.len);const p=api.mnPoint146(t,ss,0),q=t.query(p.x,p.z,-1,{});fleet.near.length=0;api.mnTick146(t,{x:p.x,z:p.z,vx:vv*q.tx,vz:vv*q.tz,speed:vv,d:{L:4.5,W:1.75},h:p.h},q,1/60)}
+for(let i=0;i<60*30;i++)tick(0);assert.equal(m.waiting,0);assert.equal(m.cars.length,0);
+for(let i=0;i<60*10;i++)tick(30);assert.equal(m.cars.length,0);assert(m.waiting>9.9);
+for(let i=0;i<60*3&&!m.cars.length;i++)tick(30);assert.equal(m.cars.length,4);
+// Runtime API with replay flag and already unlocked save must show and require full 75s.
+m.phase='follow';m.follow=74.96;m.cars.forEach(c=>c.passed=true);m.exitBase=null;ss=api.mnWrap146(m.cars[0].s-35,t.len);tick(30,false);assert.equal(m.phase,'follow');assert(m.follow>74.96&&m.follow<75);
+const labels=[],ctx=new Proxy({fillText:t=>labels.push(String(t)),arc(){}},{get:(o,k)=>k in o?o[k]:(()=>{}),set:(o,k,v)=>(o[k]=v,true)});api.mnMap152(ctx,t,2,0,m.cars[0].x,m.cars[0].z,53,false);assert(labels.some(s=>s.includes('/75 С')),labels.join('|'));
+for(let i=0;i<12&&m.phase==='follow';i++){ss=api.mnWrap146(m.cars[0].s-35,t.len);tick(30,false)}assert.equal(m.phase,'exit');assert.equal(m.follow,75);console.log('Replay flag preserves unlocked progress; stationary 30s + moving 10s no spawn; normal wait ~11s; real HUD and qualification 75s PASS');

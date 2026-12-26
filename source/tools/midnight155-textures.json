@@ -1,0 +1,61 @@
+{
+  "rx7": {
+    "source": "models/rx7.glb",
+    "size": 1384380,
+    "images": {
+      "0": {
+        "file": "midnight155-textures/rx7-0.jpg",
+        "offset": 1196856,
+        "size": 187523
+      }
+    }
+  },
+  "supra": {
+    "source": "models/supra.glb",
+    "size": 1629740,
+    "images": {
+      "0": {
+        "file": "midnight155-textures/supra-0.jpg",
+        "offset": 1440884,
+        "size": 188856
+      }
+    }
+  },
+  "r34": {
+    "source": "models/r34.glb",
+    "size": 1363404,
+    "images": {
+      "0": {
+        "file": "midnight155-textures/r34-0.jpg",
+        "offset": 1177836,
+        "size": 185568
+      }
+    }
+  },
+  "p930": {
+    "source": "models/p930-shell148.glb",
+    "size": 8684184,
+    "images": {
+      "0": {
+        "file": "midnight155-textures/p930-0.png",
+        "offset": 44084,
+        "size": 800294
+      },
+      "2": {
+        "file": "midnight155-textures/p930-2.png",
+        "offset": 1367212,
+        "size": 967472
+      },
+      "4": {
+        "file": "midnight155-textures/p930-4.png",
+        "offset": 2337128,
+        "size": 546115
+      },
+      "5": {
+        "file": "midnight155-textures/p930-5.png",
+        "offset": 2883244,
+        "size": 782212
+      }
+    }
+  }
+}

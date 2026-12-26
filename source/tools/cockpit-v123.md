@@ -1,0 +1,5 @@
+# V123 — dashboard cowl and live mirrors
+- The upper dashboard is one continuous curved deck, fitted to the measured lower edge of each car's windshield, with separate demister slits and a thin seal. The old AP1 spike patches and overlapping front strip are removed. Original rear shelf treatments remain separate.
+- Original side-mirror contours remain model-specific; the lens and rim atlas is supersampled and smoothed. The interior mirror now uses the same live rear view system.
+- A single 416 × 144 rear scene capture serves all three mirrors, with individual optical projection and depth reprojection between captures when WebGL2 is available. The capture repositions/scales the actual sky temporarily to prevent far-plane clipping; all restored afterward. Reflection probe work is paused in the cockpit to avoid competition. Main image resolution unchanged. Near-field perspective is approximated by a shared view rather than three independent render passes.
+- All eight source GLBs passed cockpit geometry checks; camera gesture, mirror scheduling, loading and replay tests passed. Native previews are not an iPhone frame-rate measurement.

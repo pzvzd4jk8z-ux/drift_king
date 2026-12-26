@@ -1,0 +1,10 @@
+const fs=require('fs'),vm=require('vm'),assert=require('assert'),path=require('path');const root=path.resolve(__dirname,'../dist'),THREE=require(root+'/vendor/three.min.js');const s=fs.readFileSync(root+'/index.html','utf8');const take=(a,b)=>s.slice(s.indexOf(a),s.indexOf(b,s.indexOf(a)+a.length));
+const camera=take('function updateCamera(dt)','// ---------- игровой цикл ----------');
+const crypto=require('crypto');const h=crypto.createHash('sha256').update(camera).digest('hex');
+assert(!camera.includes('hudChaseFrame56')&&!s.includes('hudLift56')&&camera.includes('camera.clearViewOffset()'));
+assert.equal(h,'7df067290253ca254a631d4386eeb4cdf8144a3ce8aebd67263c31b6fef5b66f');
+assert(s.includes('width:clamp(108px,min(24vw,36vh),171px)')&&s.includes('width:min(24vw,34.5vh,225px)'));
+console.log('V58 original V55 camera function, exact projection unchanged; tachometer width +50%');
+assert(s.includes('const BOULDERS64=')&&!s.includes('function cliffScans62(')&&!s.includes('function retaining41('));
+assert(s.includes('flex-flow:row nowrap;justify-content:flex-end'));
+console.log('CC0 texture budget, baked relief, square toolbar verified');

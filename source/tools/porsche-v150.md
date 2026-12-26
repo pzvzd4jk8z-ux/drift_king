@@ -1,0 +1,5 @@
+# V150 — 930 cockpit steering and glazing
+
+- Period 350 mm three-spoke leather sport wheel, 30 mm grip and 39 mm dish; drilled aluminium spokes, inset horn button and concentric column. Driver eye remains unchanged. One rotating assembly, with live angle; tested through ±4.8 rad and 9 ray-verified through-holes. Proportions: [MOMO Prototipo](https://momo.com/en-gb/product/street-eu/steering-wheels-street-eu/prototipo/).
+- Fitted source pane geometry unchanged. Clear cool-tinted glazing with 17–26% angle-dependent outside opacity; clearer from the cabin. Reduced clearcoat and compressed HDR reflections remove pale wash-out while retaining reflections and fracture shading.
+- Six actual prepared panes retain exact position, normal and index buffers; all six full expanded Three r147 PBR fragment shaders compile in native GLES3. Integrated build and damage/repair, mirrors, oil and read-only preview tests pass. Native wheel renders approximate lighting; actual iPhone Safari visuals/FPS still need player verification.

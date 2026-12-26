@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Drift King · Mid Night</title>
+<link rel="preload" href="vendor/three.min.js" as="script">
+<script defer src="vendor/three.min.js"></script><script defer src="midnight-view155.js?v=172"></script>
+<style>
+*{box-sizing:border-box}html,body{height:100%;margin:0;overscroll-behavior:none;overflow:hidden;background:#202129;color:#f6edf9;font:15px Arial,sans-serif;touch-action:none}
+body{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+header,footer{background:#171020;padding:10px max(12px,env(safe-area-inset-right)) 10px max(12px,env(safe-area-inset-left))}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:calc(10px + env(safe-area-inset-top));border-bottom:1px solid #6b3f78}
+h1{font-size:clamp(17px,2.5vw,25px);margin:0;letter-spacing:.03em}p{font-size:12px;line-height:1.35;margin:5px 0 0;color:#d0bbd8}
+main{position:relative;min-height:0}canvas{display:block;width:100%;height:100%;touch-action:none}
+#stage155{position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:20px;pointer-events:none;color:#eadcf4;font-size:15px;font-weight:600;background:#20212966}
+#stage155[hidden]{display:none}
+footer{padding-bottom:calc(10px + env(safe-area-inset-bottom));border-top:1px solid #6b3f78}
+nav,.actions{display:flex;gap:6px;flex-wrap:wrap}nav{margin-bottom:8px}
+button,a{min-height:44px;background:#30213f;border:1px solid #744880;border-radius:6px;padding:8px 11px;color:#fff;font:600 13px Arial;text-decoration:none;cursor:pointer;touch-action:manipulation}
+button{flex:1}.actions button{flex:1 1 0;min-width:0;padding-left:4px;padding-right:4px}button[aria-pressed=true]{color:#e2ff88;border-color:#d6ff5e;background:#3b3740}
+a{display:flex;align-items:center;white-space:nowrap}
+@media(max-height:480px) and (orientation:landscape){header{padding-top:5px;padding-bottom:5px}footer{padding-top:5px;padding-bottom:5px}nav{margin-bottom:4px}button{min-height:36px;padding:5px 8px}p.hint{font-size:11px}}
+</style></head>
+<body><header><div><h1 id="crewTitle155">MID NIGHT</h1><p id="crewStatus155" role="status">Загружается 3D-просмотр…</p></div><a id="crewBack155" href="./?v=172">В игру</a></header>
+<main><canvas id="gl155" aria-label="Интерактивная модель автомобиля"></canvas><div id="stage155">Загрузка модели…</div></main>
+<footer><nav aria-label="Автомобили"><button data-crew155="p930" aria-pressed="false">Porsche 930</button><button data-crew155="rx7" aria-pressed="false">RX-7 FD</button><button data-crew155="supra" aria-pressed="false">Supra A80</button><button data-crew155="r34" aria-pressed="false">Skyline R34</button></nav>
+<div class="actions"><button id="crewFront155">Спереди</button><button id="crewRear155">Сзади</button><button id="crewSpin155" aria-pressed="false">Вращение</button><button id="crewLod155" aria-pressed="false">Ближняя LOD</button><button id="crewWheel159" aria-pressed="false">Диски</button><button id="crewNight171" aria-pressed="false">Ночь</button><button id="crewBrake171" aria-pressed="false">Стоп</button></div><p class="hint">Свайп — обзор · щипок — приближение · два касания — сброс. Прогресс не изменяется.</p></footer>
+</body></html>

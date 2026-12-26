@@ -1,0 +1,1017 @@
+{
+  "fleet/ae86.webp": {
+    "bytes": 5946,
+    "kind": "identical",
+    "sha256": "a89b1ebab53a6a521a7f37e3d071043afb25a202534d3a359fb502e51ae4d86e",
+    "source": "fleet/ae86.webp",
+    "sourceBytes": 5946
+  },
+  "fleet/chaser.webp": {
+    "bytes": 7188,
+    "kind": "identical",
+    "sha256": "f8b35e79d8e92aedcf8d9848c15b3a1cf6f385b96cefe21cc944dd3ff9bdab80",
+    "source": "fleet/chaser.webp",
+    "sourceBytes": 7188
+  },
+  "fleet/p930.webp": {
+    "bytes": 24470,
+    "kind": "identical",
+    "sha256": "9536647d9474d0f60235fe37b5a8970fe957d062a4ad8d20a8e463ad94429458",
+    "source": "fleet/p930.webp",
+    "sourceBytes": 24470
+  },
+  "fleet/r34.webp": {
+    "bytes": 7760,
+    "kind": "identical",
+    "sha256": "c0e9c2119fd8fd3d06645ae632f71bf3c5ca4d40302091ac91481bc252e2b591",
+    "source": "fleet/r34.webp",
+    "sourceBytes": 7760
+  },
+  "fleet/rx7.webp": {
+    "bytes": 6404,
+    "kind": "identical",
+    "sha256": "268a17469db4528cfbfb53f86602e94508f234b275630a1bf5600e517f7fd81c",
+    "source": "fleet/rx7.webp",
+    "sourceBytes": 6404
+  },
+  "fleet/s15.webp": {
+    "bytes": 6438,
+    "kind": "identical",
+    "sha256": "a9d07e7e5b924d424e22edeca23b61df9833fbb59c6378b8bc48401e2d33c693",
+    "source": "fleet/s15.webp",
+    "sourceBytes": 6438
+  },
+  "fleet/s2000.webp": {
+    "bytes": 5728,
+    "kind": "identical",
+    "sha256": "078874c58146be4bd02b1f80cc5d8e4ca580bbd6b539396d2f9f597f9a6d9d60",
+    "source": "fleet/s2000.webp",
+    "sourceBytes": 5728
+  },
+  "fleet/supra.webp": {
+    "bytes": 6752,
+    "kind": "identical",
+    "sha256": "d93f461bfab9b9de69f42d0275103e02bfb3e45d8bd5695777d2cdea34defeaa",
+    "source": "fleet/supra.webp",
+    "sourceBytes": 6752
+  },
+  "fleet/sx180.webp": {
+    "bytes": 6442,
+    "kind": "identical",
+    "sha256": "da57332057a393af15757adce2c195195ace114c001cb53bb042131cfcc830e5",
+    "source": "fleet/sx180.webp",
+    "sourceBytes": 6442
+  },
+  "index.html": {
+    "bytes": 1963629,
+    "kind": "packed-mirrors-token-equivalent",
+    "source": "index.html",
+    "sourceBytes": 2729587
+  },
+  "loading77/arena.webp": {
+    "bytes": 157782,
+    "kind": "identical",
+    "sha256": "1c6da5e18d88ce7ff3b42ad906fb6b7f0d55621b79eb508e3e2aff6cc0441477",
+    "source": "loading77/arena.webp",
+    "sourceBytes": 157782
+  },
+  "loading77/garage.webp": {
+    "bytes": 98030,
+    "kind": "identical",
+    "sha256": "d8866f987a064048a08dcf24ae89e942c967c74624b2494bc3a79885f5862dd0",
+    "source": "loading77/garage.webp",
+    "sourceBytes": 98030
+  },
+  "loading77/parking.webp": {
+    "bytes": 37158,
+    "kind": "identical",
+    "sha256": "486f9d461e950877804bdddb179c8a5bb5c5799745c3ab8310daf2422c79ca46",
+    "source": "loading77/parking.webp",
+    "sourceBytes": 37158
+  },
+  "loading77/touge.webp": {
+    "bytes": 294500,
+    "kind": "identical",
+    "sha256": "105831ac44b0294fb05bdaa1d016637802e94c3330878994cbcfd2954a662878",
+    "source": "loading77/touge.webp",
+    "sourceBytes": 294500
+  },
+  "loading77/tutorial.webp": {
+    "bytes": 98648,
+    "kind": "identical",
+    "sha256": "fd9d7e8551f176e3ed5239d27a9afc258bfecc29183cebc0e552e89b0703004b",
+    "source": "loading77/tutorial.webp",
+    "sourceBytes": 98648
+  },
+  "loading77/wangan.webp": {
+    "bytes": 79926,
+    "kind": "identical",
+    "sha256": "7bf481b82d652440137baff87d576fee2127a6f774db5ad54cda81f1d77132c2",
+    "source": "loading77/wangan.webp",
+    "sourceBytes": 79926
+  },
+  "midnight-view155.html": {
+    "bytes": 3545,
+    "kind": "identical",
+    "sha256": "80077c9abca4c641151e27f5dcd83b309ba6a0fefb62a42738e81884329ba3b7",
+    "source": "midnight-view155.html",
+    "sourceBytes": 3545
+  },
+  "midnight-view155.js": {
+    "bytes": 95028,
+    "kind": "identical",
+    "sha256": "9f6c45d2e10defd037b07877be8126dfea385017f99e412e4acf6718e475d6ec",
+    "source": "midnight-view155.js",
+    "sourceBytes": 95028
+  },
+  "midnight153/p930.bin": {
+    "bytes": 3507184,
+    "kind": "npc-binary-exact",
+    "sha256": "bcf7d9f43ba4e37c867be813b3e4bbf2f238dc308aba7c356bf1149cc4b1b1cc",
+    "source": "midnight153/p930.bin",
+    "sourceBytes": 3991896
+  },
+  "midnight153/r34.bin": {
+    "bytes": 2656322,
+    "kind": "npc-binary-exact",
+    "sha256": "efaae7711484503cf1456c3d9099a7facdd607c4171611f4a1aaea01258312e9",
+    "source": "midnight153/r34.bin",
+    "sourceBytes": 2951948
+  },
+  "midnight153/rx7.bin": {
+    "bytes": 2580853,
+    "kind": "npc-binary-exact",
+    "sha256": "aa9668a742794ab7cbaf4d7f68a8ccb346329ebac6c4a435456f508799ac1a38",
+    "source": "midnight153/rx7.bin",
+    "sourceBytes": 2786958
+  },
+  "midnight153/supra.bin": {
+    "bytes": 2418548,
+    "kind": "npc-binary-exact",
+    "sha256": "5f4e1d623d6a6cd792d78d9220a818543784b95a6308de6090a466071ea36a9b",
+    "source": "midnight153/supra.bin",
+    "sourceBytes": 2682974
+  },
+  "midnight155-textures/p930-0.png": {
+    "bytes": 800294,
+    "kind": "identical",
+    "sha256": "430b53f06a843553980f6ffe2d8c228427105294ec7af19ab0ee7a56d6306028",
+    "source": "midnight155-textures/p930-0.png",
+    "sourceBytes": 800294
+  },
+  "midnight155-textures/p930-2.png": {
+    "bytes": 967472,
+    "kind": "identical",
+    "sha256": "1b540f39b550e14677d261216277396786c0b3207e68f0d2cf1759c088321065",
+    "source": "midnight155-textures/p930-2.png",
+    "sourceBytes": 967472
+  },
+  "midnight155-textures/p930-4.png": {
+    "bytes": 546115,
+    "kind": "identical",
+    "sha256": "539c8e27d803a0ba1785059ca18d448782ea460d6d4c606296c3b6f4fb6d9429",
+    "source": "midnight155-textures/p930-4.png",
+    "sourceBytes": 546115
+  },
+  "midnight155-textures/p930-5.png": {
+    "bytes": 782212,
+    "kind": "identical",
+    "sha256": "06646bfb17dfb1e548f1e7d61b9f20bd07e11deed77a56cf8febfdbf42433988",
+    "source": "midnight155-textures/p930-5.png",
+    "sourceBytes": 782212
+  },
+  "midnight155-textures/r34-0.jpg": {
+    "bytes": 185568,
+    "kind": "identical",
+    "sha256": "9c583bc98de2db24476924398cb28c53ca1dca7beb8009058acea772acfd3f33",
+    "source": "midnight155-textures/r34-0.jpg",
+    "sourceBytes": 185568
+  },
+  "midnight155-textures/rx7-0.jpg": {
+    "bytes": 187523,
+    "kind": "identical",
+    "sha256": "3eeaafd1b3e86cd70ae2d1be29bb4bc784984f86c4c59978a28a02c4539944d6",
+    "source": "midnight155-textures/rx7-0.jpg",
+    "sourceBytes": 187523
+  },
+  "midnight155-textures/supra-0.jpg": {
+    "bytes": 188856,
+    "kind": "identical",
+    "sha256": "ea811b278bbf60c14aa46c57f16919858dba42b6219eacf4b5a2ada4c1a7e3a8",
+    "source": "midnight155-textures/supra-0.jpg",
+    "sourceBytes": 188856
+  },
+  "models/ae86.glb": {
+    "bytes": 1092732,
+    "kind": "gzip-exact",
+    "sha256": "1c9ef947e4b777b29d26659afd8bd87126236296d8281c4165a91769a72fcf9d",
+    "source": "models/ae86.glb",
+    "sourceBytes": 1318928
+  },
+  "models/chaser.glb": {
+    "bytes": 1277060,
+    "kind": "gzip-exact",
+    "sha256": "139d84d69291de483ae3b2ee684e8def7e9573671e50fb12f75c8210bbed1ccf",
+    "source": "models/chaser.glb",
+    "sourceBytes": 1548516
+  },
+  "models/p930-shell148.glb": {
+    "bytes": 4374630,
+    "images": {
+      "0": {
+        "file": "midnight155-textures/p930-0.png",
+        "offset": 44084,
+        "size": 800294
+      },
+      "2": {
+        "file": "midnight155-textures/p930-2.png",
+        "offset": 1367212,
+        "size": 967472
+      },
+      "4": {
+        "file": "midnight155-textures/p930-4.png",
+        "offset": 2337128,
+        "size": 546115
+      },
+      "5": {
+        "file": "midnight155-textures/p930-5.png",
+        "offset": 2883244,
+        "size": 782212
+      }
+    },
+    "kind": "split-gzip-exact",
+    "sha256": "7b1490d5d6eac9c4dec325f4affb921f99f8c4f7b67bba282c15b239818916ee",
+    "source": "models/p930-shell148.glb",
+    "sourceBytes": 8684184
+  },
+  "models/r34.glb": {
+    "bytes": 949672,
+    "images": {
+      "0": {
+        "file": "midnight155-textures/r34-0.jpg",
+        "offset": 1177836,
+        "size": 185568
+      }
+    },
+    "kind": "split-gzip-exact",
+    "sha256": "f962be11b2e58927a58769175bfae9a384e64f79802302cc7025a7f7f827b5c9",
+    "source": "models/r34.glb",
+    "sourceBytes": 1363404
+  },
+  "models/rx7-fender160.bin": {
+    "bytes": 282086,
+    "kind": "identical",
+    "sha256": "c84399eae6ad640601e3466f6f380125af2ecdb77a390d2245361f3ea33531c0",
+    "source": "models/rx7-fender160.bin",
+    "sourceBytes": 282086
+  },
+  "models/rx7.glb": {
+    "bytes": 976989,
+    "images": {
+      "0": {
+        "file": "midnight155-textures/rx7-0.jpg",
+        "offset": 1196856,
+        "size": 187523
+      }
+    },
+    "kind": "split-gzip-exact",
+    "sha256": "9d7fea64425974ad4b24f1da3001247a4db05dde7fce305817217ff3427eae1e",
+    "source": "models/rx7.glb",
+    "sourceBytes": 1384380
+  },
+  "models/s15.glb": {
+    "bytes": 866268,
+    "kind": "gzip-exact",
+    "sha256": "835747cfee308e3da544d2d1a0ad37175b3cdc90900a6746353e315457e4fa03",
+    "source": "models/s15.glb",
+    "sourceBytes": 1147176
+  },
+  "models/s2000.glb": {
+    "bytes": 1114242,
+    "kind": "gzip-exact",
+    "sha256": "c11b8e8eac431a02c2b92c6eb6841330e5c30d7a201d373e2d9c3a56ee8960b1",
+    "source": "models/s2000.glb",
+    "sourceBytes": 1323664
+  },
+  "models/supra.glb": {
+    "bytes": 1110215,
+    "images": {
+      "0": {
+        "file": "midnight155-textures/supra-0.jpg",
+        "offset": 1440884,
+        "size": 188856
+      }
+    },
+    "kind": "split-gzip-exact",
+    "sha256": "b8d97f4c08e856b4fb4abc32e33b8b9ae943c3c1f97e844f9fb81612ba8abc82",
+    "source": "models/supra.glb",
+    "sourceBytes": 1629740
+  },
+  "models/sx180.glb": {
+    "bytes": 1180891,
+    "kind": "gzip-exact",
+    "sha256": "e079781385fac7f295c7f30240185d1b220ca9e3ee050b40b00f47565bc462dc",
+    "source": "models/sx180.glb",
+    "sourceBytes": 1445720
+  },
+  "parking66/civic.bin": {
+    "bytes": 61604,
+    "kind": "traffic-binary-exact",
+    "sha256": "b03b8f2db2f8fa97efefa91d8c8853069e6ebc94730b9ab485f23d9e727119fb",
+    "source": "parking66/civic.bin",
+    "sourceBytes": 125080
+  },
+  "parking66/corolla.bin": {
+    "bytes": 61198,
+    "kind": "traffic-binary-exact",
+    "sha256": "77e502cb1ba5ed6f4db3589f19d78326e24747154f9ccca032e07e15da76a4e8",
+    "source": "parking66/corolla.bin",
+    "sourceBytes": 137176
+  },
+  "parking66/jimnyja.bin": {
+    "bytes": 48207,
+    "kind": "traffic-binary-exact",
+    "sha256": "5d0722d7b705b0b7637e781312c3d7ddb58e9d8039f051755ddc9254e6b05721",
+    "source": "parking66/jimnyja.bin",
+    "sourceBytes": 82264
+  },
+  "parking66/prius.bin": {
+    "bytes": 53290,
+    "kind": "traffic-binary-exact",
+    "sha256": "f001481b0b0066e22766b94c4a68326e510f30ab27c2d67b86e10bd0b47701b0",
+    "source": "parking66/prius.bin",
+    "sourceBytes": 98456
+  },
+  "realism134/road-sediment.webp": {
+    "bytes": 363086,
+    "kind": "identical",
+    "sha256": "1efe2ad156a2bb215e664318e7e435b2d39cbc01594ddce9656df848616d5e9c",
+    "source": "realism134/road-sediment.webp",
+    "sourceBytes": 363086
+  },
+  "realism137/bark-albedo.webp": {
+    "bytes": 159852,
+    "kind": "identical",
+    "sha256": "66d4b0217b99537f4433ce2b85fc9b00901463e35acf35800488aeeba8134359",
+    "source": "realism137/bark-albedo.webp",
+    "sourceBytes": 159852
+  },
+  "realism137/bark-relief.webp": {
+    "bytes": 903196,
+    "kind": "identical",
+    "sha256": "391b56825fde76674a6d983b319d7609a2287fc8e22bfdb1b20cb9dde6c3d5c7",
+    "source": "realism137/bark-relief.webp",
+    "sourceBytes": 903196
+  },
+  "realism62/boulder-scan-color.jpg": {
+    "bytes": 71225,
+    "kind": "identical",
+    "sha256": "347725120049c998e3c5d72435f74a7ee8d0e59f433717f834706a580e84e07a",
+    "source": "realism62/boulder-scan-color.jpg",
+    "sourceBytes": 71225
+  },
+  "realism65/concrete.jpg": {
+    "bytes": 65330,
+    "kind": "identical",
+    "sha256": "6fa4022c88ca41ae5427c822ee880ab9936825a204a7aca056cb64d24eb957c2",
+    "source": "realism65/concrete.jpg",
+    "sourceBytes": 65330
+  },
+  "realism65/container.jpg": {
+    "bytes": 29258,
+    "kind": "identical",
+    "sha256": "b76d5e136aa3c46c68a9374991a56e9cb974c27c79a3ccf2c62c769815568871",
+    "source": "realism65/container.jpg",
+    "sourceBytes": 29258
+  },
+  "realism65/facade-0-lights.png": {
+    "bytes": 8664,
+    "kind": "identical",
+    "sha256": "ab1c605582841bdd113dd8521e3c514505047f9a4ffb72852a9f1a717e3051f9",
+    "source": "realism65/facade-0-lights.png",
+    "sourceBytes": 8664
+  },
+  "realism65/facade-0.jpg": {
+    "bytes": 181684,
+    "kind": "identical",
+    "sha256": "22907fcb858f2f0b5e99d60124ef56ce05323acfc6b7f4dce7c2d992bb64cda8",
+    "source": "realism65/facade-0.jpg",
+    "sourceBytes": 181684
+  },
+  "realism65/facade-1-lights.png": {
+    "bytes": 5378,
+    "kind": "identical",
+    "sha256": "feb4fad36576d571e432b74eed5f0b90af87b0afca2fe38988315359a644d0e5",
+    "source": "realism65/facade-1-lights.png",
+    "sourceBytes": 5378
+  },
+  "realism65/facade-1.jpg": {
+    "bytes": 209993,
+    "kind": "identical",
+    "sha256": "d5e7f7a8ac964840a26527387504c8e116d22426624863c24748ab3db88dc9a1",
+    "source": "realism65/facade-1.jpg",
+    "sourceBytes": 209993
+  },
+  "realism65/facade-2-lights.png": {
+    "bytes": 1909,
+    "kind": "identical",
+    "sha256": "0a2d35ea8ca1ebb2ae1c29f4498e1613869c149dcc98036fbcf4c879b64e76be",
+    "source": "realism65/facade-2-lights.png",
+    "sourceBytes": 1909
+  },
+  "realism65/facade-2.jpg": {
+    "bytes": 100460,
+    "kind": "identical",
+    "sha256": "5bdadd01665de4ac752be591b42f1437a3b1a8fc2dfb550dc1d5ae13fe6b9408",
+    "source": "realism65/facade-2.jpg",
+    "sourceBytes": 100460
+  },
+  "realism65/facade-3-lights.png": {
+    "bytes": 7063,
+    "kind": "identical",
+    "sha256": "4a4c48cb3b7f5d7a2dc14a3588f4e79b7b3afcf6a8d0a8aab7e553020abb2c11",
+    "source": "realism65/facade-3-lights.png",
+    "sourceBytes": 7063
+  },
+  "realism65/facade-3.jpg": {
+    "bytes": 171080,
+    "kind": "identical",
+    "sha256": "7aa537635e917112d390f1000077420208a05a3c8cc5c2b98e613ed78d82e981",
+    "source": "realism65/facade-3.jpg",
+    "sourceBytes": 171080
+  },
+  "realism65/parking-asphalt.jpg": {
+    "bytes": 40090,
+    "kind": "identical",
+    "sha256": "8c81ff7967700393c3e5a9a9b8b87544a46b47034bb883853d4605c4cdc5da96",
+    "source": "realism65/parking-asphalt.jpg",
+    "sourceBytes": 40090
+  },
+  "realism65/parking-slab.jpg": {
+    "bytes": 64443,
+    "kind": "identical",
+    "sha256": "17adc152b731a22e53b7a0c91fb66145ba752a90fa70f4a1830c4714522aec26",
+    "source": "realism65/parking-slab.jpg",
+    "sourceBytes": 64443
+  },
+  "realism81/foliage-mips.js": {
+    "bytes": 1967,
+    "kind": "identical",
+    "sha256": "f25245014d7d6a1f011f7e647799437abcecab46a4ae6e2246651eb07cae8fb3",
+    "source": "realism81/foliage-mips.js",
+    "sourceBytes": 1967
+  },
+  "realism81/forest-floor.jpg": {
+    "bytes": 122949,
+    "kind": "identical",
+    "sha256": "c5ff4c1e94cbb2d44ff6a47e3d925dd70e931bf468bd66d4772cbdf7c0a7ef63",
+    "source": "realism81/forest-floor.jpg",
+    "sourceBytes": 122949
+  },
+  "realism81/grass-shoulder.jpg": {
+    "bytes": 112594,
+    "kind": "identical",
+    "sha256": "be668e87c0110632c5a075fc8e0d3285bdcdb346b75d7a40ec3b8a2ff95d3a36",
+    "source": "realism81/grass-shoulder.jpg",
+    "sourceBytes": 112594
+  },
+  "realism81/undergrowth.webp": {
+    "bytes": 882064,
+    "kind": "pixel-exact",
+    "sha256": "3fb753d7ac71cb8ac1021ef515dc209936b2fe5f065fae3da657d3eb5f2cbdb5",
+    "source": "realism81/undergrowth.png",
+    "sourceBytes": 1258210
+  },
+  "realism83/foliage-and-leaves.webp": {
+    "bytes": 2941444,
+    "kind": "pixel-exact",
+    "sha256": "68429111b37de8e310ca8c2b15c0bf52d663301a7f0d30c4f876021e5dad149f",
+    "source": "realism83/foliage-and-leaves.png",
+    "sourceBytes": 3775235
+  },
+  "realism88/moss-concrete.webp": {
+    "bytes": 134012,
+    "kind": "identical",
+    "sha256": "a50070fb77cb107f9562214ab7dabee008204d171a96292fed432f4d22b1f199",
+    "source": "realism88/moss-concrete.webp",
+    "sourceBytes": 134012
+  },
+  "realism88/rusted-armco.webp": {
+    "bytes": 37760,
+    "kind": "identical",
+    "sha256": "53715edb16a86c1fce8053f9e1d627f84fbbc349906eaa90ed0fa709128a1eec",
+    "source": "realism88/rusted-armco.webp",
+    "sourceBytes": 37760
+  },
+  "realism91/fern-fronds.webp": {
+    "bytes": 937672,
+    "kind": "pixel-exact",
+    "sha256": "df08b45373ddeed96f139e7a4bf56e82fecef2f412da8ea41e8818a8ffcff52d",
+    "source": "realism91/fern-fronds.png",
+    "sourceBytes": 1471791
+  },
+  "realism91/forest-earth.webp": {
+    "bytes": 1122898,
+    "kind": "identical",
+    "sha256": "154ff4984a94a9c869bb4407f9e6bd8a11b9b7607501786df725be0b087aa7ae",
+    "source": "realism91/forest-earth.webp",
+    "sourceBytes": 1122898
+  },
+  "realism91/pothole-aggregate.webp": {
+    "bytes": 302444,
+    "kind": "identical",
+    "sha256": "d67edab80fb181f6998e904ab3bc3e70d73450eddc9ca50f982d76374a0b98ce",
+    "source": "realism91/pothole-aggregate.webp",
+    "sourceBytes": 302444
+  },
+  "realism92/cracked-moss-asphalt.webp": {
+    "bytes": 2033718,
+    "kind": "identical",
+    "sha256": "dcb4b12cb326594541a2748ea389c4e15c79f26b3da70b89f95864e03cb45043",
+    "source": "realism92/cracked-moss-asphalt.webp",
+    "sourceBytes": 2033718
+  },
+  "realism95/glass-fracture.webp": {
+    "bytes": 1840414,
+    "kind": "pixel-exact",
+    "sha256": "65c8370c497ab0731cd9ce92ecbf5765d1c116e4a750ff39541dacde162b05a7",
+    "source": "realism95/glass-fracture.png",
+    "sourceBytes": 2376306
+  },
+  "realism96/glass-facets.webp": {
+    "bytes": 467614,
+    "kind": "pixel-exact",
+    "sha256": "c435880308b0c4b828642e5811c5b8ac44ec6e44c0407177811d355d0a70f170",
+    "source": "realism96/glass-facets.png",
+    "sourceBytes": 637045
+  },
+  "theme72/OFL.txt": {
+    "bytes": 4426,
+    "kind": "identical",
+    "sha256": "ab609b0e110d622435ff337cdf233288556e011bbf9bd0550be98846c0630819",
+    "source": "theme72/OFL.txt",
+    "sourceBytes": 4426
+  },
+  "theme72/orbitron.woff2": {
+    "bytes": 11800,
+    "kind": "identical",
+    "sha256": "c25a9f9da5d9f3db1bf2a01474722dc9b377675b7bbab6d0dfda6902794fd1ed",
+    "source": "theme72/orbitron.woff2",
+    "sourceBytes": 11800
+  },
+  "traffic-view164.html": {
+    "bytes": 3994,
+    "kind": "identical",
+    "sha256": "82d54d9abb2a1169270721fb80312905481bad4dc6a07df60d7bb9156a5d9bb7",
+    "source": "traffic-view164.html",
+    "sourceBytes": 3994
+  },
+  "traffic-view164.js": {
+    "bytes": 72333,
+    "kind": "identical",
+    "sha256": "ec40de5cb3892ebee1a70103f55026f4967f42eab7a860cf5ca6756f392b0db3",
+    "source": "traffic-view164.js",
+    "sourceBytes": 72333
+  },
+  "traffic164/corolla.jpg": {
+    "bytes": 25974,
+    "kind": "identical",
+    "sha256": "ef74253b80eb5afd5cfb84211c844d67732edae85f3cade9f5db309421da242e",
+    "source": "traffic164/corolla.jpg",
+    "sourceBytes": 25974
+  },
+  "traffic164/jimnyja.jpg": {
+    "bytes": 33367,
+    "kind": "identical",
+    "sha256": "30cd3b84c88085b0b092f9f6d36a8b777f5970695b589a6b0835e05104a85686",
+    "source": "traffic164/jimnyja.jpg",
+    "sourceBytes": 33367
+  },
+  "traffic164/prius.jpg": {
+    "bytes": 37888,
+    "kind": "identical",
+    "sha256": "122450891141c5e97bd14072c332b479dd734f3bce2c7ea84165cc2e7525082c",
+    "source": "traffic164/prius.jpg",
+    "sourceBytes": 37888
+  },
+  "traffic164/rosa.jpg": {
+    "bytes": 26059,
+    "kind": "identical",
+    "sha256": "fbe4104b3b090f1881241d58b1ea6edf371615dffea563b44a05f5bd4d52a7c1",
+    "source": "traffic164/rosa.jpg",
+    "sourceBytes": 26059
+  },
+  "traffic164/subaru.jpg": {
+    "bytes": 33378,
+    "kind": "identical",
+    "sha256": "35ea002c973ab4f8b724cacfe34b003a66a067dd1fa099f048d2d12eff89882c",
+    "source": "traffic164/subaru.jpg",
+    "sourceBytes": 33378
+  },
+  "traffic45/civic-near.bin": {
+    "bytes": 84148,
+    "kind": "traffic-binary-exact",
+    "sha256": "8996f9f879212d961dd6ace6217a0caaba19dca0ab70d428aafb32600a228e37",
+    "source": "traffic45/civic-near.bin",
+    "sourceBytes": 338872
+  },
+  "traffic45/civic.jpg": {
+    "bytes": 63037,
+    "kind": "identical",
+    "sha256": "fee7b24f05e70213a6784b9710739a791612af4608af8bdfc2f7f378fa8ec254",
+    "source": "traffic45/civic.jpg",
+    "sourceBytes": 63037
+  },
+  "traffic45/corolla-near.bin": {
+    "bytes": 592534,
+    "kind": "traffic-binary-exact",
+    "sha256": "cad6ee5e7dc709ab8fec714607eda479a21e4b3ec9a293703bd9cd326d2f6602",
+    "source": "traffic45/corolla-near.bin",
+    "sourceBytes": 1935280
+  },
+  "traffic45/corolla.jpg": {
+    "bytes": 62536,
+    "kind": "identical",
+    "sha256": "58cc8e3c2dcdf9b2a1a9dd5d53a5602cabb7127e0644e369e20a38ed3b62fb01",
+    "source": "traffic45/corolla.jpg",
+    "sourceBytes": 62536
+  },
+  "traffic45/credits.html": {
+    "bytes": 7344,
+    "kind": "identical",
+    "sha256": "9667ebf52871245ae83813f8cdb6fac966c9e848e90dd79bd9b4ccdb51dcfe2d",
+    "source": "traffic45/credits.html",
+    "sourceBytes": 7344
+  },
+  "traffic45/credits.json": {
+    "bytes": 8269,
+    "kind": "identical",
+    "sha256": "f6db4acffd2ded21f81ffd765ec6c00141359e81f305e6700cf36b4f425b3779",
+    "source": "traffic45/credits.json",
+    "sourceBytes": 8269
+  },
+  "traffic45/hiace-near.bin": {
+    "bytes": 154886,
+    "kind": "traffic-binary-exact",
+    "sha256": "c791a428e1596aafa5efc291b025847cdd5c31a3b931e97fe0646a1ce130c113",
+    "source": "traffic45/hiace-near.bin",
+    "sourceBytes": 568328
+  },
+  "traffic45/hiace.jpg": {
+    "bytes": 17026,
+    "kind": "identical",
+    "sha256": "8628e1dc2b836f379101b55639ac0b71f23e13603e8c53d1a2f706e747295c54",
+    "source": "traffic45/hiace.jpg",
+    "sourceBytes": 17026
+  },
+  "traffic45/hilux-near.bin": {
+    "bytes": 110228,
+    "kind": "traffic-binary-exact",
+    "sha256": "f0546ce44a953a2ef017523988642dd3737ef0a7350ed42f9b6aaae1daa43c65",
+    "source": "traffic45/hilux-near.bin",
+    "sourceBytes": 528536
+  },
+  "traffic45/hilux.jpg": {
+    "bytes": 38353,
+    "kind": "identical",
+    "sha256": "e86ee68d00e6ead7672e6b93a4b940013ac9df1778cd41ca1cb67964c1381b65",
+    "source": "traffic45/hilux.jpg",
+    "sourceBytes": 38353
+  },
+  "traffic45/isuzu-near.bin": {
+    "bytes": 413053,
+    "kind": "traffic-binary-exact",
+    "sha256": "a422d9bebd9561a1f88181a9af0d7be1afa711d02e89431bfa7ce7e1f836cc1c",
+    "source": "traffic45/isuzu-near.bin",
+    "sourceBytes": 1184840
+  },
+  "traffic45/isuzu.jpg": {
+    "bytes": 16157,
+    "kind": "identical",
+    "sha256": "01364bc5c927a67f5a56db36c576d6de34551d9a9d75c36efd7e88fc2f801e1e",
+    "source": "traffic45/isuzu.jpg",
+    "sourceBytes": 16157
+  },
+  "traffic45/isuzu2-near.bin": {
+    "bytes": 143622,
+    "kind": "traffic-binary-exact",
+    "sha256": "d989d61297945d1fdfa637049f108b9badcfcf4831766bee3eeabd4935a2932f",
+    "source": "traffic45/isuzu2-near.bin",
+    "sourceBytes": 584684
+  },
+  "traffic45/isuzu2.jpg": {
+    "bytes": 106723,
+    "kind": "identical",
+    "sha256": "024fc44fd635cad758ff73661558aab24482f5f9fe793ef990d3b503639b51d7",
+    "source": "traffic45/isuzu2.jpg",
+    "sourceBytes": 106723
+  },
+  "traffic45/jimnyja.jpg": {
+    "bytes": 183229,
+    "kind": "identical",
+    "sha256": "02926796a8366e09b6c89b513c705b5125773adeb8b87536f6c2f0bb9e2d5867",
+    "source": "traffic45/jimnyja.jpg",
+    "sourceBytes": 183229
+  },
+  "traffic45/prius.jpg": {
+    "bytes": 146154,
+    "kind": "identical",
+    "sha256": "a9cd6239c9cf58951c4b9d0b51588c85b94b201ff878848472ecf74bc76408d2",
+    "source": "traffic45/prius.jpg",
+    "sourceBytes": 146154
+  },
+  "traffic45/rosa-near.bin": {
+    "bytes": 257579,
+    "kind": "traffic-binary-exact",
+    "sha256": "9298790de4e22d715aae1e760acb0cf89d49ba9b5399326e81867339073143e1",
+    "source": "traffic45/rosa-near.bin",
+    "sourceBytes": 928756
+  },
+  "traffic45/rosa.jpg": {
+    "bytes": 37685,
+    "kind": "identical",
+    "sha256": "4f631cbb58c9622858f3c5aed49ead5da6db7f969944ff939731181ee92aee8d",
+    "source": "traffic45/rosa.jpg",
+    "sourceBytes": 37685
+  },
+  "traffic45/scania-semi-far.bin": {
+    "bytes": 276174,
+    "kind": "traffic-binary-exact",
+    "sha256": "d0ed811a6c4e84246a8b9eae889d8bc6954b578502d3ca5c3b2778307ad502be",
+    "source": "traffic45/scania-semi-far.bin",
+    "sourceBytes": 807956
+  },
+  "traffic45/scania-semi-near.bin": {
+    "bytes": 822971,
+    "kind": "traffic-binary-exact",
+    "sha256": "0417b1b8e43fcde7a3d848fc2750c54f290a7f1a840bb63eab978ce035bfda7e",
+    "source": "traffic45/scania-semi-near.bin",
+    "sourceBytes": 2350088
+  },
+  "traffic45/scania-semi.jpg": {
+    "bytes": 340618,
+    "kind": "identical",
+    "sha256": "12ae5e8c5c65fb6dc7c189eb0f17d00acec4a9fcf1ecf662124789f4d884378e",
+    "source": "traffic45/scania-semi.jpg",
+    "sourceBytes": 340618
+  },
+  "traffic45/subaru-near.bin": {
+    "bytes": 111247,
+    "kind": "traffic-binary-exact",
+    "sha256": "e5a7584739f490769b2809ae5206fce27e8bbeee70a541c378165545b92adc77",
+    "source": "traffic45/subaru-near.bin",
+    "sourceBytes": 672872
+  },
+  "traffic45/subaru.jpg": {
+    "bytes": 386861,
+    "kind": "identical",
+    "sha256": "d4c91206c18dc3d5f404542da62e030e1c34acdedf5e1d05b35c5944f52e791a",
+    "source": "traffic45/subaru.jpg",
+    "sourceBytes": 386861
+  },
+  "traffic45/swift-far.bin": {
+    "bytes": 280624,
+    "kind": "traffic-binary-exact",
+    "sha256": "c6f707c593e661740dd3728897c23048d79cc1a77ce15939cf3d1716ae7278bb",
+    "source": "traffic45/swift-far.bin",
+    "sourceBytes": 584336
+  },
+  "traffic45/swift-near.bin": {
+    "bytes": 938048,
+    "kind": "traffic-binary-exact",
+    "sha256": "1ab94086eb5ee222dfca50b63516b7b96eb71d5878105eaf10c77e31116b551a",
+    "source": "traffic45/swift-near.bin",
+    "sourceBytes": 1993760
+  },
+  "traffic45/swift.jpg": {
+    "bytes": 138010,
+    "kind": "identical",
+    "sha256": "135d0afae8de1b9d66a62623599b770f249f3c0217225b25bd5bae7e8a62d9c8",
+    "source": "traffic45/swift.jpg",
+    "sourceBytes": 138010
+  },
+  "traffic45/vfr.jpg": {
+    "bytes": 38014,
+    "kind": "identical",
+    "sha256": "93c8af5dce71b21660666962345b68768eef29f413c8b4f0f380a17774061d3b",
+    "source": "traffic45/vfr.jpg",
+    "sourceBytes": 38014
+  },
+  "traffic48/civic-far.bin": {
+    "bytes": 77983,
+    "kind": "traffic-binary-exact",
+    "sha256": "d58706f475f334aae785c81f1432b33921f0c0a43b1c2268af453b47bab7beac",
+    "source": "traffic48/civic-far.bin",
+    "sourceBytes": 224888
+  },
+  "traffic48/corolla-far.bin": {
+    "bytes": 316561,
+    "kind": "traffic-binary-exact",
+    "sha256": "2490ab768d7ee466b6446eeb632fb112b7bb536673ae2286b1a608aa18defe39",
+    "source": "traffic48/corolla-far.bin",
+    "sourceBytes": 905608
+  },
+  "traffic48/hiace-far.bin": {
+    "bytes": 139069,
+    "kind": "traffic-binary-exact",
+    "sha256": "8b2c2870a183a1cff9611e7c5d6f5891e899b2f9a336433202839f83b81972bc",
+    "source": "traffic48/hiace-far.bin",
+    "sourceBytes": 373112
+  },
+  "traffic48/hilux-far.bin": {
+    "bytes": 60126,
+    "kind": "traffic-binary-exact",
+    "sha256": "e2a76b3e900f495c80ebb7e3f92785d43f17c63a80734c0ff05fc3f7938a01bf",
+    "source": "traffic48/hilux-far.bin",
+    "sourceBytes": 227416
+  },
+  "traffic48/isuzu-far.bin": {
+    "bytes": 276742,
+    "kind": "traffic-binary-exact",
+    "sha256": "32cb55d7cd5becf9baf524eb0c6065fa2cb8dfa3c7342356b6a322c92aca7671",
+    "source": "traffic48/isuzu-far.bin",
+    "sourceBytes": 674416
+  },
+  "traffic48/isuzu2-far.bin": {
+    "bytes": 85737,
+    "kind": "traffic-binary-exact",
+    "sha256": "60f4ef23b864fc12839812547fbbe81c2dad94bfd5c412065ca4182776edc2d5",
+    "source": "traffic48/isuzu2-far.bin",
+    "sourceBytes": 263456
+  },
+  "traffic48/rosa-far.bin": {
+    "bytes": 206666,
+    "kind": "traffic-binary-exact",
+    "sha256": "e255994756d3822c25891b4c569e7cfd52eef5a7a5b6d96cdca6e637cd000c58",
+    "source": "traffic48/rosa-far.bin",
+    "sourceBytes": 613464
+  },
+  "traffic48/subaru-far.bin": {
+    "bytes": 52325,
+    "kind": "traffic-binary-exact",
+    "sha256": "cd3744b90720125705ed9b772ba05d21bc1c1a51d4a773fa1c49a9dbc5da6c8b",
+    "source": "traffic48/subaru-far.bin",
+    "sourceBytes": 281832
+  },
+  "traffic49/jimnyja-far.bin": {
+    "bytes": 71548,
+    "kind": "traffic-binary-exact",
+    "sha256": "cfa16564608c8c88e22c0cb486dd3fda71f56674837f18d53e611a16dc4331fe",
+    "source": "traffic49/jimnyja-far.bin",
+    "sourceBytes": 440496
+  },
+  "traffic49/jimnyja-near.bin": {
+    "bytes": 132366,
+    "kind": "traffic-binary-exact",
+    "sha256": "c68070aa8c573175b2531c3eee676448f0669b03204dd3741f82676900d6152a",
+    "source": "traffic49/jimnyja-near.bin",
+    "sourceBytes": 949656
+  },
+  "traffic49/prius-far.bin": {
+    "bytes": 142532,
+    "kind": "traffic-binary-exact",
+    "sha256": "8ad298940bf104fc22d03a691496f8c180a9325a1641a9f9cb83f3a4ea46f277",
+    "source": "traffic49/prius-far.bin",
+    "sourceBytes": 385792
+  },
+  "traffic49/prius-near.bin": {
+    "bytes": 150858,
+    "kind": "traffic-binary-exact",
+    "sha256": "d720f95643ea0b50608afe276284e0f507145ecef267b444c5f88f5bb48da0d3",
+    "source": "traffic49/prius-near.bin",
+    "sourceBytes": 485824
+  },
+  "traffic69/jimnyja-wheel.jpg": {
+    "bytes": 29176,
+    "kind": "identical",
+    "sha256": "352fdf13eb53616c372d5d9aeaa33f648a2bf1dcf004155d3e2d0104ab3499cd",
+    "source": "traffic69/jimnyja-wheel.jpg",
+    "sourceBytes": 29176
+  },
+  "traffic69/prius-wheel.jpg": {
+    "bytes": 19469,
+    "kind": "identical",
+    "sha256": "4702630e6b06499ca512c11afdd1adf44b9c886e7031d5d6b12724f8b3ae8d52",
+    "source": "traffic69/prius-wheel.jpg",
+    "sourceBytes": 19469
+  },
+  "traffic69/subaru-wheel.jpg": {
+    "bytes": 37029,
+    "kind": "identical",
+    "sha256": "f3e7f8a5796194b27d595cab3629bf1da084326c291b8ef4fed05488c5ada3e6",
+    "source": "traffic69/subaru-wheel.jpg",
+    "sourceBytes": 37029
+  },
+  "traffic76/vfr-far.bin": {
+    "bytes": 90327,
+    "kind": "traffic-binary-exact",
+    "sha256": "09b22b7aecdea2cd3f3b76fe111c128c9dca28de0d0dca698c86ed8e0b199dac",
+    "source": "traffic76/vfr-far.bin",
+    "sourceBytes": 214164
+  },
+  "traffic76/vfr-near.bin": {
+    "bytes": 132843,
+    "kind": "traffic-binary-exact",
+    "sha256": "326465885159d8eefbca042f465abe47c4286cf659cc8c1a2969acad5e096b77",
+    "source": "traffic76/vfr-near.bin",
+    "sourceBytes": 380048
+  },
+  "vendor/CopyShader.js": {
+    "bytes": 597,
+    "kind": "identical",
+    "sha256": "249592106188290488cb9419fc6231b701983cdc23c25c7805536cf06800ff48",
+    "source": "vendor/CopyShader.js",
+    "sourceBytes": 597
+  },
+  "vendor/EffectComposer.js": {
+    "bytes": 6241,
+    "kind": "identical",
+    "sha256": "6c8bf2f6b06778fdadf7cfd09ef4c17d881428d1cdee953e3348b3f54df4bc75",
+    "source": "vendor/EffectComposer.js",
+    "sourceBytes": 6241
+  },
+  "vendor/GLTFLoader.js": {
+    "bytes": 103311,
+    "kind": "identical",
+    "sha256": "b2edda923572c73e6b30b139756d182c87e2c34d022845c6e067a9a0a9544e01",
+    "source": "vendor/GLTFLoader.js",
+    "sourceBytes": 103311
+  },
+  "vendor/LuminosityHighPassShader.js": {
+    "bytes": 1218,
+    "kind": "identical",
+    "sha256": "3c8552bb514a01009c07eb17e576f14db43cff64ce8cfab01667ab8db2e85afe",
+    "source": "vendor/LuminosityHighPassShader.js",
+    "sourceBytes": 1218
+  },
+  "vendor/MESHOPT-LICENSE.txt": {
+    "bytes": 1079,
+    "kind": "identical",
+    "sha256": "063805e3b8e24ceab4c5dea358b03245ee41c31be87cf65c61d836636cb494bb",
+    "source": "vendor/MESHOPT-LICENSE.txt",
+    "sourceBytes": 1079
+  },
+  "vendor/MaskPass.js": {
+    "bytes": 2202,
+    "kind": "identical",
+    "sha256": "07734485ca2a1b57aa059a45f52af6994948230864ca686ffc42dbb3351fa61a",
+    "source": "vendor/MaskPass.js",
+    "sourceBytes": 2202
+  },
+  "vendor/PAKO-LICENSE.txt": {
+    "bytes": 1104,
+    "kind": "identical",
+    "sha256": "a04665b3b2de56c66730c1f720f528175739e4104f79073614aa611da1e85539",
+    "source": "vendor/PAKO-LICENSE.txt",
+    "sourceBytes": 1104
+  },
+  "vendor/RenderPass.js": {
+    "bytes": 1741,
+    "kind": "identical",
+    "sha256": "3c1a07df004b36c1fac6af2a443953ef589f88fb024dd0f01d5f9f6252dfc371",
+    "source": "vendor/RenderPass.js",
+    "sourceBytes": 1741
+  },
+  "vendor/ShaderPass.js": {
+    "bytes": 1485,
+    "kind": "identical",
+    "sha256": "f0d8d767e089c99ad04f6714cd4fac29363d6b0207543cd4335922ea143856a6",
+    "source": "vendor/ShaderPass.js",
+    "sourceBytes": 1485
+  },
+  "vendor/THREE-LICENSE.txt": {
+    "bytes": 1081,
+    "kind": "identical",
+    "sha256": "fbf3943930dacbf56aabb8dc5d816440bd16aa6f4cc78ddbdf12106ee1807832",
+    "source": "vendor/THREE-LICENSE.txt",
+    "sourceBytes": 1081
+  },
+  "vendor/UnrealBloomPass.js": {
+    "bytes": 12675,
+    "kind": "identical",
+    "sha256": "1a5b8476addc578c179200bed5a0da54bb176c1b41ef89d2174ff76b0a4410e7",
+    "source": "vendor/UnrealBloomPass.js",
+    "sourceBytes": 12675
+  },
+  "vendor/meshopt_decoder.js": {
+    "bytes": 25217,
+    "kind": "identical",
+    "sha256": "97c09c7d46d015d5c74a25122a1daddf7f7b57b05f1d153dc67bbdd2dbf09e23",
+    "source": "vendor/meshopt_decoder.js",
+    "sourceBytes": 25217
+  },
+  "vendor/pako140.js": {
+    "bytes": 220892,
+    "kind": "identical",
+    "sha256": "5000279c6ef81021fb6087eaba6b2af1b890a97ccf5150cd8a9317f49a38211f",
+    "source": "vendor/pako140.js",
+    "sourceBytes": 220892
+  },
+  "vendor/three.min.js": {
+    "bytes": 607784,
+    "kind": "identical",
+    "sha256": "f34446bf875b5fb0dcd93819ffe1d9e182d46634ee855f5d904c6c4ac7cdbc95",
+    "source": "vendor/three.min.js",
+    "sourceBytes": 607784
+  }
+}

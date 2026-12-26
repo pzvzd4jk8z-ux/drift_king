@@ -1,0 +1,7 @@
+const fs=require('fs'),vm=require('vm'),assert=require('assert'),path=require('path');
+const s=fs.readFileSync(path.join(__dirname,'../dist/index.html'),'utf8'),code=s.slice(s.indexOf('function replayHit115('),s.indexOf('// The intact car still uses two draw calls.'));
+const hits=Array.from({length:13},(_,i)=>[i*.01,1,-1,0,10+i,0,.5,.3]);hits.splice(3,0,null,[1,2,NaN,3,4,5]);const save={damage37:{s15:{hits,damage:100}}};let out=[],stages=[],now=0;let c={def:{id:'s15'},damage:0};
+class Vector3{constructor(x,y,z){Object.assign(this,{x,y,z})}}
+const ctx=vm.createContext({save,THREE:{Vector3},console,performance:{now:()=>now+=25},impact36:(c,p,d,v)=>{assert(c.replaying37);out.push(v)},restoreCoolant106:(c,l)=>{assert(!c.replaying37);assert.equal(l.damage,100)},stage76:async(t,p)=>stages.push([t,p]),damagePct:0,clamp:(v,a,b)=>Math.max(a,Math.min(v,b)),displayQuote37(){}});
+const a=vm.runInContext(code+'\n({restore37,restore37Async115})',ctx);
+(async()=>{a.restore37(c);const sync=out.slice();assert.equal(c.damage,100);assert.equal(out.length,13);out=[];c={def:{id:'s15'},damage:0};await a.restore37Async115(c);assert.deepEqual(out,sync);assert.equal(c.damage,100);assert(stages.length>2);assert.equal(save.damage37.s15.hits.length,15);console.log('Saved replay same hit order, skips malformed entries, preserves log, and yields UI frames.');})().catch(e=>{console.error(e);process.exit(1)});
