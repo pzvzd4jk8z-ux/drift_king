@@ -78,6 +78,9 @@ function clamp(v,a,b){return Math.max(a,Math.min(v,b))}
 const visual={root:{position:{set(x,y,z){this.xyz=[x,y,z]}},rotation:{set(...a){this.xyz=a}}},bodyG:{rotation:{}},wheels:[{spin:{rotation:{}},R:.3,front:true,pivot:{rotation:{}}}]};
 const actor={id:1000,alive:true,x:12,y:14,z:20,h:-Math.PI+.04,roadPitch:.04,pitch:.10,roll44:.03,wheel69:9,latA:1,v:30,
  prev152:{x:10,y:12,z:18,h:Math.PI-.04,roadPitch:0,pitch:.04,roll:0,wheel:6,steer:0}};
-vm.runInNewContext(mod.slice(mod.indexOf('function mnLod163('),mod.indexOf('// Per-pass whole-group cull'))+mod.slice(mod.indexOf('function mnRender146('))+'\nmnRender146(T,1/60,-1/120)',{clamp,T:{midnight146:{visuals:[visual],cars:[actor]}},veh:{x:0,z:0}});
+const optics=mod.slice(mod.indexOf('function mnSetOptics171('),mod.indexOf('async function mnLoad153('));
+visual.mnLights171={head:{value:0},signal:{value:0}};
+vm.runInNewContext(optics+mod.slice(mod.indexOf('function mnLod163('),mod.indexOf('// Per-pass whole-group cull'))+mod.slice(mod.indexOf('function mnRender146('))+'\nmnRender146(T,1/60,-1/120)',{clamp,T:{midnight146:{visuals:[visual],cars:[actor]}},veh:{x:0,z:0}});
+assert.equal(visual.mnLights171.head.value,1);
 assert.deepEqual(visual.root.position.xyz,[11,13.015,19]);assert(Math.abs(visual.root.rotation.xyz[1]-Math.PI)<1e-8);assert(Math.abs(visual.wheels[0].spin.rotation.x-25)<1e-8);
 console.log('Mid Night half-frame committed pose and ±pi wrap interpolation PASS');

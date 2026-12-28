@@ -1,12 +1,12 @@
 const fs=require('fs'),vm=require('vm'),path=require('path'),assert=require('assert'),THREE=require('../dist/vendor/three.min.js');
 const s=fs.readFileSync(path.resolve(__dirname,'../dist/index.html'),'utf8'),chunk=(a,b)=>{const i=s.indexOf(a),j=s.indexOf(b,i+a.length);assert(i>=0&&j>i,[a,b]);return s.slice(i,j)};
 const pure=chunk('/*PURE-START*/','/*PURE-END*/'),defs=chunk('let state=\'menu\',veh=null,car=null,cust=','let selCar='),eng=chunk('const ENG={','const REBUILD='),hp=chunk('function calcHP(d){','function previewStats27('),chassis=chunk('const TUNE=','// ---------- тюнинг двигателя'),grip=chunk('function applyGrip(){','function groundUpdate(){');
-const ctx={console,THREE,toast:()=>{},fmtY:v=>String(v),syncUI:()=>{},saveSave:()=>{},updateInfo:()=>{},view27:()=>{},drop27:()=>{}};vm.createContext(ctx);
+const ctx={console,THREE,neoID177:id=>id==="neo_blue"||id==="neo_red",mnRimUnlocked158:()=>true,toast:()=>{},fmtY:v=>String(v),syncUI:()=>{},saveSave:()=>{},updateInfo:()=>{},view27:()=>{},drop27:()=>{}};vm.createContext(ctx);
 const a=vm.runInContext(pure+defs+chassis+eng+hp+grip+`
 let selCar='s15',PV=null;
 let save={money:999999,cars:Object.fromEntries(Object.keys(CARS).map(k=>[k,1])),parts:{},motors28:{stock:{},installed:{}}};
 veh=new Vehicle(CARS[selCar]);car={};
-({CARS,ENG,PARTS,STAGES,engineCalc,calcHP,stageSet86,stageIndex86,partLabels86,compatiblePlan86,requirements86,pricePlan86,partKey86,commitTune86,rememberBuild86,initTuning86,migrateAE86Motor86,restoreEngine86,swap28,selectBuild86,safeCust86,stockEngine86,get:()=>({cust,save,selCar,veh}),setCar(id){selectBuild86(id,false);selCar=id;bind28();veh=new Vehicle(CARS[id]);applyGrip()},setTune(t){Object.assign(cust.tune,t);applyGrip()},setPV(v){PV=v},setColor(v){cust.body=v},init(){initTuning86();applyGrip()}})
+({CARS,ENG,PARTS,STAGES,engineCalc,calcHP,CREW_POWER185,crewAccel185,stageSet86,stageIndex86,partLabels86,compatiblePlan86,requirements86,pricePlan86,partKey86,commitTune86,rememberBuild86,initTuning86,migrateAE86Motor86,restoreEngine86,swap28,selectBuild86,safeCust86,stockEngine86,get:()=>({cust,save,selCar,veh}),setCar(id){selectBuild86(id,false);selCar=id;bind28();veh=new Vehicle(CARS[id]);applyGrip()},setTune(t){Object.assign(cust.tune,t);applyGrip()},setPV(v){PV=v},setColor(v){cust.body=v},init(){initTuning86();applyGrip()}})
 `,ctx);
 const calc=(base,t)=>{const E=a.engineCalc(base,base.id,t);return {E,hp:a.calcHP({...base,Tmax:E.Tmax,Tboost:E.Tboost,redline:E.rl,xp:E.xp})}};
 let stages=0;
@@ -50,3 +50,34 @@ assert(!a.compatiblePlan86('s15',s15,{...s15,sc86:1},'sc86').ok);
 assert(a.partLabels86('rx7',{eng:'stock'},'turbo')[3]==='SINGLE BIG');
 const save86=a.get().save;delete save86.ae86Motor86;delete save86.motors28.installed.ae86;a.migrateAE86Motor86();assert.equal(save86.motors28.installed.ae86,'a4ge');assert(save86.motors28.stock.a4ge16>=1);
 console.log('16V AE86 factory and preserved legacy 20V swap, RX-7 single conversion and exclusive supercharger path verified');
+
+// V185: actual engine output, individual engine budgets and no free power from support hardware.
+const stage=(id,k,i)=>calc(a.CARS[id],a.stageSet86(id,{eng:k},i));
+const prior={s15:238,supra:313,rx7:318,ae86:123,r34:391,sx180:217,s2000:231,chaser:281};
+for(const [id,p] of Object.entries(prior))assert.equal(stage(id,'stock',0).hp,p);
+assert.equal(stage('neo_blue','stock',0).hp,400);
+assert.equal(stage('p930','stock',0).hp,610);
+const jz=a.stageSet86('chaser',{eng:'stock'},5),max={...jz,cams:2,fuel:3};
+assert(stage('chaser','stock',5).hp>=840&&stage('chaser','stock',5).hp<=870);
+assert(calc(a.CARS.chaser,max).hp>=880&&calc(a.CARS.chaser,max).hp<=935);
+assert(calc(a.CARS.chaser,{...max,fuel:0}).hp<600,'fuel caps big turbo');
+assert(calc(a.CARS.chaser,{...max,int:0}).hp<700,'internals cap big turbo');
+assert(calc(a.CARS.chaser,{...max,ic:0}).hp<600,'intercooler caps big turbo');
+for(const [id,b] of Object.entries(a.CARS)){
+ const t=a.stageSet86(id,{eng:'stock'},5),q=a.compatiblePlan86(id,t,{...t,cams:2,fuel:3,turbo:3},'turbo').next;
+ const E=calc(b,q);console.log('full built',id,E.hp,'PS');
+ assert(E.hp>=calc(b,t).hp&&Number.isFinite(E.E.Tboost));
+}
+assert.deepEqual(JSON.parse(JSON.stringify(a.CREW_POWER185)),{p930:610,rx7:500,supra:650,r34:650,neo_red:390,neo_blue:400});
+assert(a.crewAccel185(650,1500,60,8)>a.crewAccel185(500,1500,60,8));
+assert(a.crewAccel185(500,1500,75,8)<a.crewAccel185(500,1500,45,8));
+assert(a.crewAccel185(400,1460,25,5.2,.72)<=5.2);
+console.log('Power rating, bottlenecks, real-world crew profiles and power-dependent acceleration PASS');
+a.setCar('chaser');a.setTune({...a.stockEngine86(),eng:'stock'});
+function pull(t){a.setTune(t);const v=a.get().veh;v.reset(0,0,0);v.vz=100/3.6;v.rpm=4800;v.gear=3;let elapsed=0;
+ for(;elapsed<12;elapsed+=1/240){v.step(1/240,{throttle:1,brake:0,hb:0,steer:0},{slopeF:0,slopeL:0});assert(Number.isFinite(v.speed));if(v.speed>160/3.6)break}
+ return elapsed;
+}
+const oldPull=pull({...a.stockEngine86(),eng:'stock'}),newPull=pull(jz);
+assert(newPull<oldPull*.85,[oldPull,newPull]);
+console.log('Actual Chaser Vehicle acceleration 100–160 km/h',oldPull.toFixed(2),'→',newPull.toFixed(2),'seconds');

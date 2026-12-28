@@ -18,14 +18,15 @@ def whole(d):
     for p in (src/d).rglob('*'):
         if p.is_file(): add(p.relative_to(src))
 for d in ['models','vendor','fleet','loading77','theme72','parking66','realism65','realism134','realism137','realism83','realism92','realism95','realism96','traffic69','midnight153']: whole(d)
-whole('midnight155-textures')
+whole('midnight155-textures');whole('neo177')
 add('midnight-view155.html');add('midnight-view155.js')
 add('traffic-view164.html');add('traffic-view164.js');whole('traffic164')
+for f in ['engine187-bank.js','engine187-audio.html','engine187-audition.js','engine187-credits.html','engine191-afterfire.js','engine192-pops.js','engine197-rotor.js','audio198-bank.js','audio198-runtime.js','audio198-stages.js','audio198-credits.html','tires200.js','tire200-sfx.js','tire200-credits.html']:add(f)
 split_cfg=json.loads((repo/'tools'/'midnight155-textures.json').read_text());split_by_source={v['source']:v for v in split_cfg.values()}
 pack_npc156=runpy.run_path(str(repo/'tools/pack-midnight156-binary.py'))['pack_binary156']
 pack_traffic156=runpy.run_path(str(repo/'tools/pack-traffic156.py'))['pack_traffic156']
 assert json.loads(re.search(r'^const SPLIT155=(.*);$',html,re.M).group(1))==split_cfg,'Regenerate split GLB metadata after source model changes'
-for f in ['realism81/undergrowth.png','realism81/forest-floor.jpg','realism81/grass-shoulder.jpg','realism81/foliage-mips.js','realism62/boulder-scan-color.jpg','realism88/moss-concrete.webp','realism88/rusted-armco.webp','realism91/fern-fronds.png','realism91/pothole-aggregate.webp','realism91/forest-earth.webp','traffic45/credits.html','traffic45/credits.json']: add(f)
+for f in ['realism81/forest-floor.jpg','realism81/grass-shoulder.jpg','realism81/foliage-mips.js','realism62/boulder-scan-color.jpg','realism88/moss-concrete.webp','realism88/rusted-armco.webp','realism91/pothole-aggregate.webp','realism91/forest-earth.webp','traffic45/credits.html','traffic45/credits.json']: add(f)
 # The real source's fleet and loader branch are authoritative, not the
 # older duplicate near/far geometry and screenshots next to them.
 types=html[html.index('function trafficTypes43()'):html.index('function chooseTraffic43')]
@@ -39,6 +40,9 @@ for name in names:
 # Explicit references in HTML may not be omitted accidentally.
 for p in src.rglob('*'):
     if p.is_file() and p.relative_to(src).as_posix() in html and p.name!='index.html' and p.name!='compare.html': add(p.relative_to(src))
+# The R15 foliage atlases supersede these unused originals at identical pixel dimensions.
+for old in ['realism81/undergrowth.png','realism83/foliage-and-leaves.png','realism91/fern-fronds.png']:files.discard(old)
+for fresh in ['realism81/undergrowth-v15.webp','realism83/foliage-and-leaves-v15.webp','realism91/fern-fronds-v15.webp']:add(fresh)
 # Mirror masks: per-channel predictive deltas (modulo 256), then PackBits runs
 # with literal blocks. Original bytes are verified rather than approximated.
 def pack(data):
@@ -105,6 +109,13 @@ for f in sorted(files):
         if f.endswith('.bin') and ('traffic' in f or f.startswith('parking66/')):
             candidate=pack_traffic156(raw)
             if len(candidate)<len(data):data=candidate;kind='traffic-binary-exact'
+    elif f in ['engine187-audition.js','engine191-afterfire.js','midnight-view155.js','traffic-view164.js','panels179.js','vendor/GLTFLoader.js','vendor/EffectComposer.js','vendor/UnrealBloomPass.js','vendor/pako140.js']:
+        # Same token/AST-checked whitespace reduction already used for the
+        # game. No changes whatsoever to source audio, models or viewer logic.
+        tmp=out/'token-minify192.tmp.js'
+        subprocess.run(['node','--expose-internals',str(repo/'tools/minify-token-v142.cjs'),str(p),str(tmp)],check=True)
+        candidate=tmp.read_bytes();tmp.unlink()
+        if len(candidate)<len(raw):data=candidate;kind='js-token-exact'
     elif f in textures:
         im=Image.open(io.BytesIO(raw));buf=io.BytesIO()
         props={k:im.info[k] for k in ['icc_profile','exif'] if k in im.info}

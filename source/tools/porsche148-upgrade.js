@@ -275,7 +275,8 @@ totalEmissiveRadiance+=diffuseColor.rgb*(.18*pigment153+.12*head153)+vec3(.85,.0
  car.bumperR=painted(merge(rearPaint),'930 rear bumper and valance');car.bumperR.userData.kind='bumper';car.bumperR.userData.end='r';
  for(const [g,m,n] of frontHardware)mesh(g,m,car.bumperF,n);for(const [g,m,n] of rearHardware)mesh(g,m,car.bumperR,n);for(const [g,m,n] of tailHardware)mesh(g,m,deckGroup,n);
  // No transparent gaps under rear body: actual source valance plus exhaust pipe.
- car.exhaustPos=[new T.Vector3(.55,.235,-2.015)];const pipe=new T.CylinderGeometry(.055,.058,.20,32,1,true);pipe.rotateX(Math.PI/2);pipe.translate(.55,.235,-1.914);mesh(pipe,mat('#61666b',.34,.83),bg,'930 tailpipe');const ring=new T.TorusGeometry(.056,.006,8,36);ring.translate(.55,.235,-2.015);mesh(ring,chrome,bg,'930 tailpipe wall');const hole=new T.CircleGeometry(.051,32);hole.rotateY(Math.PI);hole.translate(.55,.235,-1.962);mesh(hole,black,bg,'930 exhaust interior');if(car.flames?.[0])car.flames[0].position.copy(car.exhaustPos[0]);if(car.bfLight)car.bfLight.position.set(.55,.235,-2.02);
+ car.exhaustPos=[new T.Vector3(.55,.235,-2.015)];const pipe=new T.CylinderGeometry(.055,.058,.20,32,1,true);pipe.rotateX(Math.PI/2);pipe.translate(.55,.235,-1.914);mesh(pipe,mat('#61666b',.34,.83),bg,'930 tailpipe');const ring=new T.TorusGeometry(.056,.006,8,36);ring.translate(.55,.235,-2.015);mesh(ring,chrome,bg,'930 tailpipe wall');// V175: no decorative disk in the outlet.
+ if(car.flames?.[0])car.flames[0].position.copy(car.exhaustPos[0]);if(car.bfLight)car.bfLight.position.set(.55,.235,-2.02);
  // The same photographed-style diagonal foil badge as the NPC crew:
  // gold for the unlock car, attached to its actual front and rear bumpers.
  {const foil=mnFoil154(true);mnSticker154(car.bumperR,car.bumperR,d,1,false,foil);mnBonnetScript156(car.porscheBonnet146,car.porscheBonnet146,d,-1,foil)}

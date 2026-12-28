@@ -1,0 +1,30 @@
+const fs=require('fs'),vm=require('vm'),path=require('path'),assert=require('assert'),zlib=require('zlib'),THREE=require('../dist/vendor/three.min.js'),MeshoptDecoder=require('../dist/vendor/meshopt_decoder.js'),{performance}=require('perf_hooks');
+const root=path.resolve(__dirname,'../dist'),s=fs.readFileSync(root+'/index.html','utf8'),pure=s.slice(s.indexOf('/*PURE-START*/'),s.indexOf('/*PURE-END*/'));
+const chunk=(a,b)=>{const i=s.indexOf(a),j=s.indexOf(b,i+a.length);assert(i>=0&&j>i,[a,b]);return s.slice(i,j)};
+const scene=new THREE.Scene(),assets={},cust={body:'#b62130',carbon:false,wing:'stock',livery:'none',wide:false,lip:true,skirts:true,diffu:false,sillW:50,sillDrop:30,archF:45,archR:55,archHeight:0,tune:{eng:'stock',turbo:0,ic:0,intake:0}},option={wheels:true,tex:'high',chaserClassic:false};
+const canvas=(w=640,h=308)=>{const noop=()=>{},grad={addColorStop:noop};return {width:w,height:h,getContext(){return new Proxy({createImageData:(w,h)=>({data:new Uint8ClampedArray(w*h*4)}),getImageData:(x,y,w,h)=>({data:new Uint8ClampedArray(w*h*4)}),createLinearGradient:()=>grad,createRadialGradient:()=>grad,measureText:t=>({width:t.length*10})},{get:(o,k)=>k in o?o[k]:noop,set:(o,k,v)=>(o[k]=v,true)})}}};
+const ctx=vm.createContext({THREE,glowTex:()=>new THREE.Texture(),console,performance,scene,glbAssets:assets,glbFlips:{},opts:()=>option,cust,renderer:{capabilities:{getMaxAnisotropy:()=>8}},dynEnvRT:{texture:new THREE.Texture()},finalPass:{uniforms:{showroom:{value:0}}},C:x=>new THREE.Color(x).convertSRGBToLinear(),HDR:(x,k)=>new THREE.Color(x).convertSRGBToLinear().multiplyScalar(k),mkCanvas:canvas,document:{createElement:()=>canvas()},VK:{on:false},state:'race',veh:{vx:20,vz:3,speed:30,ayF:0,axF:0},setTimeout,clearTimeout,TextDecoder,TextEncoder,URL,Blob,fetch,AbortController,Headers,Request,Response,navigator:{userAgent:'Node'},createImageBitmap:async blob=>{const b=Buffer.from(await blob.arrayBuffer());return {width:b.readUInt32BE(16),height:b.readUInt32BE(20),close(){}}}});
+global.createImageBitmap=ctx.createImageBitmap;global.self=global;ctx.self=ctx;ctx.globalThis=ctx;vm.runInContext(fs.readFileSync(root+'/vendor/GLTFLoader.js','utf8'),ctx);
+const code=pure+chunk('function interp(tab,u)','function buildGlbKit(')+chunk('function glbTex(','function buildGlbInterior(')+chunk('function buildGlbInterior(','const TUNE=')+chunk('function buildGlbKit(','function ensureRest72(')+chunk('function ensureRest72(','// ---------- частицы ----------')+chunk('function tools27(','function view27(')+chunk('const ENG={','const REBUILD=')+chunk('function record37(','function mark40(')+chunk('const tmpV=new THREE.Vector3(),tmpD','function updateDebris(')+chunk('function mark40(','function quote37(')+chunk('function repairSeparate107(','function doReset(){')+'\n({CARS,Vehicle,buildCar,applyCustom,neoLoad177,neoNPC177,neoImpact177,neoRepair177,paintCar})';
+const a=vm.runInContext(code,ctx);
+async function main(){
+ const conf=JSON.parse(fs.readFileSync(root+'/neo177/manifest.json','utf8'));for(const v of ['red','blue']){
+  const q=conf[v],raw=zlib.gunzipSync(fs.readFileSync(root+'/neo177/'+q.file));
+  for(const im of q.images)fs.readFileSync(root+'/neo177/'+im.file).copy(raw,im.offset);
+  assert.equal(require('crypto').createHash('sha256').update(raw).digest('hex'),q.sha256);
+  const ab=vm.runInContext('new ArrayBuffer('+raw.length+')',ctx);new Uint8Array(ab).set(raw);
+  const gltf=await new Promise((ok,err)=>new THREE.GLTFLoader().parse(ab,'',ok,err));ctx.neoAssets177[v]=gltf.scene;
+  const npc=a.neoNPC177(gltf.scene);console.log('NEO NPC',v,npc.tris,npc.draws);assert(npc.tris<56000&&npc.draws<125);assert(npc.wheels.length===4);const npcPaint=new Set();npc.root.traverse(o=>{if(o.isMesh&&o.material?.userData?.paintFinish202)npcPaint.add(o.material)});assert.equal(npcPaint.size,1,'same shared paint for each Neo NPC');for(const m of npcPaint)assert(m.isMeshPhysicalMaterial&&m.envMapIntensity===1.46);assert(npc.root.getObjectByName('BODY_|_Z33_BellusMare_outer_shell')||npc.root.children.some(x=>x.name.includes('exact visible batch')));
+  if(v==='red'){assert(!a.CARS.neo_red,'red exists exclusively as tandem NPC');continue}
+  const id='neo_'+v,def=a.CARS[id];Object.assign(cust,{body:def.defColor,rim:def.rim177,camF:7.5,camR:6.0,offF:0,offR:0,rimStyle:'neo_stock',finish86:'factory',caliper86:'#d11111',spokes:5,stripeCol:'#ff2d95',kitCol:'body',lip:true,skirts:true,diffu:false,ride:0,neon:'off'});
+  ctx.veh=new a.Vehicle(def);ctx.selCar=id;ctx.save={};
+  const c=a.buildCar(def,cust);ctx.car=c;scene.add(c.root);a.applyCustom(c,cust);c.root.updateMatrixWorld(true);assert(c.neo177&&c.neoModel177&&c.neoPaint177.length>0&&c.wheels.length===4);
+  assert(c.neoPaint177.every(m=>m.isMeshPhysicalMaterial&&m.userData.paintFinish202&&m.envMapIntensity===1.46));cust.finish86='matte';a.paintCar(c,cust);assert(c.neoPaint177.every(m=>m.userData.paintFinish202.value===3));cust.finish86='factory';a.paintCar(c,cust);
+  const body=c.body,g=body.geometry,p=g.attributes.position.array.slice();a.neoImpact177(c,new THREE.Vector3(.82,.55,1.3),new THREE.Vector3(-1,0,0),30,2);assert(g.attributes.position.array.some((x,i)=>Math.abs(x-p[i])>.0001),'body must dent');
+  const pane=c.neoParts177.find(o=>o.name.includes('windshield')&&o.name.includes('Glass'));assert(pane,'new glass participates in damage');const gp=pane.geometry.attributes.position,rest=gp.array.slice();a.neoImpact177(c,new THREE.Vector3(0,1.05,.34),new THREE.Vector3(0,0,-1),24,0);assert(gp.array.some((x,i)=>Math.abs(x-rest[i])>.0001),'new pane must deform on impact');
+  a.neoRepair177(c);assert(g.attributes.position.array.every((x,i)=>Math.abs(x-p[i])<1e-6),'exact repair');assert(gp.array.every((x,i)=>Math.abs(x-pane.userData.neoRest177[i])<1e-6),'new glass exact repair');
+  for(const w of c.wheels)assert(w.spin&&w.pivot&&w.camber&&w.base.r>.30);
+  console.log('NEO PLAYER',id,c.neoParts177.length,c.neoPaint177.length,'four real rotating wheels, impact and repair PASS');
+ }
+}
+main().catch(e=>{console.error(e);process.exit(1)});

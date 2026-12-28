@@ -1,0 +1,856 @@
+{
+  "jz1-fix4-1000-clean.wav": {
+    "file": "jz1-fix4-1000-clean.wav",
+    "samples": 13445,
+    "snr": 49.13,
+    "codec": "ima",
+    "hash": "bf3bc75a20f182acfde18eff873f91caf36108121c7d07391111bb01beb41144"
+  },
+  "jz1-fix4-1600-clean.wav": {
+    "file": "jz1-fix4-1600-clean.wav",
+    "samples": 8847,
+    "snr": 48.08,
+    "codec": "ima",
+    "hash": "cc8ccaf47a19414d8d46d2a717a431d8ecf453ceaa9ffa2deb866385a1082421"
+  },
+  "jz1-fix4-2200-clean.wav": {
+    "file": "jz1-fix4-2200-clean.wav",
+    "samples": 12915,
+    "snr": 48.31,
+    "codec": "ima",
+    "hash": "adf03e554ab158ee06e489510a777747f5544249a958bb0947950f1d2083ed81"
+  },
+  "jz1-fix4-2800-clean.wav": {
+    "file": "jz1-fix4-2800-clean.wav",
+    "samples": 19951,
+    "snr": 46.94,
+    "codec": "ima",
+    "hash": "0af92b4b0e52521a8493033415633f3794e44ab25a5d913ff338d47cc5da2fb8"
+  },
+  "jz1-fix4-3400-clean.wav": {
+    "file": "jz1-fix4-3400-clean.wav",
+    "samples": 19940,
+    "snr": 46.82,
+    "codec": "ima",
+    "hash": "539fbdfe2c025890a4bb2ae37e5da26b87275af899b9a184dfd7d8020b11c3bb"
+  },
+  "jz1-fix4-4000-clean.wav": {
+    "file": "jz1-fix4-4000-clean.wav",
+    "samples": 10918,
+    "snr": 44.75,
+    "codec": "ima",
+    "hash": "a876c589e3f323e78e93cf1cf8fbaf331eaf37fb09c2256e9a28c4eeca6be1cc"
+  },
+  "jz1-fix4-5000-clean.wav": {
+    "file": "jz1-fix4-5000-clean.wav",
+    "samples": 10473,
+    "snr": 43.92,
+    "codec": "ima",
+    "hash": "20f7fa205b171381eda29e8c86b9b71a8c3e8ad8c6e131c4e86bc1d7a4d45b33"
+  },
+  "jz1-fix4-6000-clean.wav": {
+    "file": "jz1-fix4-6000-clean.wav",
+    "samples": 10478,
+    "snr": 46.63,
+    "codec": "ima",
+    "hash": "61645acf6844d274a8cf13310f4092dfaa85dd4671e7bd5229366fb74dce17a3"
+  },
+  "jz1-phase-v5-7000.wav": {
+    "file": "jz1-phase-v5-7000.wav",
+    "samples": 10612,
+    "snr": 47.18,
+    "codec": "ima",
+    "hash": "00497f1f72c09fea197b9e900345cf6f2730475208e1b6c39a83a2fea98ee460"
+  },
+  "jz2-low3-1200-clean.wav": {
+    "file": "jz2-low3-1200-clean.wav",
+    "samples": 20450,
+    "snr": 37.73,
+    "codec": "ima",
+    "hash": "09f3128fa0b0c6481b1c474ba4f3bababbcf4f6a9620aec7cf93923092173887"
+  },
+  "jz2-low3-1700-clean.wav": {
+    "file": "jz2-low3-1700-clean.wav",
+    "samples": 9698,
+    "snr": 42.7,
+    "codec": "ima",
+    "hash": "a91e79aadcf94eff1061789953b756ca096a2a65509873165cadfbc16128ebb5"
+  },
+  "jz2-low3-2300-clean.wav": {
+    "file": "jz2-low3-2300-clean.wav",
+    "samples": 9689,
+    "snr": 41.4,
+    "codec": "ima",
+    "hash": "ba60be95f32ae0c170ba81f6d995885528b78695b93cae235f45dc8162e3b08e"
+  },
+  "jz2-low3-3000-clean.wav": {
+    "file": "jz2-low3-3000-clean.wav",
+    "samples": 20629,
+    "snr": 35.87,
+    "codec": "ima",
+    "hash": "dc69ef3ee210ed963633c8d2fd630900080e76b56f0c27e16c6516d948e21777"
+  },
+  "jz2-low3-3500-clean.wav": {
+    "file": "jz2-low3-3500-clean.wav",
+    "samples": 20430,
+    "snr": 37.1,
+    "codec": "ima",
+    "hash": "a6db500bed0f240afaca4a296b5b9f7b09d2f7a2e82d548fa670f914167be647"
+  },
+  "jz2-low3-4000-clean.wav": {
+    "file": "jz2-low3-4000-clean.wav",
+    "samples": 9294,
+    "snr": 31.57,
+    "codec": "ima",
+    "hash": "1f7fb1b57050322ee71d3c0bb230f507b343a0528896450803d3445fb9eaba3c"
+  },
+  "jz2-5000-clean.wav": {
+    "file": "jz2-5000-clean.wav",
+    "samples": 24192,
+    "snr": 24.86,
+    "codec": "ima",
+    "hash": "0cd3f5666193a8d19b282c177710e6b61fa69e9362a03b13a5a2127fa66820b6"
+  },
+  "jz2-upper-v5-6000.wav": {
+    "file": "jz2-upper-v5-6000.wav",
+    "samples": 23040,
+    "snr": 20.71,
+    "codec": "ima",
+    "hash": "3bd71087bf8c5725ef35998a6bf8f643d07d1f7ee60ba4d3732cc91a5664177a"
+  },
+  "jz2-upper-v5-7200.wav": {
+    "file": "jz2-upper-v5-7200.wav",
+    "samples": 24000,
+    "snr": 24.35,
+    "codec": "ima",
+    "hash": "15c705528e0d1b36b74b896870341dffb0dc1a7a4a0dfcdb1ba8cebccf802aa7"
+  },
+  "b13-1100-clean.wav": {
+    "file": "b13-1100-clean.wav",
+    "samples": 31419,
+    "snr": 49.03,
+    "codec": "ima",
+    "hash": "c8e782b8e11ab9978dcf9001c77b27357e1d216fddae58e58f3676301ae85aaf"
+  },
+  "b13-2200-clean.wav": {
+    "file": "b13-2200-clean.wav",
+    "samples": 23565,
+    "snr": 36.6,
+    "codec": "ima",
+    "hash": "666cc6e557b0611ec913763f6dd1a4f889b07ae7458039a6d2f36ddf52de466a"
+  },
+  "b13-3300-clean.wav": {
+    "file": "b13-3300-clean.wav",
+    "samples": 23565,
+    "snr": 33.65,
+    "codec": "ima",
+    "hash": "8fcfdbaa92988223ef21eb09f4852596f3274f46615b43acc74066338711df85"
+  },
+  "b13-4400-clean.wav": {
+    "file": "b13-4400-clean.wav",
+    "samples": 23565,
+    "snr": 34.58,
+    "codec": "ima",
+    "hash": "759e72afcdab5e03eb2484e024df5db77cddce0dc587fc709c3ccefd44cf3568"
+  },
+  "b13-5500-clean.wav": {
+    "file": "b13-5500-clean.wav",
+    "samples": 23565,
+    "snr": 26.85,
+    "codec": "ima",
+    "hash": "62049a03c0d86e0b9769624c7ad0303cf979851d86cddd09d3b32dd5a511cda2"
+  },
+  "b13-phase-v5-6500.wav": {
+    "file": "b13-phase-v5-6500.wav",
+    "samples": 23925,
+    "snr": 25.64,
+    "codec": "ima",
+    "hash": "f349ddd7b4efd59e91ee71c4b49d4564f8262dbf7f1abc513bd3673afd110f27"
+  },
+  "b13-phase-v5-7500.wav": {
+    "file": "b13-phase-v5-7500.wav",
+    "samples": 24192,
+    "snr": 24.23,
+    "codec": "ima",
+    "hash": "fd4c1ebb5680d1e2488813355807089a5fe5da60202376264dd4b07889dcbf96"
+  },
+  "rb26-1100-clean.wav": {
+    "file": "rb26-1100-clean.wav",
+    "samples": 31419,
+    "snr": 52.03,
+    "codec": "ima",
+    "hash": "ae3257dd7b58240d6bbd59cf1978eaef8cafcd2d8beffc0dbe2057810a4be069"
+  },
+  "rb26-2000-clean.wav": {
+    "file": "rb26-2000-clean.wav",
+    "samples": 25920,
+    "snr": 49.76,
+    "codec": "ima",
+    "hash": "20a302c4b3357c682835c02db1da6665a405d591e63e1f5dece7c1d053dde5c4"
+  },
+  "rb26-3000-clean.wav": {
+    "file": "rb26-3000-clean.wav",
+    "samples": 23040,
+    "snr": 49.25,
+    "codec": "ima",
+    "hash": "6a2ecfba44e8b773490f8ae0b9ce62def9810ca596f0a3db1093ef32d7aa2a97"
+  },
+  "rb26-4000-clean.wav": {
+    "file": "rb26-4000-clean.wav",
+    "samples": 23760,
+    "snr": 45.96,
+    "codec": "ima",
+    "hash": "3df434a56c22b378eba88c24794993eb812fa0935c8137fb4c96e622615987a1"
+  },
+  "rb26-5000-clean.wav": {
+    "file": "rb26-5000-clean.wav",
+    "samples": 24192,
+    "snr": 44.27,
+    "codec": "ima",
+    "hash": "39a741f9f2cd9e5ba45d24f3f8133eebd2ed3d38719646867b8dbc62610e27d6"
+  },
+  "rb26-6000-clean.wav": {
+    "file": "rb26-6000-clean.wav",
+    "samples": 23040,
+    "snr": 40.48,
+    "codec": "ima",
+    "hash": "19f2f8edf847ce23bbd2f5c9105d7dc28c9845cb83215f6ae25a0f3a423ed132"
+  },
+  "rb26-upper-v5-7000.wav": {
+    "file": "rb26-upper-v5-7000.wav",
+    "samples": 23451,
+    "snr": 39.61,
+    "codec": "ima",
+    "hash": "cdb16c913febad06ba64e8d169b3ad8238a0c39868587ed0ee316d5e796bd6ba"
+  },
+  "rb26-upper-v5-7800.wav": {
+    "file": "rb26-upper-v5-7800.wav",
+    "samples": 23262,
+    "snr": 38.54,
+    "codec": "ima",
+    "hash": "c3aceb66deed34a079a6d2d33c91b4b0084fbac17e87f8fc99e823eb19cc9d5f"
+  },
+  "f20c-1000-clean.wav": {
+    "file": "f20c-1000-clean.wav",
+    "samples": 34560,
+    "snr": 33.17,
+    "codec": "ima",
+    "hash": "c4e13c371adb65d41713cf8d2ee3d35340ce1322f73f117902b6d7801d973d21"
+  },
+  "f20c-2000-clean.wav": {
+    "file": "f20c-2000-clean.wav",
+    "samples": 25920,
+    "snr": 32.71,
+    "codec": "ima",
+    "hash": "e64f30e462f1eba371a70c51c2d05c0cd3688426220f02d0df7d3d56da52c360"
+  },
+  "f20c-3000-clean.wav": {
+    "file": "f20c-3000-clean.wav",
+    "samples": 23040,
+    "snr": 34.71,
+    "codec": "ima",
+    "hash": "c5198036b89779352891050c242998f378cc2763df84169e123791ab45a04a28"
+  },
+  "f20c-4000-clean.wav": {
+    "file": "f20c-4000-clean.wav",
+    "samples": 23760,
+    "snr": 31.78,
+    "codec": "ima",
+    "hash": "fc9458e9f0b84918b14f5be8ba067f2e84ff3397a1afd2aa5d8ab3d5345e2eb4"
+  },
+  "f20c-5000-clean.wav": {
+    "file": "f20c-5000-clean.wav",
+    "samples": 24192,
+    "snr": 30.78,
+    "codec": "ima",
+    "hash": "5a17185d8fbe169e1adf866d661679720485a269e5e2852b459b011cfcd76d93"
+  },
+  "f20c-6000-clean.wav": {
+    "file": "f20c-6000-clean.wav",
+    "samples": 23040,
+    "snr": 28.56,
+    "codec": "ima",
+    "hash": "15222c92b8e5e7f8df211faa319514d4381d58adad3bea219139c7d166013d56"
+  },
+  "f20c-7000-clean.wav": {
+    "file": "f20c-7000-clean.wav",
+    "samples": 23451,
+    "snr": 22.67,
+    "codec": "ima",
+    "hash": "87b1a18359f2b266417998164f3a4a2e0c77154f818cfe7674efbff0e2e4d88b"
+  },
+  "f20c-upper-v5-8000.wav": {
+    "file": "f20c-upper-v5-8000.wav",
+    "samples": 23760,
+    "snr": 22.05,
+    "codec": "ima",
+    "hash": "544dd453f13278fcd78f9fa3d4be13deb9f806339556e082ce33ca6352f2cb16"
+  },
+  "f20c-upper-v5-8500.wav": {
+    "file": "f20c-upper-v5-8500.wav",
+    "samples": 23379,
+    "snr": 21.95,
+    "codec": "ima",
+    "hash": "e00b3ece17a524cda8df0238b94eb8daa67a56d83e0062cabd5202572a4573f5"
+  },
+  "flat930-1100-clean.wav": {
+    "file": "flat930-1100-clean.wav",
+    "samples": 31419,
+    "snr": 54.31,
+    "codec": "ima",
+    "hash": "13474298922e467a3b25d24bc63ac569e1765ff9641ad9652dc73cf765eebff9"
+  },
+  "flat930-2000-clean.wav": {
+    "file": "flat930-2000-clean.wav",
+    "samples": 25920,
+    "snr": 46.2,
+    "codec": "ima",
+    "hash": "1b1cca4a8113d1b3e93feef574902270d8f5f3ed53529cd624f1a385678dbadf"
+  },
+  "flat930-2800-clean.wav": {
+    "file": "flat930-2800-clean.wav",
+    "samples": 24687,
+    "snr": 45.07,
+    "codec": "ima",
+    "hash": "9b2ae4eab264fb260847f5a6e2a8ff0a20c7d18dfc03f80d34e7d8cc6b0a8370"
+  },
+  "flat930-3600-clean.wav": {
+    "file": "flat930-3600-clean.wav",
+    "samples": 24000,
+    "snr": 43.3,
+    "codec": "ima",
+    "hash": "3ac48aa25aad52a4fde7cd6167d93d8c7954c4609a8e74b300c709cd0ad4f22b"
+  },
+  "flat930-4400-clean.wav": {
+    "file": "flat930-4400-clean.wav",
+    "samples": 23565,
+    "snr": 34.51,
+    "codec": "ima",
+    "hash": "7fd83a0f6f021e8c647166fe0a1e3cdae93939b5f1b63a7ae2caad93f2170c7f"
+  },
+  "flat930-5200-clean.wav": {
+    "file": "flat930-5200-clean.wav",
+    "samples": 23262,
+    "snr": 36.14,
+    "codec": "ima",
+    "hash": "d6579702883409bd2b490ad9f8ad5601993f98401808567ce56156fc54ce3a6c"
+  },
+  "flat930-6000-clean.wav": {
+    "file": "flat930-6000-clean.wav",
+    "samples": 23040,
+    "snr": 23.13,
+    "codec": "ima",
+    "hash": "e17410eb27dc55c5550404fc86c6da1fc2fa0486d15ebff594916fc354556270"
+  },
+  "ls3-low3-1000-clean.wav": {
+    "file": "ls3-low3-1000-clean.wav",
+    "samples": 19554,
+    "snr": 56.59,
+    "codec": "ima",
+    "hash": "9eab7c4128be5bce4d63460bfefb3f99c558fe7c75694d3040a8e7fe736fb62f"
+  },
+  "ls3-low3-1600-clean.wav": {
+    "file": "ls3-low3-1600-clean.wav",
+    "samples": 9283,
+    "snr": 46.05,
+    "codec": "ima",
+    "hash": "ac0b3aa6fd37a9dba4c091d24623d97684db7de622a46e9c9861266ac1d54c5d"
+  },
+  "ls3-low3-2200-clean.wav": {
+    "file": "ls3-low3-2200-clean.wav",
+    "samples": 10046,
+    "snr": 43.89,
+    "codec": "ima",
+    "hash": "daf3b518cb791d7dfe8bf1c53c06bf38139a559aeb82ea7db26357cae9c3011b"
+  },
+  "ls3-low3-2800-clean.wav": {
+    "file": "ls3-low3-2800-clean.wav",
+    "samples": 19922,
+    "snr": 44.5,
+    "codec": "ima",
+    "hash": "a0a4f9fa6d39993938a298350384f204efbdb375d34f21f8212a7780497f8c4c"
+  },
+  "ls3-low3-3400-clean.wav": {
+    "file": "ls3-low3-3400-clean.wav",
+    "samples": 20137,
+    "snr": 44.0,
+    "codec": "ima",
+    "hash": "636c0b9d27cff07c54e2e1af469a9e36c746d96716ff47bf1f3b747d3cb8d7fe"
+  },
+  "ls3-low3-4000-clean.wav": {
+    "file": "ls3-low3-4000-clean.wav",
+    "samples": 16218,
+    "snr": 37.2,
+    "codec": "ima",
+    "hash": "8d0c441cfba082c60c04f8f0c5db7c7f36b9b69b95f36b1f511e65b4054773b0"
+  },
+  "ls3-upper-v5-5000.wav": {
+    "file": "ls3-upper-v5-5000.wav",
+    "samples": 24192,
+    "snr": 28.57,
+    "codec": "ima",
+    "hash": "4e756e0ec1fc6d4478fc1440406f70281a9cfb10c307aec7a61642bb5b8f16c9"
+  },
+  "ls3-phase-v5-6000.wav": {
+    "file": "ls3-phase-v5-6000.wav",
+    "samples": 23040,
+    "snr": 29.17,
+    "codec": "ima",
+    "hash": "624e17443c311223c050c16fd80d6af6cdc490028f7731635448857f3db32e87"
+  },
+  "ls3-phase-v5-6500.wav": {
+    "file": "ls3-phase-v5-6500.wav",
+    "samples": 23925,
+    "snr": 27.88,
+    "codec": "ima",
+    "hash": "f379dbe2c6f665df4f4c027cd378331947b5da96b7ba997f394491cb001b1def"
+  },
+  "a4ge16-v5-1100.wav": {
+    "file": "a4ge16-v5-1100.wav",
+    "samples": 44509,
+    "snr": 31.57,
+    "codec": "ima",
+    "hash": "ef60bc7d19b9fcba7d47ed50c6123f0ebe1fefc0edf64127628dce7e063a69f0"
+  },
+  "a4ge16-v5-1550.wav": {
+    "file": "a4ge16-v5-1550.wav",
+    "samples": 31587,
+    "snr": 27.09,
+    "codec": "ima",
+    "hash": "665c508325cd8e07e5ac6193647bbdff150d8d25f33ac5db289dda713c243e91"
+  },
+  "a4ge16-phase-v5-2100.wav": {
+    "file": "a4ge16-phase-v5-2100.wav",
+    "samples": 20571,
+    "snr": 23.46,
+    "codec": "ima",
+    "hash": "39eea12bb079f7590a104c791d6b678443bfc6ce2c17416dcb5c41a6bef8ed6b"
+  },
+  "a4ge16-phase-v5-2650.wav": {
+    "file": "a4ge16-phase-v5-2650.wav",
+    "samples": 16302,
+    "snr": 21.86,
+    "codec": "ima",
+    "hash": "2c848a999e990855775f307aaacb917f638a40056695c72453849416a359666b"
+  },
+  "a4ge16-phase-v5-3200.wav": {
+    "file": "a4ge16-phase-v5-3200.wav",
+    "samples": 13500,
+    "snr": 21.57,
+    "codec": "ima",
+    "hash": "330ed6f474cb2cbf4efdf82b39809f96e7d3b686ddd04472b0d8668871c29593"
+  },
+  "a4ge16-v5-3800.wav": {
+    "file": "a4ge16-v5-3800.wav",
+    "samples": 65937,
+    "snr": 28.82,
+    "codec": "ima",
+    "hash": "0cab4d5d471d74b379390b125863eeb8218dc73cc0210b8a1e6f4ed82245c900"
+  },
+  "a4ge16-v5-4400.wav": {
+    "file": "a4ge16-v5-4400.wav",
+    "samples": 56291,
+    "snr": 26.6,
+    "codec": "ima",
+    "hash": "5321abd26db7d879338a20d5a25d6b7d49bfde10a7badaf7ba3391595417d806"
+  },
+  "a4ge16-phase-v5-5000.wav": {
+    "file": "a4ge16-phase-v5-5000.wav",
+    "samples": 49536,
+    "snr": 25.5,
+    "codec": "ima",
+    "hash": "f1faf3bf5457499d5a5250dfdbac37f7c4dc7582ae6717fd039060c639153e06"
+  },
+  "a4ge16-6000-clean.wav": {
+    "file": "a4ge16-6000-clean.wav",
+    "samples": 23040,
+    "snr": 29.17,
+    "codec": "ima",
+    "hash": "b545f079d5273920d31c87f10b9bb24edf7005689e3d1c2b89e7a170e966d8d1"
+  },
+  "a4ge16-7600-clean.wav": {
+    "file": "a4ge16-7600-clean.wav",
+    "samples": 23874,
+    "snr": 27.61,
+    "codec": "ima",
+    "hash": "d5e455d6a249a83874dfde8a9da05026793d524178caeb5e4517bf9fbf92f59d"
+  },
+  "vq35-family-v198-1000.wav": {
+    "file": "vq35-family-v198-1000.wav",
+    "samples": 21399,
+    "snr": 43.72,
+    "codec": "ima",
+    "hash": "b872b43c591b52e1ba0b817f47603d80b26a4ce6cc0f27cfb36209b9d38adce8"
+  },
+  "vq35-family-v198-1500.wav": {
+    "file": "vq35-family-v198-1500.wav",
+    "samples": 20635,
+    "snr": 46.88,
+    "codec": "ima",
+    "hash": "b6ba20455994c801b84ed4ba91e1b9996bab20d0981631540130b9b9adc63cd0"
+  },
+  "vq35-family-v198-2000.wav": {
+    "file": "vq35-family-v198-2000.wav",
+    "samples": 20370,
+    "snr": 38.68,
+    "codec": "ima",
+    "hash": "fab45ef260dc82d3bd9fd8e4cce4a1227524c9f7997d360b13058665e73f9d6e"
+  },
+  "vq35-family-v198-3000.wav": {
+    "file": "vq35-family-v198-3000.wav",
+    "samples": 19983,
+    "snr": 46.23,
+    "codec": "ima",
+    "hash": "67b2670f2d80a72f74ac50e81ef0cbd8af68b577ee462cafd5eef7e2fe3d0337"
+  },
+  "vq35-family-v198-4000.wav": {
+    "file": "vq35-family-v198-4000.wav",
+    "samples": 20332,
+    "snr": 37.44,
+    "codec": "ima",
+    "hash": "1fd2e553809f077b9e4169b81bc92c1cec60ad309189984caf5846316bc4bee9"
+  },
+  "vq35-family-v198-5000.wav": {
+    "file": "vq35-family-v198-5000.wav",
+    "samples": 20435,
+    "snr": 36.91,
+    "codec": "ima",
+    "hash": "b8b2a614e816315947dd54fe938daf4d9b20c17b3e2311fa7549f6c742d76d53"
+  },
+  "vq35-family-v198-5900.wav": {
+    "file": "vq35-family-v198-5900.wav",
+    "samples": 20561,
+    "snr": 35.22,
+    "codec": "ima",
+    "hash": "ed9d7ae5bfe698c76a9b764b08121d4de92e091062b70541928181bf13ce026f"
+  },
+  "horn-hilux-short": {
+    "file": "events-audio/horn-hilux-short.wav",
+    "samples": 11040,
+    "snr": 22.18,
+    "codec": "ima",
+    "hash": "d70c1be82a54d162b35e88e19ec18136dd17f00199c621cb0e29aa2d5925a8e8"
+  },
+  "horn-hilux-long": {
+    "file": "events-audio/horn-hilux-long.wav",
+    "samples": 19920,
+    "snr": 22.19,
+    "codec": "ima",
+    "hash": "9385aeb0db299ab64835bfe95b0489b72f3e0f97f2c93d7f79f2d80b41dd4b3c"
+  },
+  "horn-civic-short": {
+    "file": "events-audio/horn-civic-short.wav",
+    "samples": 11760,
+    "snr": 22.85,
+    "codec": "ima",
+    "hash": "0ee0ed1a6f986863beb97e7184f63182a7c8efeed6094ddc8a3f13fc7ac2dd26"
+  },
+  "horn-civic-long": {
+    "file": "events-audio/horn-civic-long.wav",
+    "samples": 19920,
+    "snr": 22.78,
+    "codec": "ima",
+    "hash": "2e36e2e773f677838fef798ce85e36779c3a900abcf925e5ca2a58d29e269bc2"
+  },
+  "horn-prius-short": {
+    "file": "events-audio/horn-prius-short.wav",
+    "samples": 13440,
+    "snr": 31.45,
+    "codec": "ima",
+    "hash": "10d989631b065edea8c511428a902b95cac30cf2477c7a5628b4fde4d5c06418"
+  },
+  "horn-prius-long": {
+    "file": "events-audio/horn-prius-long.wav",
+    "samples": 19920,
+    "snr": 32.09,
+    "codec": "ima",
+    "hash": "e4e1170e4ad0ce3dd6b86e58e1ff2118fa2dbb60af496f01050f6d4c1c240d4f"
+  },
+  "horn-corolla-short": {
+    "file": "events-audio/horn-corolla-short.wav",
+    "samples": 13440,
+    "snr": 28.92,
+    "codec": "ima",
+    "hash": "e6765fa95b53d425ddfee254c1957e7690e8cc93559fa8b9bb4cefefa1e751b8"
+  },
+  "horn-corolla-long": {
+    "file": "events-audio/horn-corolla-long.wav",
+    "samples": 19920,
+    "snr": 28.71,
+    "codec": "ima",
+    "hash": "4c3978b3454fdbc3fb4eacb70287fae786f72f130341a1e0a792621770552d66"
+  },
+  "horn-swift-short": {
+    "file": "events-audio/horn-swift-short.wav",
+    "samples": 16320,
+    "snr": 22.03,
+    "codec": "ima",
+    "hash": "37a9426c93c22fd6ecee21e924de12bb73151bb49ed8302efcc5765b09caaf2d"
+  },
+  "horn-swift-long": {
+    "file": "events-audio/horn-swift-long.wav",
+    "samples": 19920,
+    "snr": 21.43,
+    "codec": "ima",
+    "hash": "fde6c92d8781d1e4a75327599311f0d848b8e604044dd8d4361566665068f660"
+  },
+  "horn-jimnyja-short": {
+    "file": "events-audio/horn-jimnyja-short.wav",
+    "samples": 14160,
+    "snr": 26.17,
+    "codec": "ima",
+    "hash": "2e49d0630ca1f731bf11e2d11b1b3ad691c68741303ae493adf71c65d47bdf10"
+  },
+  "horn-jimnyja-long": {
+    "file": "events-audio/horn-jimnyja-long.wav",
+    "samples": 19920,
+    "snr": 26.31,
+    "codec": "ima",
+    "hash": "19cfc19f208c05230dd29d2010e135a93757cdfd476c58547427b1e75c6f3f9d"
+  },
+  "horn-subaru-short": {
+    "file": "events-audio/horn-subaru-short.wav",
+    "samples": 5520,
+    "snr": 23.83,
+    "codec": "ima",
+    "hash": "456c55729f82befe9a3d00768e6180b98cd5245d01cb47e3eb991f1b6d60e507"
+  },
+  "horn-subaru-long": {
+    "file": "events-audio/horn-subaru-long.wav",
+    "samples": 11040,
+    "snr": 21.98,
+    "codec": "ima",
+    "hash": "a9531dfdc4240cb502893d474206f6a21659dbfabce14af52ba1b89e15c80af2"
+  },
+  "horn-hiace-short": {
+    "file": "events-audio/horn-hiace-short.wav",
+    "samples": 13200,
+    "snr": 26.91,
+    "codec": "ima",
+    "hash": "f3a17f467a264566413ffdb645162f96b97503dec8c740eeac9fc0bc93ef7fd9"
+  },
+  "horn-hiace-long": {
+    "file": "events-audio/horn-hiace-long.wav",
+    "samples": 19920,
+    "snr": 26.78,
+    "codec": "ima",
+    "hash": "6d8497c0c0f4dd1b6a20790d7ef02847621611501ca36985c0b8c05f5de89138"
+  },
+  "horn-isuzu2-short": {
+    "file": "events-audio/horn-isuzu2-short.wav",
+    "samples": 10800,
+    "snr": 29.91,
+    "codec": "ima",
+    "hash": "a36e73d859bdf51b3a29b1537be9de54a5f223a083ce831c1fe26c6ec3ba85ac"
+  },
+  "horn-isuzu2-long": {
+    "file": "events-audio/horn-isuzu2-long.wav",
+    "samples": 22560,
+    "snr": 30.3,
+    "codec": "ima",
+    "hash": "256198500e1e4b8e8b56c7cde52a21940288d3c5e0620dfd5a88315689bee819"
+  },
+  "horn-isuzu-short": {
+    "file": "events-audio/horn-isuzu-short.wav",
+    "samples": 17280,
+    "snr": 28.06,
+    "codec": "ima",
+    "hash": "9f04a063bdeccfd6bcd7499af211b329788d679355a8ef9af65e0c013113d95b"
+  },
+  "horn-isuzu-long": {
+    "file": "events-audio/horn-isuzu-long.wav",
+    "samples": 19920,
+    "snr": 27.33,
+    "codec": "ima",
+    "hash": "13b0485c4780acdc58642e719586ef38ddcb304225d126851c496aac2d7d7f77"
+  },
+  "horn-rosa-short": {
+    "file": "events-audio/horn-rosa-short.wav",
+    "samples": 16320,
+    "snr": 27.97,
+    "codec": "ima",
+    "hash": "269569b6252f7d5cc0903cf511f31240b30168a29acf723a7f80b269837e747e"
+  },
+  "horn-rosa-long": {
+    "file": "events-audio/horn-rosa-long.wav",
+    "samples": 26160,
+    "snr": 26.84,
+    "codec": "ima",
+    "hash": "2ccd52413342094ccde2a927013be8f531741fc06a94b636a5ee44882d8707cd"
+  },
+  "horn-scania-semi-short": {
+    "file": "events-audio/horn-scania-semi-short.wav",
+    "samples": 11280,
+    "snr": 26.92,
+    "codec": "ima",
+    "hash": "f407a632a07bb2445f207a63e7760e2057ef28166d5b7043b88f3c9076004da9"
+  },
+  "horn-scania-semi-long": {
+    "file": "events-audio/horn-scania-semi-long.wav",
+    "samples": 38640,
+    "snr": 27.33,
+    "codec": "ima",
+    "hash": "b1b24e04beb39ee93aa13e0948739a0ef0bb5ef35bb891b0ed70594c7cc552bb"
+  },
+  "horn-vfr-short": {
+    "file": "events-audio/horn-vfr-short.wav",
+    "samples": 7200,
+    "snr": 22.5,
+    "codec": "ima",
+    "hash": "073397086ee99224ba9befaa706d3f079a1e19651235e865dc6bf31b880f28fd"
+  },
+  "horn-vfr-long": {
+    "file": "events-audio/horn-vfr-long.wav",
+    "samples": 29760,
+    "snr": 22.29,
+    "codec": "ima",
+    "hash": "953a91db210f03e174c480c8f8f4143f68e3d9ae422b15c8d301c6404ef81402"
+  },
+  "horn-z33-short": {
+    "file": "events-audio/horn-z33-short.wav",
+    "samples": 18720,
+    "snr": 33.27,
+    "codec": "ima",
+    "hash": "7f91f05bc8c6719b2eec03fda3aa5ab20077b318b92ad3112699b517602f17e4"
+  },
+  "horn-z33-long": {
+    "file": "events-audio/horn-z33-long.wav",
+    "samples": 26400,
+    "snr": 33.71,
+    "codec": "ima",
+    "hash": "49ae7a080ec4805b18c31ddb725da857aba15abd53aaaa9e97cb63f0e5e425cc"
+  },
+  "impact-light-0": {
+    "file": "events-audio/impact-light-0.wav",
+    "samples": 12000,
+    "snr": 21.51,
+    "codec": "ima",
+    "hash": "abd52a7f10b6832bc8a8e43065e818cfc6106a1c50d59776568c6413df3058be"
+  },
+  "impact-light-1": {
+    "file": "events-audio/impact-light-1.wav",
+    "samples": 11280,
+    "snr": 17.45,
+    "codec": "ima",
+    "hash": "3e896c9168925309293327c98c7b6a1f02176404b6b7f350e29ace9eae4a753a"
+  },
+  "impact-light-2": {
+    "file": "events-audio/impact-light-2.wav",
+    "samples": 17520,
+    "snr": 21.73,
+    "codec": "ima",
+    "hash": "4e73e65c4a03716e9a8a26fff5aa58f55dbe94f78ec1dfc61b34dc178c3c2665"
+  },
+  "impact-medium-0": {
+    "file": "events-audio/impact-medium-0.wav",
+    "samples": 30960,
+    "snr": 31.34,
+    "codec": "ima",
+    "hash": "3b3fca5fc686ca9c090f915fa8016434710647e1d0878b9804ff474fc9f6e866"
+  },
+  "impact-medium-1": {
+    "file": "events-audio/impact-medium-1.wav",
+    "samples": 35040,
+    "snr": 29.52,
+    "codec": "ima",
+    "hash": "876cb93cc5c24f47f7dca27dff78bd1c581c925d568c0789167b93b421bbf46b"
+  },
+  "impact-medium-2": {
+    "file": "events-audio/impact-medium-2.wav",
+    "samples": 34080,
+    "snr": 29.58,
+    "codec": "ima",
+    "hash": "57195c0b84defcabc0a39fc94ee2d664d32c135bfe9d3afed68c390e7fa74a82"
+  },
+  "impact-heavy-0": {
+    "file": "events-audio/impact-heavy-0.wav",
+    "samples": 45120,
+    "snr": 26.07,
+    "codec": "ima",
+    "hash": "f69c7077945e6fa609979c261171f50f824f14dfd6cdf6347a9d3d54f7bd456e"
+  },
+  "impact-heavy-1": {
+    "file": "events-audio/impact-heavy-1.wav",
+    "samples": 42240,
+    "snr": 25.82,
+    "codec": "ima",
+    "hash": "2e1c413332677eb4845d3a7e78f600d38b2f4f440ada058b93dd57e58bb50da6"
+  },
+  "impact-heavy-2": {
+    "file": "events-audio/impact-heavy-2.wav",
+    "samples": 44160,
+    "snr": 25.31,
+    "codec": "ima",
+    "hash": "b598b2c25e3a32bd77c5893f909cbaf0b288ef04753e232de6e6db236d65908b"
+  },
+  "glass": {
+    "file": "events-audio/glass.wav",
+    "samples": 54000,
+    "snr": 99.0,
+    "codec": "pcm",
+    "hash": "76bb9faa89b38c1ac071ddb06df22ec2b25a7058a99ed320772e0f67a627a409"
+  },
+  "scrape": {
+    "file": "events-audio/scrape.wav",
+    "samples": 30960,
+    "snr": 19.73,
+    "codec": "ima",
+    "hash": "651dc6a83a7b71206c3c8b87e7bc5d2ca491d96c309f80debdeab9722480e76a"
+  },
+  "tire": {
+    "file": "events-audio/tire.wav",
+    "samples": 34440,
+    "snr": 25.46,
+    "codec": "ima",
+    "hash": "244fc7fe48e18843c7ddea8e01cf8ee49624c786078ab8593ec6036b29710393"
+  },
+  "gravel": {
+    "file": "events-audio/gravel.wav",
+    "samples": 69840,
+    "snr": 29.45,
+    "codec": "ima",
+    "hash": "d68fa161ac14177f39f15fb0e06f5fb39b72d1bac145eee179932576a38721fd"
+  },
+  "hiss": {
+    "file": "events-audio/hiss.wav",
+    "samples": 72000,
+    "snr": 99.0,
+    "codec": "pcm",
+    "hash": "34d9c851948dd5541459514c934e50fdfca0d731b29cc9fc5211b9b43add0b8a"
+  },
+  "siren": {
+    "file": "events-audio/siren.wav",
+    "samples": 66240,
+    "snr": 24.7,
+    "codec": "ima",
+    "hash": "07d7ebda6e8d8ad8202ee3cd1d2a6642f60e274f4a3101c22d1fa8943d79d4d3"
+  },
+  "alarm-combo": {
+    "file": "events-audio/alarm-combo.wav",
+    "samples": 94320,
+    "snr": 27.75,
+    "codec": "ima",
+    "hash": "c41ea959ea8413d2b0ae7be7961d05f6d2714722fa2e4b3594298ca7ce47c6e8"
+  },
+  "indicator": {
+    "file": "events-audio/indicator.wav",
+    "samples": 5160,
+    "snr": 23.55,
+    "codec": "ima",
+    "hash": "c76b4cfe3ed82985da4c7b6164064a702da806a6723f7cb84c321b93755c215b"
+  },
+  "turbo-spool": {
+    "file": "turbo-spool.wav",
+    "samples": 15241,
+    "snr": 19.14,
+    "codec": "ima",
+    "hash": "f1a282a412b43954186d4a4ffe2459db34c98846e8a1a7311c823d697e86de85"
+  },
+  "turbo-bov": {
+    "file": "turbo-bov.wav",
+    "samples": 10440,
+    "snr": 19.13,
+    "codec": "ima",
+    "hash": "a377477b2eef5e4358767f352a4c4a27e0d0edee962704aa5c4162a769c5ac64"
+  }
+}

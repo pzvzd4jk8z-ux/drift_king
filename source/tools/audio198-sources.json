@@ -1,0 +1,2714 @@
+{
+  "engines": {
+    "jz1": [
+      {
+        "rpm": 1000,
+        "base": 856.8240981777612,
+        "file": "jz1-fix4-1000.wav",
+        "cleanFile": "jz1-fix4-1000-clean.wav",
+        "sources": [
+          {
+            "src": "chaser-ext",
+            "time": 3.765,
+            "seconds": 0.56,
+            "measured": 856.8,
+            "variation": 0.065,
+            "cycles": 4
+          }
+        ],
+        "duration": 0.5602083333333333
+      },
+      {
+        "rpm": 1600,
+        "base": 1627.6703967446592,
+        "file": "jz1-fix4-1600.wav",
+        "cleanFile": "jz1-fix4-1600-clean.wav",
+        "sources": [
+          {
+            "src": "chaser",
+            "time": 205.925,
+            "seconds": 0.369,
+            "measured": 1627.7,
+            "variation": 0.013,
+            "cycles": 5
+          }
+        ],
+        "duration": 0.368625
+      },
+      {
+        "rpm": 2200,
+        "base": 2229.965156794425,
+        "file": "jz1-fix4-2200.wav",
+        "cleanFile": "jz1-fix4-2200-clean.wav",
+        "sources": [
+          {
+            "src": "chaser-ext",
+            "time": 5.9,
+            "seconds": 0.538,
+            "measured": 2230.0,
+            "variation": 0.015,
+            "cycles": 10
+          }
+        ],
+        "duration": 0.538125
+      },
+      {
+        "rpm": 2800,
+        "base": 2887.0733296576614,
+        "file": "jz1-fix4-2800.wav",
+        "cleanFile": "jz1-fix4-2800-clean.wav",
+        "sources": [
+          {
+            "src": "chaser",
+            "time": 27.625,
+            "seconds": 0.831,
+            "measured": 2887.1,
+            "variation": 0.021,
+            "cycles": 20
+          }
+        ],
+        "duration": 0.8312916666666667
+      },
+      {
+        "rpm": 3400,
+        "base": 2888.665997993982,
+        "file": "jz1-fix4-3400.wav",
+        "cleanFile": "jz1-fix4-3400-clean.wav",
+        "sources": [
+          {
+            "src": "chaser",
+            "time": 27.735,
+            "seconds": 0.831,
+            "measured": 2888.7,
+            "variation": 0.019,
+            "cycles": 20
+          }
+        ],
+        "duration": 0.8308333333333333
+      },
+      {
+        "rpm": 4000,
+        "base": 4484.337790804177,
+        "file": "jz1-fix4-4000.wav",
+        "cleanFile": "jz1-fix4-4000-clean.wav",
+        "sources": [
+          {
+            "src": "chaser-ext",
+            "time": 8.349,
+            "seconds": 0.455,
+            "measured": 4484.3,
+            "variation": 0.125,
+            "cycles": 17
+          }
+        ],
+        "duration": 0.4549166666666667
+      },
+      {
+        "rpm": 5000,
+        "base": 5774.849613291321,
+        "file": "jz1-fix4-5000.wav",
+        "cleanFile": "jz1-fix4-5000-clean.wav",
+        "sources": [
+          {
+            "src": "chaser-ext",
+            "time": 25.279,
+            "seconds": 0.436,
+            "measured": 5774.8,
+            "variation": 0.104,
+            "cycles": 21
+          }
+        ],
+        "duration": 0.436375
+      },
+      {
+        "rpm": 6000,
+        "base": 6596.678755487688,
+        "file": "jz1-fix4-6000.wav",
+        "cleanFile": "jz1-fix4-6000-clean.wav",
+        "sources": [
+          {
+            "src": "chaser",
+            "time": 179.049,
+            "seconds": 0.437,
+            "measured": 6596.7,
+            "variation": 0.08,
+            "cycles": 24
+          }
+        ],
+        "duration": 0.4365833333333333
+      },
+      {
+        "rpm": 7000,
+        "base": 6241.990199773841,
+        "file": "jz1-fix4-7000.wav",
+        "cleanFile": "jz1-phase-v5-7000.wav",
+        "sources": [
+          {
+            "src": "chaser",
+            "time": 45.659,
+            "seconds": 0.442,
+            "measured": 6242.0,
+            "variation": 0.096,
+            "cycles": 23
+          }
+        ],
+        "duration": 0.44216666666666665
+      }
+    ],
+    "jz2": [
+      {
+        "rpm": 1200,
+        "base": 1971.638141809291,
+        "file": "jz2-low3-1200.wav",
+        "cleanFile": "jz2-low3-1200-clean.wav",
+        "sources": [
+          {
+            "src": "supra",
+            "time": 1.125,
+            "seconds": 0.852,
+            "measured": 1971.6,
+            "variation": 0.03,
+            "cycles": 14
+          }
+        ],
+        "duration": 0.8520833333333333
+      },
+      {
+        "rpm": 1700,
+        "base": 2375.747576819963,
+        "file": "jz2-low3-1700.wav",
+        "cleanFile": "jz2-low3-1700-clean.wav",
+        "sources": [
+          {
+            "src": "supra",
+            "time": 2.235,
+            "seconds": 0.404,
+            "measured": 2375.7,
+            "variation": 0.064,
+            "cycles": 8
+          }
+        ],
+        "duration": 0.40408333333333335
+      },
+      {
+        "rpm": 2300,
+        "base": 2377.9543812570955,
+        "file": "jz2-low3-2300.wav",
+        "cleanFile": "jz2-low3-2300-clean.wav",
+        "sources": [
+          {
+            "src": "supra",
+            "time": 2.255,
+            "seconds": 0.404,
+            "measured": 2378.0,
+            "variation": 0.056,
+            "cycles": 8
+          }
+        ],
+        "duration": 0.40370833333333334
+      },
+      {
+        "rpm": 3000,
+        "base": 3211.0136216006595,
+        "file": "jz2-low3-3000.wav",
+        "cleanFile": "jz2-low3-3000-clean.wav",
+        "sources": [
+          {
+            "src": "supra",
+            "time": 7.765,
+            "seconds": 0.86,
+            "measured": 3211.0,
+            "variation": 0.037,
+            "cycles": 23
+          }
+        ],
+        "duration": 0.8595416666666666
+      },
+      {
+        "rpm": 3500,
+        "base": 3242.2907488986784,
+        "file": "jz2-low3-3500.wav",
+        "cleanFile": "jz2-low3-3500-clean.wav",
+        "sources": [
+          {
+            "src": "supra",
+            "time": 11.775,
+            "seconds": 0.851,
+            "measured": 3242.3,
+            "variation": 0.013,
+            "cycles": 23
+          }
+        ],
+        "duration": 0.85125
+      },
+      {
+        "rpm": 4000,
+        "base": 4028.4054228534537,
+        "file": "jz2-low3-4000.wav",
+        "cleanFile": "jz2-low3-4000-clean.wav",
+        "sources": [
+          {
+            "src": "supra",
+            "time": 19.835,
+            "seconds": 0.387,
+            "measured": 4028.4,
+            "variation": 0.018,
+            "cycles": 13
+          }
+        ],
+        "duration": 0.38725
+      },
+      {
+        "rpm": 5000,
+        "base": 5000.0,
+        "file": "jz2-5000.wav",
+        "sources": [
+          [
+            "supra",
+            22,
+            251.6,
+            247.3
+          ],
+          [
+            "supra",
+            21.7,
+            241,
+            236.0
+          ],
+          [
+            "supra",
+            22.16,
+            259,
+            254.5
+          ]
+        ],
+        "duration": 1.008,
+        "cleanFile": "jz2-5000-clean.wav"
+      },
+      {
+        "rpm": 6000,
+        "base": 6000.0,
+        "file": "jz2-6000.wav",
+        "sources": [
+          [
+            "supra",
+            23,
+            308.7,
+            292.8
+          ],
+          [
+            "supra",
+            23.15,
+            315,
+            310.0
+          ],
+          [
+            "supra",
+            22.8,
+            293,
+            280.9
+          ]
+        ],
+        "duration": 0.96,
+        "cleanFile": "jz2-upper-v5-6000.wav"
+      },
+      {
+        "rpm": 7200,
+        "base": 7200.0,
+        "file": "jz2-7200.wav",
+        "sources": [
+          [
+            "supra",
+            24,
+            360.4,
+            355.7
+          ],
+          [
+            "supra",
+            24.3,
+            376,
+            371.1
+          ],
+          [
+            "supra",
+            24.75,
+            390,
+            390.5
+          ]
+        ],
+        "duration": 1.0,
+        "cleanFile": "jz2-upper-v5-7200.wav"
+      }
+    ],
+    "b13": [
+      {
+        "rpm": 1100,
+        "base": 1099.9713549126325,
+        "file": "b13-1100.wav",
+        "sources": [
+          [
+            "rx7-drive",
+            16,
+            75,
+            75.6
+          ],
+          [
+            "rx7-drive",
+            18,
+            75,
+            77.0
+          ],
+          [
+            "rx7-drive",
+            90,
+            75,
+            75.2
+          ]
+        ],
+        "duration": 1.309125,
+        "cleanFile": "b13-1100-clean.wav"
+      },
+      {
+        "rpm": 2200,
+        "base": 2199.8726925525143,
+        "file": "b13-2200.wav",
+        "sources": [
+          [
+            "rx7-drive",
+            5.5,
+            74.3,
+            76.5
+          ],
+          [
+            "rx7-drive",
+            16.5,
+            75,
+            77.0
+          ],
+          [
+            "rx7-drive",
+            19,
+            75,
+            77.7
+          ]
+        ],
+        "duration": 0.981875,
+        "cleanFile": "b13-2200-clean.wav"
+      },
+      {
+        "rpm": 3300,
+        "base": 3299.8090388287715,
+        "file": "b13-3300.wav",
+        "sources": [
+          [
+            "rx7-drive",
+            6,
+            106.9,
+            100.9
+          ],
+          [
+            "rx7-drive",
+            43,
+            105.1,
+            100.6
+          ],
+          [
+            "rx7-drive",
+            71,
+            100,
+            106.9
+          ]
+        ],
+        "duration": 0.981875,
+        "cleanFile": "b13-3300-clean.wav"
+      },
+      {
+        "rpm": 4400,
+        "base": 4399.745385105029,
+        "file": "b13-4400.wav",
+        "sources": [
+          [
+            "rx7-drive",
+            9,
+            142.5,
+            140.1
+          ],
+          [
+            "rx7-drive",
+            46,
+            148.3,
+            146.0
+          ],
+          [
+            "rx7-drive",
+            68,
+            146.1,
+            145.3
+          ]
+        ],
+        "duration": 0.981875,
+        "cleanFile": "b13-4400-clean.wav"
+      },
+      {
+        "rpm": 5500,
+        "base": 5499.681731381286,
+        "file": "b13-5500.wav",
+        "sources": [
+          [
+            "rx7-drive",
+            10,
+            181.6,
+            178.3
+          ],
+          [
+            "rx7-drive",
+            47,
+            184.6,
+            181.2
+          ],
+          [
+            "rx7-drive",
+            74,
+            184.2,
+            182.7
+          ]
+        ],
+        "duration": 0.981875,
+        "cleanFile": "b13-5500-clean.wav"
+      },
+      {
+        "rpm": 6500,
+        "base": 6500.313479623825,
+        "file": "b13-6500.wav",
+        "sources": [
+          [
+            "rx7-drive",
+            67,
+            209.5,
+            201.1
+          ],
+          [
+            "rx7-drive",
+            70,
+            195.9,
+            190.7
+          ],
+          [
+            "rx7-drive",
+            75,
+            199.6,
+            197.4
+          ]
+        ],
+        "duration": 0.996875,
+        "cleanFile": "b13-phase-v5-6500.wav"
+      },
+      {
+        "rpm": 7500,
+        "base": 7500.0,
+        "file": "b13-7500.wav",
+        "sources": [
+          [
+            "rx7-drive",
+            67.2,
+            220,
+            212.6
+          ],
+          [
+            "rx7-drive",
+            70.35,
+            211,
+            201.6
+          ],
+          [
+            "rx7-drive",
+            75.3,
+            215,
+            201.5
+          ]
+        ],
+        "duration": 1.008,
+        "cleanFile": "b13-phase-v5-7500.wav"
+      }
+    ],
+    "rb26": [
+      {
+        "rpm": 1100,
+        "base": 1099.9713549126325,
+        "file": "rb26-1100.wav",
+        "sources": [
+          [
+            "r33",
+            0.8,
+            64.5,
+            63.0
+          ],
+          [
+            "r33",
+            32,
+            62.6,
+            61.8
+          ],
+          [
+            "r33",
+            25,
+            74.7,
+            74.8
+          ]
+        ],
+        "duration": 1.309125,
+        "cleanFile": "rb26-1100-clean.wav"
+      },
+      {
+        "rpm": 2000,
+        "base": 2000.0,
+        "file": "rb26-2000.wav",
+        "sources": [
+          [
+            "r33",
+            2,
+            87.9,
+            86.1
+          ],
+          [
+            "r33",
+            34,
+            101.8,
+            98.4
+          ],
+          [
+            "r33",
+            86,
+            101.4,
+            99.8
+          ]
+        ],
+        "duration": 1.08,
+        "cleanFile": "rb26-2000-clean.wav"
+      },
+      {
+        "rpm": 3000,
+        "base": 3000.0,
+        "file": "rb26-3000.wav",
+        "sources": [
+          [
+            "r33",
+            4,
+            142.8,
+            139.0
+          ],
+          [
+            "r33",
+            36,
+            153.4,
+            150.1
+          ],
+          [
+            "r33",
+            205,
+            144.7,
+            143.4
+          ]
+        ],
+        "duration": 0.96,
+        "cleanFile": "rb26-3000-clean.wav"
+      },
+      {
+        "rpm": 4000,
+        "base": 4000.0,
+        "file": "rb26-4000.wav",
+        "sources": [
+          [
+            "r33",
+            6,
+            209.1,
+            205.7
+          ],
+          [
+            "r33",
+            92,
+            215.0,
+            211.3
+          ],
+          [
+            "r33",
+            210,
+            208.7,
+            207.3
+          ]
+        ],
+        "duration": 0.99,
+        "cleanFile": "rb26-4000-clean.wav"
+      },
+      {
+        "rpm": 5000,
+        "base": 5000.0,
+        "file": "rb26-5000.wav",
+        "sources": [
+          [
+            "r33",
+            7,
+            245.0,
+            241.7
+          ],
+          [
+            "r33",
+            212,
+            244.6,
+            242.2
+          ],
+          [
+            "r33",
+            150,
+            243.2,
+            239.7
+          ]
+        ],
+        "duration": 1.008,
+        "cleanFile": "rb26-5000-clean.wav"
+      },
+      {
+        "rpm": 6000,
+        "base": 6000.0,
+        "file": "rb26-6000.wav",
+        "sources": [
+          [
+            "r33",
+            8.5,
+            301.4,
+            298.5
+          ],
+          [
+            "r33",
+            40,
+            301.4,
+            300.5
+          ],
+          [
+            "r33",
+            152,
+            307.3,
+            304.8
+          ]
+        ],
+        "duration": 0.96,
+        "cleanFile": "rb26-6000-clean.wav"
+      },
+      {
+        "rpm": 7000,
+        "base": 7000.127926314442,
+        "file": "rb26-7000.wav",
+        "sources": [
+          [
+            "r33",
+            10,
+            351.2,
+            349.2
+          ],
+          [
+            "r33",
+            41.3,
+            350,
+            346.2
+          ],
+          [
+            "r33",
+            262.2,
+            346,
+            344.0
+          ]
+        ],
+        "duration": 0.977125,
+        "cleanFile": "rb26-upper-v5-7000.wav"
+      },
+      {
+        "rpm": 7800,
+        "base": 7799.84524116585,
+        "file": "rb26-7800.wav",
+        "sources": [
+          [
+            "r33",
+            42,
+            377.6,
+            372.8
+          ],
+          [
+            "r33",
+            155,
+            387.1,
+            384.9
+          ],
+          [
+            "r33",
+            264,
+            388.9,
+            386.8
+          ]
+        ],
+        "duration": 0.96925,
+        "cleanFile": "rb26-upper-v5-7800.wav"
+      }
+    ],
+    "f20c": [
+      {
+        "rpm": 1000,
+        "base": 1000.0,
+        "file": "f20c-1000.wav",
+        "sources": [
+          [
+            "f20",
+            20,
+            29.7,
+            30.2
+          ],
+          [
+            "f20",
+            24,
+            30,
+            28.8
+          ],
+          [
+            "f20",
+            50,
+            33.3,
+            39.8
+          ]
+        ],
+        "duration": 1.44,
+        "cleanFile": "f20c-1000-clean.wav"
+      },
+      {
+        "rpm": 2000,
+        "base": 2000.0,
+        "file": "f20c-2000.wav",
+        "sources": [
+          [
+            "f20",
+            60,
+            56.4,
+            56.7
+          ],
+          [
+            "f20",
+            74,
+            79.1,
+            79.2
+          ],
+          [
+            "f20",
+            78,
+            77.6,
+            77.8
+          ]
+        ],
+        "duration": 1.08,
+        "cleanFile": "f20c-2000-clean.wav"
+      },
+      {
+        "rpm": 3000,
+        "base": 3000.0,
+        "file": "f20c-3000.wav",
+        "sources": [
+          [
+            "f20",
+            86,
+            93,
+            93.3
+          ],
+          [
+            "f20",
+            115,
+            99.2,
+            98.9
+          ],
+          [
+            "f20",
+            123,
+            102.9,
+            103.2
+          ]
+        ],
+        "duration": 0.96,
+        "cleanFile": "f20c-3000-clean.wav"
+      },
+      {
+        "rpm": 4000,
+        "base": 4000.0,
+        "file": "f20c-4000.wav",
+        "sources": [
+          [
+            "f20",
+            136,
+            120.5,
+            117.9
+          ],
+          [
+            "f20",
+            140,
+            132.9,
+            132.7
+          ],
+          [
+            "f20",
+            151,
+            149,
+            149.1
+          ]
+        ],
+        "duration": 0.99,
+        "cleanFile": "f20c-4000-clean.wav"
+      },
+      {
+        "rpm": 5000,
+        "base": 5000.0,
+        "file": "f20c-5000.wav",
+        "sources": [
+          [
+            "f20",
+            165,
+            160,
+            160.2
+          ],
+          [
+            "f20",
+            170,
+            158.9,
+            158.8
+          ],
+          [
+            "f20",
+            191,
+            184.6,
+            184.5
+          ]
+        ],
+        "duration": 1.008,
+        "cleanFile": "f20c-5000-clean.wav"
+      },
+      {
+        "rpm": 6000,
+        "base": 6000.0,
+        "file": "f20c-6000.wav",
+        "sources": [
+          [
+            "f20",
+            200,
+            205.8,
+            205.4
+          ],
+          [
+            "f20",
+            205,
+            209.1,
+            209.2
+          ],
+          [
+            "f20",
+            208,
+            209.5,
+            209.7
+          ]
+        ],
+        "duration": 0.96,
+        "cleanFile": "f20c-6000-clean.wav"
+      },
+      {
+        "rpm": 7000,
+        "base": 7000.127926314442,
+        "file": "f20c-7000.wav",
+        "sources": [
+          [
+            "f20",
+            213,
+            235.8,
+            236.1
+          ],
+          [
+            "f20",
+            218,
+            233.3,
+            233.3
+          ],
+          [
+            "f20",
+            241,
+            227.8,
+            226.3
+          ]
+        ],
+        "duration": 0.977125,
+        "cleanFile": "f20c-7000-clean.wav"
+      },
+      {
+        "rpm": 8000,
+        "base": 8000.0,
+        "file": "f20c-8000.wav",
+        "sources": [
+          [
+            "f20",
+            251,
+            270.6,
+            271.2
+          ],
+          [
+            "f20",
+            254,
+            276.1,
+            276.6
+          ],
+          [
+            "f20",
+            256,
+            277.2,
+            277.5
+          ]
+        ],
+        "duration": 0.99,
+        "cleanFile": "f20c-upper-v5-8000.wav"
+      },
+      {
+        "rpm": 8500,
+        "base": 8499.935839856282,
+        "file": "f20c-8500.wav",
+        "sources": [
+          [
+            "f20",
+            258,
+            284.2,
+            285.7
+          ],
+          [
+            "f20",
+            257.8,
+            283.5,
+            288.4
+          ],
+          [
+            "f20",
+            257.5,
+            283,
+            292.1
+          ]
+        ],
+        "duration": 0.974125,
+        "cleanFile": "f20c-upper-v5-8500.wav"
+      }
+    ],
+    "flat930": [
+      {
+        "rpm": 1100,
+        "base": 1099.9713549126325,
+        "file": "flat930-1100.wav",
+        "sources": [
+          [
+            "p911",
+            2,
+            52,
+            51.8
+          ],
+          [
+            "p911",
+            3,
+            51.3,
+            51.2
+          ],
+          [
+            "p911",
+            4,
+            52.4,
+            52.3
+          ]
+        ],
+        "duration": 1.309125,
+        "cleanFile": "flat930-1100-clean.wav"
+      },
+      {
+        "rpm": 2000,
+        "base": 2000.0,
+        "file": "flat930-2000.wav",
+        "sources": [
+          [
+            "p911",
+            100,
+            98,
+            97.5
+          ],
+          [
+            "p911",
+            104,
+            100.3,
+            101.1
+          ],
+          [
+            "p911",
+            90,
+            141.7,
+            141.8
+          ]
+        ],
+        "duration": 1.08,
+        "cleanFile": "flat930-2000-clean.wav"
+      },
+      {
+        "rpm": 2800,
+        "base": 2799.854174261757,
+        "file": "flat930-2800.wav",
+        "sources": [
+          [
+            "p911",
+            20,
+            138,
+            138.0
+          ],
+          [
+            "p911",
+            25,
+            137.7,
+            137.6
+          ],
+          [
+            "p911",
+            30,
+            142.5,
+            142.2
+          ]
+        ],
+        "duration": 1.028625,
+        "cleanFile": "flat930-2800-clean.wav"
+      },
+      {
+        "rpm": 3600,
+        "base": 3600.0,
+        "file": "flat930-3600.wav",
+        "sources": [
+          [
+            "p911",
+            185,
+            180.2,
+            180.4
+          ],
+          [
+            "p911",
+            195,
+            179.8,
+            180.0
+          ],
+          [
+            "p911",
+            290,
+            180.9,
+            181.0
+          ]
+        ],
+        "duration": 1.0,
+        "cleanFile": "flat930-3600-clean.wav"
+      },
+      {
+        "rpm": 4400,
+        "base": 4399.745385105029,
+        "file": "flat930-4400.wav",
+        "sources": [
+          [
+            "p911",
+            295,
+            221.2,
+            221.1
+          ],
+          [
+            "p911",
+            300,
+            214.2,
+            214.1
+          ],
+          [
+            "p911",
+            305,
+            222.7,
+            222.4
+          ]
+        ],
+        "duration": 0.981875,
+        "cleanFile": "flat930-4400-clean.wav"
+      },
+      {
+        "rpm": 5200,
+        "base": 5199.8968274439,
+        "file": "flat930-5200.wav",
+        "sources": [
+          [
+            "p911",
+            250,
+            244.3,
+            225.8
+          ],
+          [
+            "p911",
+            255,
+            247.2,
+            243.8
+          ],
+          [
+            "p911",
+            390,
+            256,
+            240.4
+          ]
+        ],
+        "duration": 0.96925,
+        "cleanFile": "flat930-5200-clean.wav"
+      },
+      {
+        "rpm": 6000,
+        "base": 6000.0,
+        "file": "flat930-6000.wav",
+        "sources": [
+          [
+            "p911",
+            445,
+            272.8,
+            274.8
+          ],
+          [
+            "p911",
+            446,
+            267,
+            262.3
+          ],
+          [
+            "p911",
+            454,
+            258.9,
+            252.5
+          ]
+        ],
+        "duration": 0.96,
+        "cleanFile": "flat930-6000-clean.wav"
+      }
+    ],
+    "ls3": [
+      {
+        "rpm": 1000,
+        "base": 883.7066584841976,
+        "file": "ls3-low3-1000.wav",
+        "cleanFile": "ls3-low3-1000-clean.wav",
+        "sources": [
+          {
+            "src": "c5",
+            "time": 7.845,
+            "seconds": 0.815,
+            "measured": 883.7,
+            "variation": 0.034,
+            "cycles": 6
+          }
+        ],
+        "duration": 0.81475
+      },
+      {
+        "rpm": 1600,
+        "base": 1551.2226650867176,
+        "file": "ls3-low3-1600.wav",
+        "cleanFile": "ls3-low3-1600-clean.wav",
+        "sources": [
+          {
+            "src": "c5",
+            "time": 21.505,
+            "seconds": 0.387,
+            "measured": 1551.2,
+            "variation": 0.045,
+            "cycles": 5
+          }
+        ],
+        "duration": 0.38679166666666664
+      },
+      {
+        "rpm": 2200,
+        "base": 2006.7688632291458,
+        "file": "ls3-low3-2200.wav",
+        "cleanFile": "ls3-low3-2200-clean.wav",
+        "sources": [
+          {
+            "src": "c5",
+            "time": 31.855,
+            "seconds": 0.419,
+            "measured": 2006.8,
+            "variation": 0.095,
+            "cycles": 7
+          }
+        ],
+        "duration": 0.4185833333333333
+      },
+      {
+        "rpm": 2800,
+        "base": 2746.71217749222,
+        "file": "ls3-low3-2800.wav",
+        "cleanFile": "ls3-low3-2800-clean.wav",
+        "sources": [
+          {
+            "src": "c5",
+            "time": 33.625,
+            "seconds": 0.83,
+            "measured": 2746.7,
+            "variation": 0.015,
+            "cycles": 19
+          }
+        ],
+        "duration": 0.8300833333333333
+      },
+      {
+        "rpm": 3400,
+        "base": 3003.4265282812735,
+        "file": "ls3-low3-3400.wav",
+        "cleanFile": "ls3-low3-3400-clean.wav",
+        "sources": [
+          {
+            "src": "c5",
+            "time": 37.695,
+            "seconds": 0.839,
+            "measured": 3003.4,
+            "variation": 0.045,
+            "cycles": 21
+          }
+        ],
+        "duration": 0.8390416666666667
+      },
+      {
+        "rpm": 4000,
+        "base": 4084.350721420644,
+        "file": "ls3-low3-4000.wav",
+        "cleanFile": "ls3-low3-4000-clean.wav",
+        "sources": [
+          {
+            "src": "camaro",
+            "time": 17.64,
+            "seconds": 0.676,
+            "measured": 4084.4,
+            "variation": 0.04,
+            "cycles": 23
+          }
+        ],
+        "duration": 0.67575
+      },
+      {
+        "rpm": 5000,
+        "base": 5000.0,
+        "file": "ls3-5000.wav",
+        "sources": [
+          [
+            "camaro",
+            21,
+            332.9,
+            333.1
+          ],
+          [
+            "camaro",
+            224,
+            323.4,
+            323.7
+          ],
+          [
+            "camaro",
+            292,
+            331.4,
+            331.1
+          ]
+        ],
+        "duration": 1.008,
+        "cleanFile": "ls3-upper-v5-5000.wav"
+      },
+      {
+        "rpm": 6000,
+        "base": 6000.0,
+        "file": "ls3-6000.wav",
+        "sources": [
+          [
+            "camaro",
+            24,
+            397.8,
+            381.3
+          ],
+          [
+            "camaro",
+            158,
+            389,
+            388.9
+          ],
+          [
+            "camaro",
+            228,
+            407.6,
+            407.7
+          ]
+        ],
+        "duration": 0.96,
+        "cleanFile": "ls3-phase-v5-6000.wav"
+      },
+      {
+        "rpm": 6500,
+        "base": 6500.313479623825,
+        "file": "ls3-6500.wav",
+        "sources": [
+          [
+            "camaro",
+            159,
+            408,
+            407.7
+          ],
+          [
+            "camaro",
+            228.3,
+            412,
+            411.1
+          ],
+          [
+            "camaro",
+            24.5,
+            410,
+            408.5
+          ]
+        ],
+        "duration": 0.996875,
+        "cleanFile": "ls3-phase-v5-6500.wav"
+      }
+    ],
+    "a4ge16": [
+      {
+        "rpm": 1100,
+        "base": 1100.002246736615,
+        "file": "a4ge16-fix4-1100.wav",
+        "cleanFile": "a4ge16-v5-1100.wav",
+        "sources": [
+          {
+            "src": "a4ge-509628",
+            "time": 2.17,
+            "seconds": 2.078,
+            "measured": 1097.4,
+            "variation": 0.085,
+            "cycles": 19,
+            "method": "recorded pressure retimed; stationary spectral envelope",
+            "source_rpm": 1097
+          }
+        ],
+        "duration": 1.8545416666666668,
+        "method": "recorded cyclic pressure aligned to measured phase; off-order reduction"
+      },
+      {
+        "rpm": 1550,
+        "base": 1550.0047487890588,
+        "file": "a4ge16-fix4-1550.wav",
+        "cleanFile": "a4ge16-v5-1550.wav",
+        "sources": [
+          {
+            "src": "a4ge-509628",
+            "time": 2.17,
+            "seconds": 2.078,
+            "measured": 1097.4,
+            "variation": 0.085,
+            "cycles": 19,
+            "method": "recorded pressure retimed; stationary spectral envelope",
+            "source_rpm": 1097
+          }
+        ],
+        "duration": 1.316125,
+        "method": "recorded cyclic pressure aligned to measured phase; off-order reduction"
+      },
+      {
+        "rpm": 2100,
+        "base": 2100.043750911477,
+        "file": "a4ge16-fix4-2100.wav",
+        "cleanFile": "a4ge16-phase-v5-2100.wav",
+        "sources": [
+          {
+            "src": "a4ge-509628",
+            "time": 2.17,
+            "seconds": 2.078,
+            "measured": 1097.4,
+            "variation": 0.085,
+            "cycles": 19,
+            "method": "recorded pressure retimed; stationary spectral envelope",
+            "source_rpm": 1097
+          }
+        ],
+        "duration": 0.857125,
+        "method": "recorded cyclic pressure aligned to measured phase; off-order reduction"
+      },
+      {
+        "rpm": 2650,
+        "base": 2649.9815973500185,
+        "file": "a4ge16-fix4-2650.wav",
+        "cleanFile": "a4ge16-phase-v5-2650.wav",
+        "sources": [
+          {
+            "src": "a4ge-509628",
+            "time": 2.17,
+            "seconds": 2.078,
+            "measured": 1097.4,
+            "variation": 0.085,
+            "cycles": 19,
+            "method": "recorded pressure retimed; stationary spectral envelope",
+            "source_rpm": 1097
+          }
+        ],
+        "duration": 0.67925,
+        "method": "recorded cyclic pressure aligned to measured phase; off-order reduction"
+      },
+      {
+        "rpm": 3200,
+        "base": 3200.0,
+        "file": "a4ge16-fix4-3200.wav",
+        "cleanFile": "a4ge16-phase-v5-3200.wav",
+        "sources": [
+          {
+            "src": "a4ge-509628",
+            "time": 2.17,
+            "seconds": 2.078,
+            "measured": 1097.4,
+            "variation": 0.085,
+            "cycles": 19,
+            "method": "recorded pressure retimed; stationary spectral envelope",
+            "source_rpm": 1097
+          }
+        ],
+        "duration": 0.5625,
+        "method": "recorded cyclic pressure aligned to measured phase; off-order reduction"
+      },
+      {
+        "rpm": 3800,
+        "base": 3799.990900404932,
+        "file": "a4ge16-fix4-3800.wav",
+        "cleanFile": "a4ge16-v5-3800.wav",
+        "sources": [
+          {
+            "src": "a4ge-509626",
+            "time": 1.65,
+            "seconds": 1.349,
+            "measured": 8180.8,
+            "variation": 0.026,
+            "cycles": 92,
+            "method": "recorded pressure retimed; stationary spectral envelope",
+            "source_rpm": 8181
+          }
+        ],
+        "duration": 2.747375,
+        "method": "recorded cyclic pressure aligned to measured phase; off-order reduction"
+      },
+      {
+        "rpm": 4400,
+        "base": 4399.992894068324,
+        "file": "a4ge16-fix4-4400.wav",
+        "cleanFile": "a4ge16-v5-4400.wav",
+        "sources": [
+          {
+            "src": "a4ge-509626",
+            "time": 1.65,
+            "seconds": 1.349,
+            "measured": 8180.8,
+            "variation": 0.026,
+            "cycles": 92,
+            "method": "recorded pressure retimed; stationary spectral envelope",
+            "source_rpm": 8181
+          }
+        ],
+        "duration": 2.345458333333333,
+        "method": "recorded cyclic pressure aligned to measured phase; off-order reduction"
+      },
+      {
+        "rpm": 5000,
+        "base": 5000.0,
+        "file": "a4ge16-fix4-5000.wav",
+        "cleanFile": "a4ge16-phase-v5-5000.wav",
+        "sources": [
+          {
+            "src": "a4ge-509626",
+            "time": 1.65,
+            "seconds": 1.349,
+            "measured": 8180.8,
+            "variation": 0.026,
+            "cycles": 92,
+            "method": "recorded pressure retimed; stationary spectral envelope",
+            "source_rpm": 8181
+          }
+        ],
+        "duration": 2.064,
+        "method": "recorded cyclic pressure aligned to measured phase; off-order reduction"
+      },
+      {
+        "rpm": 6000,
+        "base": 6000.0,
+        "file": "a4ge16-6000.wav",
+        "sources": [
+          [
+            "a4ge-509626",
+            0.8,
+            255,
+            255.7
+          ],
+          [
+            "a4ge-509626",
+            2.0,
+            274,
+            272.8
+          ],
+          [
+            "a4ge-509626",
+            3.6,
+            258,
+            260.8
+          ]
+        ],
+        "duration": 0.96,
+        "cleanFile": "a4ge16-6000-clean.wav"
+      },
+      {
+        "rpm": 7600,
+        "base": 7599.899472229204,
+        "file": "a4ge16-7600.wav",
+        "sources": [
+          [
+            "a4ge-509626",
+            0.7,
+            253.8,
+            254.1
+          ],
+          [
+            "a4ge-509626",
+            2.1,
+            273.9,
+            273.7
+          ],
+          [
+            "a4ge-509626",
+            3.8,
+            257.4,
+            257.5
+          ]
+        ],
+        "duration": 0.99475,
+        "cleanFile": "a4ge16-7600-clean.wav"
+      }
+    ],
+    "jz3": [
+      {
+        "rpm": 1200,
+        "base": 1971.638141809291,
+        "file": "jz2-low3-1200.wav",
+        "cleanFile": "jz2-low3-1200-clean.wav",
+        "sources": [
+          {
+            "src": "supra",
+            "time": 1.125,
+            "seconds": 0.852,
+            "measured": 1971.6,
+            "variation": 0.03,
+            "cycles": 14
+          }
+        ],
+        "duration": 0.8520833333333333
+      },
+      {
+        "rpm": 1700,
+        "base": 2375.747576819963,
+        "file": "jz2-low3-1700.wav",
+        "cleanFile": "jz2-low3-1700-clean.wav",
+        "sources": [
+          {
+            "src": "supra",
+            "time": 2.235,
+            "seconds": 0.404,
+            "measured": 2375.7,
+            "variation": 0.064,
+            "cycles": 8
+          }
+        ],
+        "duration": 0.40408333333333335
+      },
+      {
+        "rpm": 2300,
+        "base": 2377.9543812570955,
+        "file": "jz2-low3-2300.wav",
+        "cleanFile": "jz2-low3-2300-clean.wav",
+        "sources": [
+          {
+            "src": "supra",
+            "time": 2.255,
+            "seconds": 0.404,
+            "measured": 2378.0,
+            "variation": 0.056,
+            "cycles": 8
+          }
+        ],
+        "duration": 0.40370833333333334
+      },
+      {
+        "rpm": 3000,
+        "base": 3211.0136216006595,
+        "file": "jz2-low3-3000.wav",
+        "cleanFile": "jz2-low3-3000-clean.wav",
+        "sources": [
+          {
+            "src": "supra",
+            "time": 7.765,
+            "seconds": 0.86,
+            "measured": 3211.0,
+            "variation": 0.037,
+            "cycles": 23
+          }
+        ],
+        "duration": 0.8595416666666666
+      },
+      {
+        "rpm": 3500,
+        "base": 3242.2907488986784,
+        "file": "jz2-low3-3500.wav",
+        "cleanFile": "jz2-low3-3500-clean.wav",
+        "sources": [
+          {
+            "src": "supra",
+            "time": 11.775,
+            "seconds": 0.851,
+            "measured": 3242.3,
+            "variation": 0.013,
+            "cycles": 23
+          }
+        ],
+        "duration": 0.85125
+      },
+      {
+        "rpm": 4000,
+        "base": 4028.4054228534537,
+        "file": "jz2-low3-4000.wav",
+        "cleanFile": "jz2-low3-4000-clean.wav",
+        "sources": [
+          {
+            "src": "supra",
+            "time": 19.835,
+            "seconds": 0.387,
+            "measured": 4028.4,
+            "variation": 0.018,
+            "cycles": 13
+          }
+        ],
+        "duration": 0.38725
+      },
+      {
+        "rpm": 5000,
+        "base": 5000.0,
+        "file": "jz2-5000.wav",
+        "sources": [
+          [
+            "supra",
+            22,
+            251.6,
+            247.3
+          ],
+          [
+            "supra",
+            21.7,
+            241,
+            236.0
+          ],
+          [
+            "supra",
+            22.16,
+            259,
+            254.5
+          ]
+        ],
+        "duration": 1.008,
+        "cleanFile": "jz2-5000-clean.wav"
+      },
+      {
+        "rpm": 6000,
+        "base": 6000.0,
+        "file": "jz2-6000.wav",
+        "sources": [
+          [
+            "supra",
+            23,
+            308.7,
+            292.8
+          ],
+          [
+            "supra",
+            23.15,
+            315,
+            310.0
+          ],
+          [
+            "supra",
+            22.8,
+            293,
+            280.9
+          ]
+        ],
+        "duration": 0.96,
+        "cleanFile": "jz2-upper-v5-6000.wav"
+      },
+      {
+        "rpm": 7200,
+        "base": 7200.0,
+        "file": "jz2-7200.wav",
+        "sources": [
+          [
+            "supra",
+            24,
+            360.4,
+            355.7
+          ],
+          [
+            "supra",
+            24.3,
+            376,
+            371.1
+          ],
+          [
+            "supra",
+            24.75,
+            390,
+            390.5
+          ]
+        ],
+        "duration": 1.0,
+        "cleanFile": "jz2-upper-v5-7200.wav"
+      }
+    ],
+    "a4ge": [
+      {
+        "rpm": 1100,
+        "base": 1100.002246736615,
+        "file": "a4ge16-fix4-1100.wav",
+        "cleanFile": "a4ge16-v5-1100.wav",
+        "sources": [
+          {
+            "src": "a4ge-509628",
+            "time": 2.17,
+            "seconds": 2.078,
+            "measured": 1097.4,
+            "variation": 0.085,
+            "cycles": 19,
+            "method": "recorded pressure retimed; stationary spectral envelope",
+            "source_rpm": 1097
+          }
+        ],
+        "duration": 1.8545416666666668,
+        "method": "recorded cyclic pressure aligned to measured phase; off-order reduction"
+      },
+      {
+        "rpm": 1550,
+        "base": 1550.0047487890588,
+        "file": "a4ge16-fix4-1550.wav",
+        "cleanFile": "a4ge16-v5-1550.wav",
+        "sources": [
+          {
+            "src": "a4ge-509628",
+            "time": 2.17,
+            "seconds": 2.078,
+            "measured": 1097.4,
+            "variation": 0.085,
+            "cycles": 19,
+            "method": "recorded pressure retimed; stationary spectral envelope",
+            "source_rpm": 1097
+          }
+        ],
+        "duration": 1.316125,
+        "method": "recorded cyclic pressure aligned to measured phase; off-order reduction"
+      },
+      {
+        "rpm": 2100,
+        "base": 2100.043750911477,
+        "file": "a4ge16-fix4-2100.wav",
+        "cleanFile": "a4ge16-phase-v5-2100.wav",
+        "sources": [
+          {
+            "src": "a4ge-509628",
+            "time": 2.17,
+            "seconds": 2.078,
+            "measured": 1097.4,
+            "variation": 0.085,
+            "cycles": 19,
+            "method": "recorded pressure retimed; stationary spectral envelope",
+            "source_rpm": 1097
+          }
+        ],
+        "duration": 0.857125,
+        "method": "recorded cyclic pressure aligned to measured phase; off-order reduction"
+      },
+      {
+        "rpm": 2650,
+        "base": 2649.9815973500185,
+        "file": "a4ge16-fix4-2650.wav",
+        "cleanFile": "a4ge16-phase-v5-2650.wav",
+        "sources": [
+          {
+            "src": "a4ge-509628",
+            "time": 2.17,
+            "seconds": 2.078,
+            "measured": 1097.4,
+            "variation": 0.085,
+            "cycles": 19,
+            "method": "recorded pressure retimed; stationary spectral envelope",
+            "source_rpm": 1097
+          }
+        ],
+        "duration": 0.67925,
+        "method": "recorded cyclic pressure aligned to measured phase; off-order reduction"
+      },
+      {
+        "rpm": 3200,
+        "base": 3200.0,
+        "file": "a4ge16-fix4-3200.wav",
+        "cleanFile": "a4ge16-phase-v5-3200.wav",
+        "sources": [
+          {
+            "src": "a4ge-509628",
+            "time": 2.17,
+            "seconds": 2.078,
+            "measured": 1097.4,
+            "variation": 0.085,
+            "cycles": 19,
+            "method": "recorded pressure retimed; stationary spectral envelope",
+            "source_rpm": 1097
+          }
+        ],
+        "duration": 0.5625,
+        "method": "recorded cyclic pressure aligned to measured phase; off-order reduction"
+      },
+      {
+        "rpm": 3800,
+        "base": 3799.990900404932,
+        "file": "a4ge16-fix4-3800.wav",
+        "cleanFile": "a4ge16-v5-3800.wav",
+        "sources": [
+          {
+            "src": "a4ge-509626",
+            "time": 1.65,
+            "seconds": 1.349,
+            "measured": 8180.8,
+            "variation": 0.026,
+            "cycles": 92,
+            "method": "recorded pressure retimed; stationary spectral envelope",
+            "source_rpm": 8181
+          }
+        ],
+        "duration": 2.747375,
+        "method": "recorded cyclic pressure aligned to measured phase; off-order reduction"
+      },
+      {
+        "rpm": 4400,
+        "base": 4399.992894068324,
+        "file": "a4ge16-fix4-4400.wav",
+        "cleanFile": "a4ge16-v5-4400.wav",
+        "sources": [
+          {
+            "src": "a4ge-509626",
+            "time": 1.65,
+            "seconds": 1.349,
+            "measured": 8180.8,
+            "variation": 0.026,
+            "cycles": 92,
+            "method": "recorded pressure retimed; stationary spectral envelope",
+            "source_rpm": 8181
+          }
+        ],
+        "duration": 2.345458333333333,
+        "method": "recorded cyclic pressure aligned to measured phase; off-order reduction"
+      },
+      {
+        "rpm": 5000,
+        "base": 5000.0,
+        "file": "a4ge16-fix4-5000.wav",
+        "cleanFile": "a4ge16-phase-v5-5000.wav",
+        "sources": [
+          {
+            "src": "a4ge-509626",
+            "time": 1.65,
+            "seconds": 1.349,
+            "measured": 8180.8,
+            "variation": 0.026,
+            "cycles": 92,
+            "method": "recorded pressure retimed; stationary spectral envelope",
+            "source_rpm": 8181
+          }
+        ],
+        "duration": 2.064,
+        "method": "recorded cyclic pressure aligned to measured phase; off-order reduction"
+      },
+      {
+        "rpm": 6000,
+        "base": 6000.0,
+        "file": "a4ge16-6000.wav",
+        "sources": [
+          [
+            "a4ge-509626",
+            0.8,
+            255,
+            255.7
+          ],
+          [
+            "a4ge-509626",
+            2.0,
+            274,
+            272.8
+          ],
+          [
+            "a4ge-509626",
+            3.6,
+            258,
+            260.8
+          ]
+        ],
+        "duration": 0.96,
+        "cleanFile": "a4ge16-6000-clean.wav"
+      },
+      {
+        "rpm": 7600,
+        "base": 7599.899472229204,
+        "file": "a4ge16-7600.wav",
+        "sources": [
+          [
+            "a4ge-509626",
+            0.7,
+            253.8,
+            254.1
+          ],
+          [
+            "a4ge-509626",
+            2.1,
+            273.9,
+            273.7
+          ],
+          [
+            "a4ge-509626",
+            3.8,
+            257.4,
+            257.5
+          ]
+        ],
+        "duration": 0.99475,
+        "cleanFile": "a4ge16-7600-clean.wav"
+      }
+    ],
+    "vq35": [
+      {
+        "rpm": 1000,
+        "base": 1076.685826440488,
+        "file": "vq35-family-v198-1000.wav",
+        "cleanFile": "vq35-family-v198-1000.wav",
+        "sources": [
+          {
+            "src": "vq37",
+            "time": 71.625,
+            "seconds": 0.892,
+            "measured": 1076.7,
+            "variation": 0.024,
+            "cycles": 8
+          }
+        ],
+        "duration": 0.891625
+      },
+      {
+        "rpm": 1500,
+        "base": 1535.2556336321784,
+        "file": "vq35-family-v198-1500.wav",
+        "cleanFile": "vq35-family-v198-1500.wav",
+        "sources": [
+          {
+            "src": "vq37",
+            "time": 23.555,
+            "seconds": 0.86,
+            "measured": 1535.3,
+            "variation": 0.015,
+            "cycles": 11
+          }
+        ],
+        "duration": 0.8597916666666666
+      },
+      {
+        "rpm": 2000,
+        "base": 1979.381443298969,
+        "file": "vq35-family-v198-2000.wav",
+        "cleanFile": "vq35-family-v198-2000.wav",
+        "sources": [
+          {
+            "src": "vq37",
+            "time": 37.555,
+            "seconds": 0.849,
+            "measured": 1979.4,
+            "variation": 0.009,
+            "cycles": 14
+          }
+        ],
+        "duration": 0.84875
+      },
+      {
+        "rpm": 3000,
+        "base": 3026.572586698694,
+        "file": "vq35-family-v198-3000.wav",
+        "cleanFile": "vq35-family-v198-3000.wav",
+        "sources": [
+          {
+            "src": "vq37",
+            "time": 109.555,
+            "seconds": 0.833,
+            "measured": 3026.6,
+            "variation": 0.006,
+            "cycles": 21
+          }
+        ],
+        "duration": 0.832625
+      },
+      {
+        "rpm": 4000,
+        "base": 3966.1617155223294,
+        "file": "vq35-family-v198-4000.wav",
+        "cleanFile": "vq35-family-v198-4000.wav",
+        "sources": [
+          {
+            "src": "vq37",
+            "time": 137.555,
+            "seconds": 0.847,
+            "measured": 3966.2,
+            "variation": 0.006,
+            "cycles": 28
+          }
+        ],
+        "duration": 0.8471666666666666
+      },
+      {
+        "rpm": 5000,
+        "base": 4932.7134817714705,
+        "file": "vq35-family-v198-5000.wav",
+        "cleanFile": "vq35-family-v198-5000.wav",
+        "sources": [
+          {
+            "src": "vq37",
+            "time": 184.555,
+            "seconds": 0.851,
+            "measured": 4932.7,
+            "variation": 0.005,
+            "cycles": 35
+          }
+        ],
+        "duration": 0.8514583333333333
+      },
+      {
+        "rpm": 5900,
+        "base": 5882.982345216672,
+        "file": "vq35-family-v198-5900.wav",
+        "cleanFile": "vq35-family-v198-5900.wav",
+        "sources": [
+          {
+            "src": "vq37",
+            "time": 219.555,
+            "seconds": 0.857,
+            "measured": 5883.0,
+            "variation": 0.004,
+            "cycles": 42
+          }
+        ],
+        "duration": 0.8567083333333333
+      }
+    ]
+  },
+  "events": {
+    "profiles": {
+      "prius": [
+        "Toyota Prius XW30",
+        "sedan",
+        1390,
+        "Двухтональный сигнал Toyota: реальная запись Camry (vacuumfan7072), очищенная и откалиброванная к номиналу 400/500 Гц совместимых деталей XW30. Это адаптация, а не подтверждённая запись самого Prius.",
+        "related",
+        "horn",
+        0.94
+      ],
+      "swift": [
+        "Suzuki Swift",
+        "hatch",
+        1030,
+        "Реальный Suzuki, модель записи не уточнена.",
+        "related",
+        "horn",
+        1.05
+      ],
+      "civic": [
+        "Honda Civic",
+        "sedan",
+        1320,
+        "Записан непосредственно Honda Civic; поколение не уточнено. Смягчён резкий верхний резонанс исходного гудка.",
+        "exact",
+        "horn",
+        0.72
+      ],
+      "corolla": [
+        "Toyota Corolla 90",
+        "sedan",
+        1030,
+        "Реальная Toyota Camry, близкий сигнал Toyota; не точная Corolla E90.",
+        "related",
+        "horn",
+        0.94
+      ],
+      "hilux": [
+        "Toyota Hilux",
+        "pickup",
+        1830,
+        "Записан непосредственно Toyota Hilux. Цикл тревоги 0,8 с по руководству Hilux; не запись всей штатной сигнализации. Смягчён резкий верхний резонанс исходного гудка.",
+        "exact",
+        "horn",
+        0.8
+      ],
+      "hiace": [
+        "Toyota Hiace 1982",
+        "van",
+        1650,
+        "Реальная запись Honda Element, временный аналог сигнала фургона.",
+        "class",
+        "siren",
+        1.05
+      ],
+      "jimnyja": [
+        "Suzuki Jimny JA11",
+        "suv",
+        980,
+        "Запись Suzuki неизвестной модели; звук смонтирован для отдельного профиля.",
+        "related",
+        "siren",
+        1.05
+      ],
+      "subaru": [
+        "Subaru DL 4WD",
+        "wagon",
+        1130,
+        "Реальная Subaru Justy, родственный сигнал; не точная DL. Смягчён резкий верхний резонанс исходного гудка.",
+        "related",
+        "siren",
+        1.05
+      ],
+      "isuzu2": [
+        "Isuzu D-Max",
+        "pickup",
+        1950,
+        "Запись реального Chevrolet Silverado (пикап), временный аналог.",
+        "class",
+        "horn",
+        1.05
+      ],
+      "isuzu": [
+        "Isuzu FFR",
+        "truck",
+        8500,
+        "Реальный Volvo A30E, образец грузового сигнала; не FFR.",
+        "class",
+        "horn",
+        1.05
+      ],
+      "rosa": [
+        "Mitsubishi Fuso Rosa",
+        "bus",
+        4550,
+        "Записан реальный автобус, марка неизвестна.",
+        "class",
+        "horn",
+        1.05
+      ],
+      "scania-semi": [
+        "Scania · полуприцеп",
+        "semi",
+        19500,
+        "Записан реальный грузовой гудок; марка неизвестна.",
+        "class",
+        "horn",
+        1.05
+      ],
+      "vfr": [
+        "Honda VFR",
+        "bike",
+        285,
+        "Реальный Honda CB500F; близкий мотоциклетный сигнал. Смягчён резкий верхний резонанс исходного гудка.",
+        "related",
+        "siren",
+        1.05
+      ],
+      "z33": [
+        "Nissan 350Z",
+        "sport",
+        1500,
+        "Реальная запись Nissan 370Z; родственная модель, не точная 350Z.",
+        "related",
+        "siren",
+        1.05
+      ]
+    },
+    "clips": {
+      "horn-hilux-short": {
+        "file": "horn-hilux-short.wav",
+        "duration": 0.46,
+        "sources": [
+          "hilux"
+        ]
+      },
+      "horn-hilux-long": {
+        "file": "horn-hilux-long.wav",
+        "duration": 0.83,
+        "sources": [
+          "hilux"
+        ]
+      },
+      "horn-civic-short": {
+        "file": "horn-civic-short.wav",
+        "duration": 0.49,
+        "sources": [
+          "civic"
+        ]
+      },
+      "horn-civic-long": {
+        "file": "horn-civic-long.wav",
+        "duration": 0.83,
+        "sources": [
+          "civic"
+        ]
+      },
+      "horn-prius-short": {
+        "file": "horn-prius-short.wav",
+        "duration": 0.56,
+        "sources": [
+          "camry2"
+        ]
+      },
+      "horn-prius-long": {
+        "file": "horn-prius-long.wav",
+        "duration": 0.83,
+        "sources": [
+          "camry2"
+        ]
+      },
+      "horn-corolla-short": {
+        "file": "horn-corolla-short.wav",
+        "duration": 0.56,
+        "sources": [
+          "camry2"
+        ]
+      },
+      "horn-corolla-long": {
+        "file": "horn-corolla-long.wav",
+        "duration": 0.83,
+        "sources": [
+          "camry2"
+        ]
+      },
+      "horn-swift-short": {
+        "file": "horn-swift-short.wav",
+        "duration": 0.68,
+        "sources": [
+          "suzuki"
+        ]
+      },
+      "horn-swift-long": {
+        "file": "horn-swift-long.wav",
+        "duration": 0.83,
+        "sources": [
+          "suzuki"
+        ]
+      },
+      "horn-jimnyja-short": {
+        "file": "horn-jimnyja-short.wav",
+        "duration": 0.59,
+        "sources": [
+          "suzuki"
+        ]
+      },
+      "horn-jimnyja-long": {
+        "file": "horn-jimnyja-long.wav",
+        "duration": 0.83,
+        "sources": [
+          "suzuki"
+        ]
+      },
+      "horn-subaru-short": {
+        "file": "horn-subaru-short.wav",
+        "duration": 0.23,
+        "sources": [
+          "subaru"
+        ]
+      },
+      "horn-subaru-long": {
+        "file": "horn-subaru-long.wav",
+        "duration": 0.46,
+        "sources": [
+          "subaru"
+        ]
+      },
+      "horn-hiace-short": {
+        "file": "horn-hiace-short.wav",
+        "duration": 0.55,
+        "sources": [
+          "element"
+        ]
+      },
+      "horn-hiace-long": {
+        "file": "horn-hiace-long.wav",
+        "duration": 0.83,
+        "sources": [
+          "element"
+        ]
+      },
+      "horn-isuzu2-short": {
+        "file": "horn-isuzu2-short.wav",
+        "duration": 0.45,
+        "sources": [
+          "silverado"
+        ]
+      },
+      "horn-isuzu2-long": {
+        "file": "horn-isuzu2-long.wav",
+        "duration": 0.94,
+        "sources": [
+          "silverado"
+        ]
+      },
+      "horn-isuzu-short": {
+        "file": "horn-isuzu-short.wav",
+        "duration": 0.72,
+        "sources": [
+          "volvo"
+        ]
+      },
+      "horn-isuzu-long": {
+        "file": "horn-isuzu-long.wav",
+        "duration": 0.83,
+        "sources": [
+          "volvo"
+        ]
+      },
+      "horn-rosa-short": {
+        "file": "horn-rosa-short.wav",
+        "duration": 0.68,
+        "sources": [
+          "bus"
+        ]
+      },
+      "horn-rosa-long": {
+        "file": "horn-rosa-long.wav",
+        "duration": 1.09,
+        "sources": [
+          "bus"
+        ]
+      },
+      "horn-scania-semi-short": {
+        "file": "horn-scania-semi-short.wav",
+        "duration": 0.47,
+        "sources": [
+          "truck"
+        ]
+      },
+      "horn-scania-semi-long": {
+        "file": "horn-scania-semi-long.wav",
+        "duration": 1.61,
+        "sources": [
+          "truck"
+        ]
+      },
+      "horn-vfr-short": {
+        "file": "horn-vfr-short.wav",
+        "duration": 0.3,
+        "sources": [
+          "moto"
+        ]
+      },
+      "horn-vfr-long": {
+        "file": "horn-vfr-long.wav",
+        "duration": 1.24,
+        "sources": [
+          "moto"
+        ]
+      },
+      "horn-z33-short": {
+        "file": "horn-z33-short.wav",
+        "duration": 0.78,
+        "sources": [
+          "z"
+        ]
+      },
+      "horn-z33-long": {
+        "file": "horn-z33-long.wav",
+        "duration": 1.1,
+        "sources": [
+          "z"
+        ]
+      },
+      "impact-light-0": {
+        "file": "impact-light-0.wav",
+        "duration": 0.5,
+        "sources": [
+          "scrape"
+        ]
+      },
+      "impact-light-1": {
+        "file": "impact-light-1.wav",
+        "duration": 0.47,
+        "sources": [
+          "smash"
+        ]
+      },
+      "impact-light-2": {
+        "file": "impact-light-2.wav",
+        "duration": 0.73,
+        "sources": [
+          "scrape"
+        ]
+      },
+      "impact-medium-0": {
+        "file": "impact-medium-0.wav",
+        "duration": 1.29,
+        "sources": [
+          "chassis",
+          "smash"
+        ]
+      },
+      "impact-medium-1": {
+        "file": "impact-medium-1.wav",
+        "duration": 1.46,
+        "sources": [
+          "chassis",
+          "smash"
+        ]
+      },
+      "impact-medium-2": {
+        "file": "impact-medium-2.wav",
+        "duration": 1.42,
+        "sources": [
+          "chassis",
+          "smash"
+        ]
+      },
+      "impact-heavy-0": {
+        "file": "impact-heavy-0.wav",
+        "duration": 1.88,
+        "sources": [
+          "chassis",
+          "smash",
+          "windshield"
+        ]
+      },
+      "impact-heavy-1": {
+        "file": "impact-heavy-1.wav",
+        "duration": 1.76,
+        "sources": [
+          "chassis",
+          "smash",
+          "windshield"
+        ]
+      },
+      "impact-heavy-2": {
+        "file": "impact-heavy-2.wav",
+        "duration": 1.84,
+        "sources": [
+          "chassis",
+          "smash",
+          "windshield"
+        ]
+      },
+      "glass": {
+        "file": "glass.wav",
+        "duration": 2.25,
+        "sources": [
+          "glass"
+        ]
+      },
+      "scrape": {
+        "file": "scrape.wav",
+        "duration": 1.29,
+        "sources": [
+          "scrape"
+        ]
+      },
+      "tire": {
+        "file": "tire.wav",
+        "duration": 1.435,
+        "sources": [
+          "tire"
+        ]
+      },
+      "gravel": {
+        "file": "gravel.wav",
+        "duration": 2.91,
+        "sources": [
+          "gravel"
+        ]
+      },
+      "hiss": {
+        "file": "hiss.wav",
+        "duration": 3.0,
+        "sources": [
+          "hiss"
+        ]
+      },
+      "siren": {
+        "file": "siren.wav",
+        "duration": 2.76,
+        "sources": [
+          "alarm"
+        ]
+      },
+      "alarm-combo": {
+        "file": "alarm-combo.wav",
+        "duration": 3.93,
+        "sources": [
+          "alarmcombo"
+        ]
+      },
+      "indicator": {
+        "file": "indicator.wav",
+        "duration": 0.215,
+        "sources": [
+          "blink"
+        ]
+      }
+    },
+    "sources": {
+      "hilux": {
+        "source": "MicktheMicGuy",
+        "name": "hilux",
+        "url": "https://freesound.org/people/MicktheMicGuy/sounds/434878/",
+        "license": "CC0"
+      },
+      "civic": {
+        "source": "maciejadach",
+        "name": "civic",
+        "url": "https://freesound.org/people/maciejadach/sounds/571322/",
+        "license": "CC0"
+      },
+      "camry2": {
+        "source": "vacuumfan7072",
+        "name": "camry2",
+        "url": "https://freesound.org/people/vacuumfan7072/sounds/322130/",
+        "license": "CC0"
+      },
+      "suzuki": {
+        "source": "LOVEBURD",
+        "name": "suzuki",
+        "url": "https://freesound.org/people/LOVEBURD/sounds/329612/",
+        "license": "CC0"
+      },
+      "subaru": {
+        "source": "iainmccurdy",
+        "name": "subaru",
+        "url": "https://freesound.org/people/iainmccurdy/sounds/643125/",
+        "license": "CC BY 4.0"
+      },
+      "element": {
+        "source": "genel",
+        "name": "element",
+        "url": "https://freesound.org/people/genel/sounds/178402/",
+        "license": "CC0"
+      },
+      "silverado": {
+        "source": "Pole Position - Chevrolet Silverado 2012 Tow Truck",
+        "name": "Sonniss.com - GDC 2018 - Game Audio Bundle Part 4of8/Pole Position - Chevrolet Silverado 2012 Tow Truck/chevrolet_silverado_tow_truck_t24_onbrd_var_sfx_horn_various_engine_right_PZM.wav",
+        "url": "https://downloads.sonniss.com/Sonniss.com%20-%20GDC%202018%20-%20Game%20Audio%20Bundle%20Part%204of8.zip",
+        "license": "Sonniss GDC"
+      },
+      "volvo": {
+        "source": "Pole Position - Volvo A30E dump truck",
+        "name": "Sonniss.com - GDC 2017 - Game Audio Bundle Part 6of9/Pole Position - Volvo A30E dump truck/Volvo_dump_truck_t7_ext_horn_idle_shutdown_Schoeps.wav",
+        "url": "https://downloads.sonniss.com/Sonniss.com%20-%20GDC%202017%20-%20Game%20Audio%20Bundle%20Part%206of9.zip",
+        "license": "Sonniss GDC"
+      },
+      "bus": {
+        "source": "arundasstp",
+        "name": "bus",
+        "url": "https://freesound.org/people/arundasstp/sounds/403981/",
+        "license": "CC BY 4.0"
+      },
+      "truck": {
+        "source": "kyles",
+        "name": "truck",
+        "url": "https://freesound.org/people/kyles/sounds/637920/",
+        "license": "CC0"
+      },
+      "moto": {
+        "source": "SoundBits - Motorcycles - Honda",
+        "name": "SoundBits - Motorcycles - Honda/VEHHorn_Honda CB500F Horn Long 02_SNDBTS_MCH.wav",
+        "url": "https://downloads.sonniss.com/Sonniss.com-GDC2026-GameAudioBundle5of5.zip",
+        "license": "Sonniss GDC"
+      },
+      "z": {
+        "source": "Pole Position - Nissan 370Z 2012",
+        "name": "Pole Position - Nissan 370Z 2012/Nissan_370Z_t11_Var_SFX_Horn_Various_Exhaust_Left_DPA4062.wav",
+        "url": "https://downloads.sonniss.com/Sonniss.com%20-%20GDC%202020%20-%20Game%20Audio%20Bundle%20Part8of14.zip",
+        "license": "Sonniss GDC"
+      },
+      "scrape": {
+        "source": "Coll Anderson - Car Destruction",
+        "name": "Coll Anderson - Car Destruction/EFX EXT Car Impacts and Scrapes 19 A.wav",
+        "url": "https://downloads.sonniss.com/Sonniss.com%20-%20GDC%20-%20Game%20Audio%20Bundle%201of5.zip",
+        "license": "Sonniss GDC"
+      },
+      "smash": {
+        "source": "Coll Anderson - Car Destruction",
+        "name": "Coll Anderson - Car Destruction/EFX EXT Metal Impact Smash Move 07 B.M.wav",
+        "url": "https://downloads.sonniss.com/Sonniss.com%20-%20GDC%20-%20Game%20Audio%20Bundle%201of5.zip",
+        "license": "Sonniss GDC"
+      },
+      "chassis": {
+        "source": "Pole Position - Car Destruction",
+        "name": "Pole Position - Car Destruction/Car_Destruction_Chassis_Impact_t36_Ext_Drop_on_Ground_Metal_Crash_Bounce_Various_MKH8060.wav",
+        "url": "https://downloads.sonniss.com/Sonniss.com%20-%20GDC%202020%20-%20Game%20Audio%20Bundle%20Part6of14.zip",
+        "license": "Sonniss GDC"
+      },
+      "windshield": {
+        "source": "Coll Anderson - Car Destruction",
+        "name": "Coll Anderson - Car Destruction/EFX EXT Car Windshield Ripping 04 A.wav",
+        "url": "https://downloads.sonniss.com/Sonniss.com%20-%20GDC%20-%20Game%20Audio%20Bundle%201of5.zip",
+        "license": "Sonniss GDC"
+      },
+      "glass": {
+        "source": "Coll Anderson - Car Destruction",
+        "name": "Coll Anderson - Car Destruction/EFX EXT Shattered Glass Impact 10 A.wav",
+        "url": "https://downloads.sonniss.com/Sonniss.com%20-%20GDC%20-%20Game%20Audio%20Bundle%201of5.zip",
+        "license": "Sonniss GDC"
+      },
+      "tire": {
+        "source": "RutgerMuller",
+        "name": "tire",
+        "url": "https://freesound.org/people/RutgerMuller/sounds/104026/",
+        "license": "CC0"
+      },
+      "gravel": {
+        "source": "SoundBits - Cars - Mad Mustang Mercury",
+        "name": "SoundBits - Cars - Mad Mustang Mercury/VEHSkid_Tire Skids on Gravel 15 06_SNDBTS_CRS-MMM.wav",
+        "url": "https://downloads.sonniss.com/Sonniss.com-GDC2026-GameAudioBundle5of5.zip",
+        "license": "Sonniss GDC"
+      },
+      "hiss": {
+        "source": "Pole Position - Car Destruction",
+        "name": "Pole Position - Car Destruction/Car_Destruction_Damaged_Engine_t22_Ext_Heavy_Damage_No_Oil_Water_Hiss_XY_RSM191.wav",
+        "url": "https://downloads.sonniss.com/Sonniss.com%20-%20GDC%202020%20-%20Game%20Audio%20Bundle%20Part6of14.zip",
+        "license": "Sonniss GDC"
+      },
+      "alarm": {
+        "source": "cribbler",
+        "name": "alarm",
+        "url": "https://freesound.org/people/cribbler/sounds/440419/",
+        "license": "CC0"
+      },
+      "alarmcombo": {
+        "source": "theplax",
+        "name": "alarmcombo",
+        "url": "https://freesound.org/people/theplax/sounds/685526/",
+        "license": "CC BY 4.0"
+      },
+      "blink": {
+        "source": "RutgerMuller",
+        "name": "blink",
+        "url": "https://freesound.org/people/RutgerMuller/sounds/50886/",
+        "license": "CC0"
+      }
+    },
+    "priusParts": [
+      "https://partsouq.com/catalogs/toyota/diagram/vin/jtdkn36u701293301/c1y75/electrical-sqrs1/horn-dquzl/plain/",
+      "https://toyotaepc.com/toyota/camry/JP/horn?model_dir=284180"
+    ],
+    "hiluxManual": "https://www.jdmfsm.info/Auto/Japan/Toyota/Hilux/AN10%20Hilux%20%282004-2015%29/2010%20Hilux%20TGN10%20TGN11%20TGN15%20TGN26%20TGN36%20Service%20Manual%20%28RM00L5E%29/rm00l5e/ncf/pdf/m_be_0064.pdf",
+    "priusHornReference": "https://www.thewrenchmonkey.ca/auto-parts/toyota/prius/2010/body/oe-replacement-horn"
+  }
+}

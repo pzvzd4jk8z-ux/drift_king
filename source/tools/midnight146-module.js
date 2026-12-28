@@ -1,10 +1,10 @@
 // Mid Night — a continuous, optional Wangan encounter. No snap to a route,
 // teleport to a separate scene or free car. All convoy motion is integrated.
 const MN146_PROFILES=[
- {id:'p930',color:'#682338',rim:'#c4a26b',accel:8.6,brake:9.6,grip:1.13,lane:1,gap:112},
- {id:'rx7',color:'#254b90',rim:'#bd995d',accel:8.0,brake:9.3,grip:1.12,lane:3,gap:87},
- {id:'supra',color:'#bcc4ca',rim:'#686c74',accel:7.8,brake:9.6,grip:1.10,lane:0,gap:62},
- {id:'r34',color:'#393f49',rim:'#9fa5ad',accel:8.2,brake:10.1,grip:1.16,lane:4,gap:36}
+ {id:'p930',ps:CREW_POWER185.p930,color:'#682338',rim:'#c4a26b',accel:8.6,brake:9.6,grip:1.13,lane:1,gap:112},
+ {id:'rx7',ps:CREW_POWER185.rx7,color:'#254b90',rim:'#bd995d',accel:8.0,brake:9.3,grip:1.12,lane:3,gap:87},
+ {id:'supra',ps:CREW_POWER185.supra,color:'#bcc4ca',rim:'#686c74',accel:7.8,brake:9.6,grip:1.10,lane:0,gap:62},
+ {id:'r34',ps:CREW_POWER185.r34,color:'#393f49',rim:'#9fa5ad',accel:8.2,brake:10.1,grip:1.16,lane:4,gap:36}
 ];
 const mnWrap146=(s,L)=>((s+L)%L+L)%L;
 function mnDiff146(a,b,L){let d=mnWrap146(a-b,L);return d>L/2?d-L:d}
@@ -189,14 +189,14 @@ function mnGate146(T,grp,profile,opts,mat,shadow){
 // a pack ahead of the player as a substitute for actually passing.
 function mnMakeCar146(T,p,i,s,lane,v){
  const d=CARS[p.id]||{L:4.29,W:1.79,mass:1300,R:.32};
- const c={id:1000+i,profile:p,L:d.L,W:d.W,mass:d.mass,R:d.R,H:1.3,kind95:'sedan',s,lat:(lane-2)*4.2,lane,to:lane,latV:0,latA:0,v,accel:0,roll44:0,pitch:0,yaw:0,spin44:0,brake:0,onc:false,alive:true,passed:false,branch:false,parked:false,cool:0,wheel69:0,pr:0};
+ const c={id:1000+i,profile:p,L:d.L,W:d.W,mass:CREW_MASS201[p.id]??d.mass,R:d.R,H:1.3,kind95:'sedan',s,lat:(lane-2)*4.2,lane,to:lane,latV:0,latA:0,v,accel:0,roll44:0,pitch:0,yaw:0,spin44:0,brake:0,onc:false,alive:true,passed:false,branch:false,parked:false,cool:0,wheel69:0,pr:0};
  resetTrafficDamage44(c);mnPose146(T,c);return c
 }
 function mnPose146(T,c){
  const p=mnPoint146(T,c.s,c.lat),next=mnPoint146(T,c.s+2,c.lat);
  const sideAngle=Math.atan2(c.latV,Math.max(c.v,2));
  c.x=p.x;c.y=p.y;c.z=p.z;c.h=p.h+sideAngle;c.yaw=sideAngle;c.vx=p.tx*c.v+p.lx*c.latV;c.vz=p.tz*c.v+p.lz*c.latV;
- c.roadPitch=Math.atan2(p.y-next.y,2);c.pitch=c.roadPitch+clamp(-c.accel*.009,-.07,.08);
+ c.roadPitch=Math.atan2(p.y-next.y,2);c.pitch=c.roadPitch+crewTilt203(c.profile.id,c.accel,0).pitch;
  return c
 }
 function mnObjects146(M,traffic,c,player){
@@ -236,7 +236,7 @@ function mnSteer146(T,c,target,desired,dt,objects){
  const h=mnHeadway146(T,c,c.lat,objects);
  desired=Math.min(desired,mnSpeedLimit146(c,h));
  if(Math.abs(target-c.lat)>.5)desired=Math.min(desired,mnSpeedLimit146(c,mnHeadway146(T,c,target,objects)));
- const da=clamp((desired-c.v)*1.45,-c.profile.brake,c.profile.accel*Math.max(.62,1-c.v*.0035));
+ const da=clamp((desired-c.v)*1.45,-c.profile.brake,crewAccel185(c.profile.ps,c.mass,c.v,c.profile.accel*Math.max(.62,1-c.v*.0035),.69));
  // Emergency braking is continuous but without the normal comfort jerk cap.
  c.accel+=clamp(da-c.accel,-(h.gap<8?34:16)*dt,12*dt);
  let vv=Math.max(0,c.v+c.accel*dt);
@@ -253,7 +253,7 @@ function mnSteer146(T,c,target,desired,dt,objects){
   const lo=-T.halfW+c.W*.5+.2,hi=T.halfW-c.W*.5-.2;
   if(c.lat<lo||c.lat>hi){c.lat=clamp(c.lat,lo,hi);c.latV=0;c.latA=0}
  }
- c.roll44=lerp(c.roll44,clamp((c.latA+(T.K[now.i]||0)*c.v*c.v)*-.011,-.085,.085),Math.min(1,dt*4));
+ c.roll44=lerp(c.roll44,crewTilt203(c.profile.id,0,-(c.latA+(T.K[now.i]||0)*c.v*c.v)).roll,1-Math.exp(-dt*10));
  mnPose146(T,c);
 }
 function mnChooseLane146(T,M,c,objects,prefer,desired){
@@ -517,11 +517,11 @@ function mnPlayer146(T,v,q){
 function mnTick146(T,v,q,dt){
  const M=T.midnight146;if(!M?.ready||tutorial143)return;
  const test=QS.get('midnight')==='test'&&!VK.on;
- if(save.midnight146===true&&!test&&M.phase==='wait')return;
+ if((M.run181===false||save.midnight146===true)&&!test&&M.phase==='wait')return;
  M.lastPlayer=mnPlayer146(T,v,q);
  const before=new Set(M.cars.filter(c=>c.passed).map(c=>c.id));
- if(mnTickCore146(T,M,traffic,M.lastPlayer,dt,false)){midnightUnlock146()}
- for(const c of M.cars)if(c.passed&&!before.has(c.id)&&Math.hypot(c.x-v.x,c.z-v.z)<85)audio.whoosh(.75);
+ if(mnTickCore146(T,M,traffic,M.lastPlayer,dt,false)){if(save.midnight146&&!test){if(typeof showMsg==='function')showMsg('MID NIGHT · ВСТРЕЧА ЗАВЕРШЕНА','#d5fd50',3)}else midnightUnlock146()}
+ for(const c of M.cars)if(c.passed&&!before.has(c.id)&&Math.hypot(c.x-v.x,c.z-v.z)<85){if(audio.passVehicle)audio.passVehicle(c,Math.abs(c.v-v.speed),ENG_OF[c.profile.id]);else audio.whoosh(.75)}
  for(const c of M.cars){
   const dist=Math.hypot(c.x-v.x,c.z-v.z);
   if(dist<Math.max(14,c.L*.5+10)){traffic.near.push(c)}
@@ -770,6 +770,28 @@ function mnSetOptics171(v,head=1,brake=0,signal=0){
  if(v?.mnPopup171)v.mnPopup171.visible=head>.5;
 }
 
+function mnCoat202(fs,u,m){
+ if(!fs||m.isMeshPhysicalMaterial!==true)return fs;
+ if(fs.includes('float paintW=')&&fs.includes('float coatWeightDK=')){m.envMapIntensity=1.46;return fs}
+ if(fs.includes('float pPaint=')&&fs.includes('uFinish146')){
+  // The Porsche's captured native shell predates the shared scan lacquer.
+  m.envMapIntensity=1.46;m.ior=1.51;m.reflectivity=.62;
+  fs=fs.replace('mix(0.19,0.26,smoothstep(0.05,0.65,bLum))','mix(.215,.272,smoothstep(.055,.71,bLum))')
+    .replace('mix(0.18,0.44,smoothstep(0.12,0.55,bSat))+0.32*flakeV','mix(.115,.21,smoothstep(.08,.64,bSat))');
+  if(!fs.includes('float coatWeightDK=')){
+   u.dkShowroom=finalPass.uniforms.showroom;
+   fs=fs.replace('#include <common>','#include <common>\nuniform float dkShowroom;')
+     .replace('#include <output_fragment>','float flankWeight22=0.;float coatWeightDK=pPaint;'+lacquerLight+'\n#include <output_fragment>')
+     .replace('material.clearcoatRoughness=clamp(mix(mix(material.clearcoatRoughness,0.0525,pGlass),0.45,pTrim),0.0525,1.0);','material.clearcoatRoughness=mix(clamp(mix(mix(material.clearcoatRoughness,0.0525,pGlass),0.45,pTrim),0.0525,1.0),.074,pPaint);');
+  }
+  return fs;
+ }
+ if(fs.includes('uKitSatin')&&fs.includes('float coatWeightDK=')){
+  m.envMapIntensity=1.46;
+  return fs.replace('mix(.212,.267,smoothstep(.055,.71,bLum))','mix(.215,.272,smoothstep(.055,.71,bLum))').replace('clamp(pM,0.14,0.78)','clamp(pM,0.12,0.78)').replace(':.078,0.24,uKitSatin)',':.074,0.24,uKitSatin)');
+ }
+ return fs;
+}
 async function mnLoad153(p){
  const res=await fetch('midnight153/'+p.id+'.bin?v=172');if(!res.ok)throw Error('NPC asset '+res.status);
  const a=new Uint8Array(await res.arrayBuffer()),raw=a[0]===31&&a[1]===139?await vkGzip140(a,true,24*1024*1024):a;
@@ -784,7 +806,8 @@ async function mnLoad153(p){
   for(const k of ['clearcoatNormalScale','specularColor','attenuationColor'])if(q[k]&&m[k]?.fromArray)m[k].fromArray(q[k]);if(q.defines)m.defines={...q.defines};
   for(const [k,t] of Object.entries(q.tex))m[k]=tex(t);
   if(q.vs){m.userData.mnCustomShader156=true;const u={},fs171=mnOpticShader171(q,p.id);if(fs171){u.mnHead171=mnLights171.head;u.mnSignal171=mnLights171.signal;}for(const [k,v] of Object.entries(q.u)){u[k]={value:val(v)};if(/brake/i.test(k)&&typeof u[k].value==='number')brakes.push(u[k]);if(k==='uPorscheHead153')u[k].value.set(1,1)}
-   if(q.rawShader){m.uniforms=u;m.vertexShader=q.vs;m.fragmentShader=fs171||q.fs}else{m.onBeforeCompile=sh=>{Object.assign(sh.uniforms,u);sh.vertexShader=q.vs;sh.fragmentShader=fs171||q.fs};m.customProgramCacheKey=()=> 'mn171:'+p.id+':'+i}
+   const fs202=mnCoat202(fs171||q.fs,u,m);
+   if(q.rawShader){m.uniforms=u;m.vertexShader=q.vs;m.fragmentShader=fs202}else{m.onBeforeCompile=sh=>{Object.assign(sh.uniforms,u);sh.vertexShader=q.vs;sh.fragmentShader=fs202};m.customProgramCacheKey=()=> 'mn202:'+p.id+':'+i}
   }
   return m;
  });
@@ -1014,7 +1037,7 @@ function mnLamps146(visual,d,isPorsche){
 async function mnPrepare146(T,grp){
  const M=T?.midnight146;if(!M||M.ready)return;
  const test=QS.get('midnight')==='test'&&!VK.on;
- if(save.midnight146===true&&!test)return;
+ if((M.run181===false||save.midnight146===true)&&!test)return;
  if(M.prepare)return M.prepare;
  M.prepare=(async()=>{
    const models=[];

@@ -44,13 +44,4 @@ assert(a.FinalShader.fragmentShader.includes('aaRoad50')&&a.FinalShader.uniforms
 if(process.env.DRIFT_SHADER_TEST_DIR){const d=process.env.DRIFT_SHADER_TEST_DIR;fs.writeFileSync(path.join(d,'final50.json'),JSON.stringify(a.FinalShader));fs.writeFileSync(path.join(d,'road50.rgba'),p.data)}
 console.log('Wangan actual builder passed:',g.children.length,'children, shader light pools only, blend texture verified.');
 // Current Auto preserves sharpness; only explicitly chosen dynamic mode may reduce it.
-const scaleCode=chunk('function adaptRes(raw,now){','// Mobile Touge: distribute');
-const cv={Math,MOB:true,window:{devicePixelRatio:3},state:'race',selTrack:'wangan',PR:2.0,frameN:200,autoPR:2.0,autoWan50:2.0,emaMs:16.7,adaptAt:0,goodMs:0,opts:()=>({res:'auto',fps:60}),applyOpts:()=>{}};
-vm.createContext(cv);vm.runInContext(scaleCode,cv);
-for(let f=0;f<500;f++)cv.adaptRes(16.7,f*16.7);
-assert.equal(cv.autoWan50,2.0);
-for(let f=0;f<200;f++)cv.adaptRes(30,10000+f*30);
-assert.equal(cv.autoWan50,2.0);
-cv.opts=()=>({res:'dyn',fps:60});for(let f=0;f<200;f++)cv.adaptRes(30,20000+f*30);assert(cv.autoWan50<2&&cv.autoWan50>=1.2);
-cv.opts=()=>({res:'high',fps:60});const keep=cv.autoWan50;cv.adaptRes(100,30000);assert.equal(cv.autoWan50,keep);
-console.log('sharp Auto and High fixed; explicitly selected dynamic resolution still adapts.');
+require('./scale-v174.cjs')(s);

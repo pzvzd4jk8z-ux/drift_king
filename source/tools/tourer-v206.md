@@ -1,0 +1,9 @@
+# V206 — JZX100 Tourer V kouki (1998.08–2001)
+
+References: Toyota's original grade/date catalog https://toyota.jp/ucar/catalog/brand-TOYOTA/car-CHASER/199808/1001328/ and 1998 factory brochure https://autocatalogarchive.com/wp-content/uploads/2019/05/Toyota-Chaser-1998-JPN.pdf ; rear stock Series II https://skar.co.nz/products/jzx1000115332 and factory-style front of restored Tourer V https://www.carsensor.net/contents/testdrive/category_123/_68326.html .
+
+Retain game car identity `chaser`, saved builds, tuning, drivetrain and suspension profiles. V205's early-style combination lamp replaced by clear upper band and twin recessed red circular chambers. Matching body aperture uses the identical 3D contour and damage unit subdivision. Series-II low bumper aperture, real lower vents, clear/reflector fog assemblies, two grille rails and diagonal grille fins. Metal trunk badges, body-colour surround, single right outlet and three-spoke steering wheel. New stock builds default to five spokes; existing selections remain unchanged.
+
+V206 also corrects the actual registered AP1 front-lamp rim position and Supra A80 cage. AP1 ray sample of the generated body/lamp: original 70 mm asymmetric depth difference reduced to 4 mm (selected outer side region); all annulus sample rays remain covered, no index edits. Supra measured 1,184 upper-cage vertices vs the real roof/glass min 61.9 mm and 1,472 vertices vs side envelope min 92.7 mm; no outside upper/side points, 23 tubes retained.
+
+Checks: `tests/chaser-tourer-v206.cjs`, `tests/tourer-body-v206.cjs`; actual full `buildCar` ran successfully and produced 265 visible mesh batches with 101 materials, no exception. The offline Blender renders have approximate materials and do not implement game aperture GLSL; they must not be used as evidence of actual visual quality or mobile FPS. Prior-V205 thumbnail retained rather than shipping an inaccurate offline render. The user must verify appearance and FPS in WebGL.

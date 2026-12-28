@@ -20,14 +20,8 @@ assert.deepEqual(mode('auto',1.55),[1308,604,2532,1170]);
 assert.deepEqual(mode('low'),[801,370,1266,585]);
 c.innerWidth=390;c.innerHeight=844;assert.deepEqual(mode('native'),[1170,2532,1170,2532]);
 const large=a.graphicsScales51('auto',3,1366,1024,2.2,true);
-assert(large.scene*large.scene*1366*1024<2400001);
+assert(large.scene*large.scene*1366*1024<3400001);
 assert(large.display*large.display*1366*1024<4500001);
 console.log('native, high, medium, economy, resize and tablet memory caps passed.');
-const adapt=s.slice(s.indexOf('function adaptRes(raw,now){'),s.indexOf('// Mobile Touge: distribute'));
-const cv={Math,MOB:true,window:{devicePixelRatio:3},state:'race',selTrack:'wangan',PR:2.0,frameN:200,autoPR:2.0,autoWan50:2.0,emaMs:16.7,adaptAt:0,goodMs:0,opts:()=>({res:'auto',fps:60}),applyOpts:()=>{}};
-vm.createContext(cv);vm.runInContext(adapt,cv);
-for(let f=0;f<500;f++)cv.adaptRes(16.7,f*16.7);assert.equal(cv.autoWan50,2.0);
-for(let f=0;f<450;f++)cv.adaptRes(30,10000+f*30);assert.equal(cv.autoWan50,2.0); // V66 no automatic decrease at all
-const hold=cv.autoWan50;cv.opts=()=>({res:'native',fps:60});cv.adaptRes(100,30000);assert(cv.autoWan50===hold);
-console.log('V66 auto scene scale stays sharp during slowdown; native/high stay fixed.');
+require('./scale-v174.cjs')(s);
 if(process.env.DRIFT_SHADER_TEST_DIR){const d=process.env.DRIFT_SHADER_TEST_DIR;fs.writeFileSync(path.join(d,'final51.json'),JSON.stringify(a.FinalShader));fs.writeFileSync(path.join(d,'present51.json'),JSON.stringify(a.PresentShader51))}

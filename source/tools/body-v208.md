@@ -1,0 +1,6 @@
+# V208 body panel correction
+
+- Toyota Chaser JZX100 Tourer V facelift reference: Toyota's 1998 Japanese brochure front three-quarter (p. 3) and rear three-quarter (p. 16), https://autocatalogarchive.com/wp-content/uploads/2019/05/Toyota-Chaser-1998-JPN.pdf . Retain OEM bumper cutouts, moulding, fog optics, V207 rear lamp seat and actual single exhaust clearance.
+- Both front and rear procedural bumper faces now use a symmetric low-frequency cubic spline fitted to the actual underlying prepared scan, rather than inheriting local raw scan dents. Analytic surface normals include the port bevel, avoiding reflected asymmetries from triangle clipping. Rear shoulder blends across the complete width instead of abruptly raising a patch below each lamp, and source scan seating follows signed exhaust-side coordinates. Recess coarse overlapping skin under the authored plastic, smoothly tapering at seams. Existing geometry topology and detach/repair logic unchanged.
+- AP1: original black texture bled into aft cockpit shoulder; targeted exterior body paint classification, independent of custom colour, before livery/wear and preserving inboard boot/seal. No mesh/texture simplification.
+- Geometry and native shader checks; no device WebGL or phone FPS claim.

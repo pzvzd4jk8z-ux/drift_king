@@ -1,0 +1,620 @@
+<!doctype html><meta charset="utf-8"><title>Drift King — Источники звука</title><h1>Записи автомобилей V198</h1><p>Обработанные записи используются только в составе интерактивной игры. Не распространяются как отдельная библиотека. SR20DET: прежний звук, отдельная лицензированная запись ещё не получена. VQ35DE: реальный выхлоп Nissan 370Z 2012 (VQ37 3.7, модифицированный выхлоп Injen/Berk) — адаптация семейства, не точная запись 350Z. Источник: Pole Position, GDC 2020 part 8, t6 onboard steady RPM exhaust right DPA4062. <a href="https://sonniss.com/sound-effects/volvo-4/">Описание записи</a>.</p><p><a href="https://sonniss.com/gdc-bundle-license/">Sonniss GDC Bundle License</a></p><pre># Recorded engine sound prototype V2
+Source game V197 unchanged. V1 assets remain available for A/B, V2 defaults to cleaned files. The raw comparison intentionally retains original recording perspective/noise. The source-only archive files below are not redistributed; the site includes processed loops and integrated audition excerpts only.
+
+- FLYSOUND, Toyota Chaser / Mark II 2.5-litre turbo, Sonniss GDC2018 Part 3: TC1701 (CRC 4185834039), TC1002 (245677889).
+- Pole Position, Mazda RX-7 1990 FC, Sonniss GDC2019 Part 4: t3 onboard interior fast driving (4072620755). Not the FD rear exhaust.
+- Pole Position, Nissan R33 Skyline 1997: GDC2023 Part 6, t5 onboard ramps exhaust Left RE50 (4292482813).
+- Pole Position, Honda S2000 2002: GDC2023 Part 5, t6 onboard steady RPMs engine left (2110938279).
+- editboy23, Toyota Supra chassis dyno, CC0 https://freesound.org/people/editboy23/sounds/496171/
+- Pole Position Porsche 911 SC 1981 flat six: GDC2016 Part 4, t5 onboard driving constant RPM exhausts (1856761740). Not 930 Turbo; 930-specific library https://sound-ideas.com/products/porsche-930-turbo-car-sound-effects.
+- Pole Position Camaro ZL1 2014 LSA 6.2: GDC2020 Part 6 t5 onboard drive ramps exhaust center (3459980522); Corvette C6 Z06 LS7 idle t10 (1793059860). Not an LS3 recording. LS3-specific library https://pole.se/product/camaro-ss/.
+- qopsinonstudios 4A-GE exhaust starting and loop, CC BY 4.0 https://freesound.org/people/qopsinonstudios/sounds/509628/; 4A-GE Engine Loop 1 CC0 https://freesound.org/people/qopsinonstudios/sounds/509626/. Loop 2 nearly identical and not treated as independent take. Exact cylinder head unknown. Intermediate RPM adapted. 20V is family proxy, not a separate recording.
+- Turbo sample EwanPenman11 CC0 https://freesound.org/people/EwanPenman11/sounds/659544/ , 24kHz, bandpass isolated .22-.91 sec spool and .955–1.39 second blow-off.
+- Pops: all 11 V192 approved CC0 decoded from game compression. Exact credits shown on UI. Pop peak naturally above continuous engine with transient ducking, no clipping in conservative peak estimate. 
+- Exact commercial sources requiring acquisition: SR20DET https://www.sweetsfx.com/product/nissan-silvia-s15/ ; VQ35DE https://krampfstadtstudio.com/sfx/nissan-350z-2002-sports-car/ ; Porsche 930 &amp; LS3 above. 2JZ 3.4 and 4A-GE 20V have no verified exact recordings so far; labeled family adaptations.
+- Sonniss: https://sonniss.com/gameaudiogdc/ ; license https://sonniss.com/gdc-bundle-license/. Direct signal processing, no AI/ML training, no raw sample redistribution.
+
+
+{
+  &quot;profiles&quot;: {
+    &quot;prius&quot;: [
+      &quot;Toyota Prius XW30&quot;,
+      &quot;sedan&quot;,
+      1390,
+      &quot;Двухтональный сигнал Toyota: реальная запись Camry (vacuumfan7072), очищенная и откалиброванная к номиналу 400/500 Гц совместимых деталей XW30. Это адаптация, а не подтверждённая запись самого Prius.&quot;,
+      &quot;related&quot;,
+      &quot;horn&quot;,
+      0.94
+    ],
+    &quot;swift&quot;: [
+      &quot;Suzuki Swift&quot;,
+      &quot;hatch&quot;,
+      1030,
+      &quot;Реальный Suzuki, модель записи не уточнена.&quot;,
+      &quot;related&quot;,
+      &quot;horn&quot;,
+      1.05
+    ],
+    &quot;civic&quot;: [
+      &quot;Honda Civic&quot;,
+      &quot;sedan&quot;,
+      1320,
+      &quot;Записан непосредственно Honda Civic; поколение не уточнено. Смягчён резкий верхний резонанс исходного гудка.&quot;,
+      &quot;exact&quot;,
+      &quot;horn&quot;,
+      0.72
+    ],
+    &quot;corolla&quot;: [
+      &quot;Toyota Corolla 90&quot;,
+      &quot;sedan&quot;,
+      1030,
+      &quot;Реальная Toyota Camry, близкий сигнал Toyota; не точная Corolla E90.&quot;,
+      &quot;related&quot;,
+      &quot;horn&quot;,
+      0.94
+    ],
+    &quot;hilux&quot;: [
+      &quot;Toyota Hilux&quot;,
+      &quot;pickup&quot;,
+      1830,
+      &quot;Записан непосредственно Toyota Hilux. Цикл тревоги 0,8 с по руководству Hilux; не запись всей штатной сигнализации. Смягчён резкий верхний резонанс исходного гудка.&quot;,
+      &quot;exact&quot;,
+      &quot;horn&quot;,
+      0.8
+    ],
+    &quot;hiace&quot;: [
+      &quot;Toyota Hiace 1982&quot;,
+      &quot;van&quot;,
+      1650,
+      &quot;Реальная запись Honda Element, временный аналог сигнала фургона.&quot;,
+      &quot;class&quot;,
+      &quot;siren&quot;,
+      1.05
+    ],
+    &quot;jimnyja&quot;: [
+      &quot;Suzuki Jimny JA11&quot;,
+      &quot;suv&quot;,
+      980,
+      &quot;Запись Suzuki неизвестной модели; звук смонтирован для отдельного профиля.&quot;,
+      &quot;related&quot;,
+      &quot;siren&quot;,
+      1.05
+    ],
+    &quot;subaru&quot;: [
+      &quot;Subaru DL 4WD&quot;,
+      &quot;wagon&quot;,
+      1130,
+      &quot;Реальная Subaru Justy, родственный сигнал; не точная DL. Смягчён резкий верхний резонанс исходного гудка.&quot;,
+      &quot;related&quot;,
+      &quot;siren&quot;,
+      1.05
+    ],
+    &quot;isuzu2&quot;: [
+      &quot;Isuzu D-Max&quot;,
+      &quot;pickup&quot;,
+      1950,
+      &quot;Запись реального Chevrolet Silverado (пикап), временный аналог.&quot;,
+      &quot;class&quot;,
+      &quot;horn&quot;,
+      1.05
+    ],
+    &quot;isuzu&quot;: [
+      &quot;Isuzu FFR&quot;,
+      &quot;truck&quot;,
+      8500,
+      &quot;Реальный Volvo A30E, образец грузового сигнала; не FFR.&quot;,
+      &quot;class&quot;,
+      &quot;horn&quot;,
+      1.05
+    ],
+    &quot;rosa&quot;: [
+      &quot;Mitsubishi Fuso Rosa&quot;,
+      &quot;bus&quot;,
+      4550,
+      &quot;Записан реальный автобус, марка неизвестна.&quot;,
+      &quot;class&quot;,
+      &quot;horn&quot;,
+      1.05
+    ],
+    &quot;scania-semi&quot;: [
+      &quot;Scania · полуприцеп&quot;,
+      &quot;semi&quot;,
+      19500,
+      &quot;Записан реальный грузовой гудок; марка неизвестна.&quot;,
+      &quot;class&quot;,
+      &quot;horn&quot;,
+      1.05
+    ],
+    &quot;vfr&quot;: [
+      &quot;Honda VFR&quot;,
+      &quot;bike&quot;,
+      285,
+      &quot;Реальный Honda CB500F; близкий мотоциклетный сигнал. Смягчён резкий верхний резонанс исходного гудка.&quot;,
+      &quot;related&quot;,
+      &quot;siren&quot;,
+      1.05
+    ],
+    &quot;z33&quot;: [
+      &quot;Nissan 350Z&quot;,
+      &quot;sport&quot;,
+      1500,
+      &quot;Реальная запись Nissan 370Z; родственная модель, не точная 350Z.&quot;,
+      &quot;related&quot;,
+      &quot;siren&quot;,
+      1.05
+    ]
+  },
+  &quot;clips&quot;: {
+    &quot;horn-hilux-short&quot;: {
+      &quot;file&quot;: &quot;horn-hilux-short.wav&quot;,
+      &quot;duration&quot;: 0.46,
+      &quot;sources&quot;: [
+        &quot;hilux&quot;
+      ]
+    },
+    &quot;horn-hilux-long&quot;: {
+      &quot;file&quot;: &quot;horn-hilux-long.wav&quot;,
+      &quot;duration&quot;: 0.83,
+      &quot;sources&quot;: [
+        &quot;hilux&quot;
+      ]
+    },
+    &quot;horn-civic-short&quot;: {
+      &quot;file&quot;: &quot;horn-civic-short.wav&quot;,
+      &quot;duration&quot;: 0.49,
+      &quot;sources&quot;: [
+        &quot;civic&quot;
+      ]
+    },
+    &quot;horn-civic-long&quot;: {
+      &quot;file&quot;: &quot;horn-civic-long.wav&quot;,
+      &quot;duration&quot;: 0.83,
+      &quot;sources&quot;: [
+        &quot;civic&quot;
+      ]
+    },
+    &quot;horn-prius-short&quot;: {
+      &quot;file&quot;: &quot;horn-prius-short.wav&quot;,
+      &quot;duration&quot;: 0.56,
+      &quot;sources&quot;: [
+        &quot;camry2&quot;
+      ]
+    },
+    &quot;horn-prius-long&quot;: {
+      &quot;file&quot;: &quot;horn-prius-long.wav&quot;,
+      &quot;duration&quot;: 0.83,
+      &quot;sources&quot;: [
+        &quot;camry2&quot;
+      ]
+    },
+    &quot;horn-corolla-short&quot;: {
+      &quot;file&quot;: &quot;horn-corolla-short.wav&quot;,
+      &quot;duration&quot;: 0.56,
+      &quot;sources&quot;: [
+        &quot;camry2&quot;
+      ]
+    },
+    &quot;horn-corolla-long&quot;: {
+      &quot;file&quot;: &quot;horn-corolla-long.wav&quot;,
+      &quot;duration&quot;: 0.83,
+      &quot;sources&quot;: [
+        &quot;camry2&quot;
+      ]
+    },
+    &quot;horn-swift-short&quot;: {
+      &quot;file&quot;: &quot;horn-swift-short.wav&quot;,
+      &quot;duration&quot;: 0.68,
+      &quot;sources&quot;: [
+        &quot;suzuki&quot;
+      ]
+    },
+    &quot;horn-swift-long&quot;: {
+      &quot;file&quot;: &quot;horn-swift-long.wav&quot;,
+      &quot;duration&quot;: 0.83,
+      &quot;sources&quot;: [
+        &quot;suzuki&quot;
+      ]
+    },
+    &quot;horn-jimnyja-short&quot;: {
+      &quot;file&quot;: &quot;horn-jimnyja-short.wav&quot;,
+      &quot;duration&quot;: 0.59,
+      &quot;sources&quot;: [
+        &quot;suzuki&quot;
+      ]
+    },
+    &quot;horn-jimnyja-long&quot;: {
+      &quot;file&quot;: &quot;horn-jimnyja-long.wav&quot;,
+      &quot;duration&quot;: 0.83,
+      &quot;sources&quot;: [
+        &quot;suzuki&quot;
+      ]
+    },
+    &quot;horn-subaru-short&quot;: {
+      &quot;file&quot;: &quot;horn-subaru-short.wav&quot;,
+      &quot;duration&quot;: 0.23,
+      &quot;sources&quot;: [
+        &quot;subaru&quot;
+      ]
+    },
+    &quot;horn-subaru-long&quot;: {
+      &quot;file&quot;: &quot;horn-subaru-long.wav&quot;,
+      &quot;duration&quot;: 0.46,
+      &quot;sources&quot;: [
+        &quot;subaru&quot;
+      ]
+    },
+    &quot;horn-hiace-short&quot;: {
+      &quot;file&quot;: &quot;horn-hiace-short.wav&quot;,
+      &quot;duration&quot;: 0.55,
+      &quot;sources&quot;: [
+        &quot;element&quot;
+      ]
+    },
+    &quot;horn-hiace-long&quot;: {
+      &quot;file&quot;: &quot;horn-hiace-long.wav&quot;,
+      &quot;duration&quot;: 0.83,
+      &quot;sources&quot;: [
+        &quot;element&quot;
+      ]
+    },
+    &quot;horn-isuzu2-short&quot;: {
+      &quot;file&quot;: &quot;horn-isuzu2-short.wav&quot;,
+      &quot;duration&quot;: 0.45,
+      &quot;sources&quot;: [
+        &quot;silverado&quot;
+      ]
+    },
+    &quot;horn-isuzu2-long&quot;: {
+      &quot;file&quot;: &quot;horn-isuzu2-long.wav&quot;,
+      &quot;duration&quot;: 0.94,
+      &quot;sources&quot;: [
+        &quot;silverado&quot;
+      ]
+    },
+    &quot;horn-isuzu-short&quot;: {
+      &quot;file&quot;: &quot;horn-isuzu-short.wav&quot;,
+      &quot;duration&quot;: 0.72,
+      &quot;sources&quot;: [
+        &quot;volvo&quot;
+      ]
+    },
+    &quot;horn-isuzu-long&quot;: {
+      &quot;file&quot;: &quot;horn-isuzu-long.wav&quot;,
+      &quot;duration&quot;: 0.83,
+      &quot;sources&quot;: [
+        &quot;volvo&quot;
+      ]
+    },
+    &quot;horn-rosa-short&quot;: {
+      &quot;file&quot;: &quot;horn-rosa-short.wav&quot;,
+      &quot;duration&quot;: 0.68,
+      &quot;sources&quot;: [
+        &quot;bus&quot;
+      ]
+    },
+    &quot;horn-rosa-long&quot;: {
+      &quot;file&quot;: &quot;horn-rosa-long.wav&quot;,
+      &quot;duration&quot;: 1.09,
+      &quot;sources&quot;: [
+        &quot;bus&quot;
+      ]
+    },
+    &quot;horn-scania-semi-short&quot;: {
+      &quot;file&quot;: &quot;horn-scania-semi-short.wav&quot;,
+      &quot;duration&quot;: 0.47,
+      &quot;sources&quot;: [
+        &quot;truck&quot;
+      ]
+    },
+    &quot;horn-scania-semi-long&quot;: {
+      &quot;file&quot;: &quot;horn-scania-semi-long.wav&quot;,
+      &quot;duration&quot;: 1.61,
+      &quot;sources&quot;: [
+        &quot;truck&quot;
+      ]
+    },
+    &quot;horn-vfr-short&quot;: {
+      &quot;file&quot;: &quot;horn-vfr-short.wav&quot;,
+      &quot;duration&quot;: 0.3,
+      &quot;sources&quot;: [
+        &quot;moto&quot;
+      ]
+    },
+    &quot;horn-vfr-long&quot;: {
+      &quot;file&quot;: &quot;horn-vfr-long.wav&quot;,
+      &quot;duration&quot;: 1.24,
+      &quot;sources&quot;: [
+        &quot;moto&quot;
+      ]
+    },
+    &quot;horn-z33-short&quot;: {
+      &quot;file&quot;: &quot;horn-z33-short.wav&quot;,
+      &quot;duration&quot;: 0.78,
+      &quot;sources&quot;: [
+        &quot;z&quot;
+      ]
+    },
+    &quot;horn-z33-long&quot;: {
+      &quot;file&quot;: &quot;horn-z33-long.wav&quot;,
+      &quot;duration&quot;: 1.1,
+      &quot;sources&quot;: [
+        &quot;z&quot;
+      ]
+    },
+    &quot;impact-light-0&quot;: {
+      &quot;file&quot;: &quot;impact-light-0.wav&quot;,
+      &quot;duration&quot;: 0.5,
+      &quot;sources&quot;: [
+        &quot;scrape&quot;
+      ]
+    },
+    &quot;impact-light-1&quot;: {
+      &quot;file&quot;: &quot;impact-light-1.wav&quot;,
+      &quot;duration&quot;: 0.47,
+      &quot;sources&quot;: [
+        &quot;smash&quot;
+      ]
+    },
+    &quot;impact-light-2&quot;: {
+      &quot;file&quot;: &quot;impact-light-2.wav&quot;,
+      &quot;duration&quot;: 0.73,
+      &quot;sources&quot;: [
+        &quot;scrape&quot;
+      ]
+    },
+    &quot;impact-medium-0&quot;: {
+      &quot;file&quot;: &quot;impact-medium-0.wav&quot;,
+      &quot;duration&quot;: 1.29,
+      &quot;sources&quot;: [
+        &quot;chassis&quot;,
+        &quot;smash&quot;
+      ]
+    },
+    &quot;impact-medium-1&quot;: {
+      &quot;file&quot;: &quot;impact-medium-1.wav&quot;,
+      &quot;duration&quot;: 1.46,
+      &quot;sources&quot;: [
+        &quot;chassis&quot;,
+        &quot;smash&quot;
+      ]
+    },
+    &quot;impact-medium-2&quot;: {
+      &quot;file&quot;: &quot;impact-medium-2.wav&quot;,
+      &quot;duration&quot;: 1.42,
+      &quot;sources&quot;: [
+        &quot;chassis&quot;,
+        &quot;smash&quot;
+      ]
+    },
+    &quot;impact-heavy-0&quot;: {
+      &quot;file&quot;: &quot;impact-heavy-0.wav&quot;,
+      &quot;duration&quot;: 1.88,
+      &quot;sources&quot;: [
+        &quot;chassis&quot;,
+        &quot;smash&quot;,
+        &quot;windshield&quot;
+      ]
+    },
+    &quot;impact-heavy-1&quot;: {
+      &quot;file&quot;: &quot;impact-heavy-1.wav&quot;,
+      &quot;duration&quot;: 1.76,
+      &quot;sources&quot;: [
+        &quot;chassis&quot;,
+        &quot;smash&quot;,
+        &quot;windshield&quot;
+      ]
+    },
+    &quot;impact-heavy-2&quot;: {
+      &quot;file&quot;: &quot;impact-heavy-2.wav&quot;,
+      &quot;duration&quot;: 1.84,
+      &quot;sources&quot;: [
+        &quot;chassis&quot;,
+        &quot;smash&quot;,
+        &quot;windshield&quot;
+      ]
+    },
+    &quot;glass&quot;: {
+      &quot;file&quot;: &quot;glass.wav&quot;,
+      &quot;duration&quot;: 2.25,
+      &quot;sources&quot;: [
+        &quot;glass&quot;
+      ]
+    },
+    &quot;scrape&quot;: {
+      &quot;file&quot;: &quot;scrape.wav&quot;,
+      &quot;duration&quot;: 1.29,
+      &quot;sources&quot;: [
+        &quot;scrape&quot;
+      ]
+    },
+    &quot;tire&quot;: {
+      &quot;file&quot;: &quot;tire.wav&quot;,
+      &quot;duration&quot;: 1.435,
+      &quot;sources&quot;: [
+        &quot;tire&quot;
+      ]
+    },
+    &quot;gravel&quot;: {
+      &quot;file&quot;: &quot;gravel.wav&quot;,
+      &quot;duration&quot;: 2.91,
+      &quot;sources&quot;: [
+        &quot;gravel&quot;
+      ]
+    },
+    &quot;hiss&quot;: {
+      &quot;file&quot;: &quot;hiss.wav&quot;,
+      &quot;duration&quot;: 3.0,
+      &quot;sources&quot;: [
+        &quot;hiss&quot;
+      ]
+    },
+    &quot;siren&quot;: {
+      &quot;file&quot;: &quot;siren.wav&quot;,
+      &quot;duration&quot;: 2.76,
+      &quot;sources&quot;: [
+        &quot;alarm&quot;
+      ]
+    },
+    &quot;alarm-combo&quot;: {
+      &quot;file&quot;: &quot;alarm-combo.wav&quot;,
+      &quot;duration&quot;: 3.93,
+      &quot;sources&quot;: [
+        &quot;alarmcombo&quot;
+      ]
+    },
+    &quot;indicator&quot;: {
+      &quot;file&quot;: &quot;indicator.wav&quot;,
+      &quot;duration&quot;: 0.215,
+      &quot;sources&quot;: [
+        &quot;blink&quot;
+      ]
+    }
+  },
+  &quot;sources&quot;: {
+    &quot;hilux&quot;: {
+      &quot;source&quot;: &quot;MicktheMicGuy&quot;,
+      &quot;name&quot;: &quot;hilux&quot;,
+      &quot;url&quot;: &quot;https://freesound.org/people/MicktheMicGuy/sounds/434878/&quot;,
+      &quot;license&quot;: &quot;CC0&quot;
+    },
+    &quot;civic&quot;: {
+      &quot;source&quot;: &quot;maciejadach&quot;,
+      &quot;name&quot;: &quot;civic&quot;,
+      &quot;url&quot;: &quot;https://freesound.org/people/maciejadach/sounds/571322/&quot;,
+      &quot;license&quot;: &quot;CC0&quot;
+    },
+    &quot;camry2&quot;: {
+      &quot;source&quot;: &quot;vacuumfan7072&quot;,
+      &quot;name&quot;: &quot;camry2&quot;,
+      &quot;url&quot;: &quot;https://freesound.org/people/vacuumfan7072/sounds/322130/&quot;,
+      &quot;license&quot;: &quot;CC0&quot;
+    },
+    &quot;suzuki&quot;: {
+      &quot;source&quot;: &quot;LOVEBURD&quot;,
+      &quot;name&quot;: &quot;suzuki&quot;,
+      &quot;url&quot;: &quot;https://freesound.org/people/LOVEBURD/sounds/329612/&quot;,
+      &quot;license&quot;: &quot;CC0&quot;
+    },
+    &quot;subaru&quot;: {
+      &quot;source&quot;: &quot;iainmccurdy&quot;,
+      &quot;name&quot;: &quot;subaru&quot;,
+      &quot;url&quot;: &quot;https://freesound.org/people/iainmccurdy/sounds/643125/&quot;,
+      &quot;license&quot;: &quot;CC BY 4.0&quot;
+    },
+    &quot;element&quot;: {
+      &quot;source&quot;: &quot;genel&quot;,
+      &quot;name&quot;: &quot;element&quot;,
+      &quot;url&quot;: &quot;https://freesound.org/people/genel/sounds/178402/&quot;,
+      &quot;license&quot;: &quot;CC0&quot;
+    },
+    &quot;silverado&quot;: {
+      &quot;source&quot;: &quot;Pole Position - Chevrolet Silverado 2012 Tow Truck&quot;,
+      &quot;name&quot;: &quot;Sonniss.com - GDC 2018 - Game Audio Bundle Part 4of8/Pole Position - Chevrolet Silverado 2012 Tow Truck/chevrolet_silverado_tow_truck_t24_onbrd_var_sfx_horn_various_engine_right_PZM.wav&quot;,
+      &quot;url&quot;: &quot;https://downloads.sonniss.com/Sonniss.com%20-%20GDC%202018%20-%20Game%20Audio%20Bundle%20Part%204of8.zip&quot;,
+      &quot;license&quot;: &quot;Sonniss GDC&quot;
+    },
+    &quot;volvo&quot;: {
+      &quot;source&quot;: &quot;Pole Position - Volvo A30E dump truck&quot;,
+      &quot;name&quot;: &quot;Sonniss.com - GDC 2017 - Game Audio Bundle Part 6of9/Pole Position - Volvo A30E dump truck/Volvo_dump_truck_t7_ext_horn_idle_shutdown_Schoeps.wav&quot;,
+      &quot;url&quot;: &quot;https://downloads.sonniss.com/Sonniss.com%20-%20GDC%202017%20-%20Game%20Audio%20Bundle%20Part%206of9.zip&quot;,
+      &quot;license&quot;: &quot;Sonniss GDC&quot;
+    },
+    &quot;bus&quot;: {
+      &quot;source&quot;: &quot;arundasstp&quot;,
+      &quot;name&quot;: &quot;bus&quot;,
+      &quot;url&quot;: &quot;https://freesound.org/people/arundasstp/sounds/403981/&quot;,
+      &quot;license&quot;: &quot;CC BY 4.0&quot;
+    },
+    &quot;truck&quot;: {
+      &quot;source&quot;: &quot;kyles&quot;,
+      &quot;name&quot;: &quot;truck&quot;,
+      &quot;url&quot;: &quot;https://freesound.org/people/kyles/sounds/637920/&quot;,
+      &quot;license&quot;: &quot;CC0&quot;
+    },
+    &quot;moto&quot;: {
+      &quot;source&quot;: &quot;SoundBits - Motorcycles - Honda&quot;,
+      &quot;name&quot;: &quot;SoundBits - Motorcycles - Honda/VEHHorn_Honda CB500F Horn Long 02_SNDBTS_MCH.wav&quot;,
+      &quot;url&quot;: &quot;https://downloads.sonniss.com/Sonniss.com-GDC2026-GameAudioBundle5of5.zip&quot;,
+      &quot;license&quot;: &quot;Sonniss GDC&quot;
+    },
+    &quot;z&quot;: {
+      &quot;source&quot;: &quot;Pole Position - Nissan 370Z 2012&quot;,
+      &quot;name&quot;: &quot;Pole Position - Nissan 370Z 2012/Nissan_370Z_t11_Var_SFX_Horn_Various_Exhaust_Left_DPA4062.wav&quot;,
+      &quot;url&quot;: &quot;https://downloads.sonniss.com/Sonniss.com%20-%20GDC%202020%20-%20Game%20Audio%20Bundle%20Part8of14.zip&quot;,
+      &quot;license&quot;: &quot;Sonniss GDC&quot;
+    },
+    &quot;scrape&quot;: {
+      &quot;source&quot;: &quot;Coll Anderson - Car Destruction&quot;,
+      &quot;name&quot;: &quot;Coll Anderson - Car Destruction/EFX EXT Car Impacts and Scrapes 19 A.wav&quot;,
+      &quot;url&quot;: &quot;https://downloads.sonniss.com/Sonniss.com%20-%20GDC%20-%20Game%20Audio%20Bundle%201of5.zip&quot;,
+      &quot;license&quot;: &quot;Sonniss GDC&quot;
+    },
+    &quot;smash&quot;: {
+      &quot;source&quot;: &quot;Coll Anderson - Car Destruction&quot;,
+      &quot;name&quot;: &quot;Coll Anderson - Car Destruction/EFX EXT Metal Impact Smash Move 07 B.M.wav&quot;,
+      &quot;url&quot;: &quot;https://downloads.sonniss.com/Sonniss.com%20-%20GDC%20-%20Game%20Audio%20Bundle%201of5.zip&quot;,
+      &quot;license&quot;: &quot;Sonniss GDC&quot;
+    },
+    &quot;chassis&quot;: {
+      &quot;source&quot;: &quot;Pole Position - Car Destruction&quot;,
+      &quot;name&quot;: &quot;Pole Position - Car Destruction/Car_Destruction_Chassis_Impact_t36_Ext_Drop_on_Ground_Metal_Crash_Bounce_Various_MKH8060.wav&quot;,
+      &quot;url&quot;: &quot;https://downloads.sonniss.com/Sonniss.com%20-%20GDC%202020%20-%20Game%20Audio%20Bundle%20Part6of14.zip&quot;,
+      &quot;license&quot;: &quot;Sonniss GDC&quot;
+    },
+    &quot;windshield&quot;: {
+      &quot;source&quot;: &quot;Coll Anderson - Car Destruction&quot;,
+      &quot;name&quot;: &quot;Coll Anderson - Car Destruction/EFX EXT Car Windshield Ripping 04 A.wav&quot;,
+      &quot;url&quot;: &quot;https://downloads.sonniss.com/Sonniss.com%20-%20GDC%20-%20Game%20Audio%20Bundle%201of5.zip&quot;,
+      &quot;license&quot;: &quot;Sonniss GDC&quot;
+    },
+    &quot;glass&quot;: {
+      &quot;source&quot;: &quot;Coll Anderson - Car Destruction&quot;,
+      &quot;name&quot;: &quot;Coll Anderson - Car Destruction/EFX EXT Shattered Glass Impact 10 A.wav&quot;,
+      &quot;url&quot;: &quot;https://downloads.sonniss.com/Sonniss.com%20-%20GDC%20-%20Game%20Audio%20Bundle%201of5.zip&quot;,
+      &quot;license&quot;: &quot;Sonniss GDC&quot;
+    },
+    &quot;tire&quot;: {
+      &quot;source&quot;: &quot;RutgerMuller&quot;,
+      &quot;name&quot;: &quot;tire&quot;,
+      &quot;url&quot;: &quot;https://freesound.org/people/RutgerMuller/sounds/104026/&quot;,
+      &quot;license&quot;: &quot;CC0&quot;
+    },
+    &quot;gravel&quot;: {
+      &quot;source&quot;: &quot;SoundBits - Cars - Mad Mustang Mercury&quot;,
+      &quot;name&quot;: &quot;SoundBits - Cars - Mad Mustang Mercury/VEHSkid_Tire Skids on Gravel 15 06_SNDBTS_CRS-MMM.wav&quot;,
+      &quot;url&quot;: &quot;https://downloads.sonniss.com/Sonniss.com-GDC2026-GameAudioBundle5of5.zip&quot;,
+      &quot;license&quot;: &quot;Sonniss GDC&quot;
+    },
+    &quot;hiss&quot;: {
+      &quot;source&quot;: &quot;Pole Position - Car Destruction&quot;,
+      &quot;name&quot;: &quot;Pole Position - Car Destruction/Car_Destruction_Damaged_Engine_t22_Ext_Heavy_Damage_No_Oil_Water_Hiss_XY_RSM191.wav&quot;,
+      &quot;url&quot;: &quot;https://downloads.sonniss.com/Sonniss.com%20-%20GDC%202020%20-%20Game%20Audio%20Bundle%20Part6of14.zip&quot;,
+      &quot;license&quot;: &quot;Sonniss GDC&quot;
+    },
+    &quot;alarm&quot;: {
+      &quot;source&quot;: &quot;cribbler&quot;,
+      &quot;name&quot;: &quot;alarm&quot;,
+      &quot;url&quot;: &quot;https://freesound.org/people/cribbler/sounds/440419/&quot;,
+      &quot;license&quot;: &quot;CC0&quot;
+    },
+    &quot;alarmcombo&quot;: {
+      &quot;source&quot;: &quot;theplax&quot;,
+      &quot;name&quot;: &quot;alarmcombo&quot;,
+      &quot;url&quot;: &quot;https://freesound.org/people/theplax/sounds/685526/&quot;,
+      &quot;license&quot;: &quot;CC BY 4.0&quot;
+    },
+    &quot;blink&quot;: {
+      &quot;source&quot;: &quot;RutgerMuller&quot;,
+      &quot;name&quot;: &quot;blink&quot;,
+      &quot;url&quot;: &quot;https://freesound.org/people/RutgerMuller/sounds/50886/&quot;,
+      &quot;license&quot;: &quot;CC0&quot;
+    }
+  },
+  &quot;priusParts&quot;: [
+    &quot;https://partsouq.com/catalogs/toyota/diagram/vin/jtdkn36u701293301/c1y75/electrical-sqrs1/horn-dquzl/plain/&quot;,
+    &quot;https://toyotaepc.com/toyota/camry/JP/horn?model_dir=284180&quot;
+  ],
+  &quot;hiluxManual&quot;: &quot;https://www.jdmfsm.info/Auto/Japan/Toyota/Hilux/AN10%20Hilux%20%282004-2015%29/2010%20Hilux%20TGN10%20TGN11%20TGN15%20TGN26%20TGN36%20Service%20Manual%20%28RM00L5E%29/rm00l5e/ncf/pdf/m_be_0064.pdf&quot;,
+  &quot;priusHornReference&quot;: &quot;https://www.thewrenchmonkey.ca/auto-parts/toyota/prius/2010/body/oe-replacement-horn&quot;
+}</pre>
+<p><a href="tire200-credits.html">V200: звук шин, пожара и мастерской</a></p>

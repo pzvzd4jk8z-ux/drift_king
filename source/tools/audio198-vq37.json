@@ -1,0 +1,121 @@
+[
+  {
+    "rpm": 1000,
+    "base": 1076.685826440488,
+    "file": "vq35-family-v198-1000.wav",
+    "cleanFile": "vq35-family-v198-1000.wav",
+    "sources": [
+      {
+        "src": "vq37",
+        "time": 71.625,
+        "seconds": 0.892,
+        "measured": 1076.7,
+        "variation": 0.024,
+        "cycles": 8
+      }
+    ],
+    "duration": 0.891625
+  },
+  {
+    "rpm": 1500,
+    "base": 1535.2556336321784,
+    "file": "vq35-family-v198-1500.wav",
+    "cleanFile": "vq35-family-v198-1500.wav",
+    "sources": [
+      {
+        "src": "vq37",
+        "time": 23.555,
+        "seconds": 0.86,
+        "measured": 1535.3,
+        "variation": 0.015,
+        "cycles": 11
+      }
+    ],
+    "duration": 0.8597916666666666
+  },
+  {
+    "rpm": 2000,
+    "base": 1979.381443298969,
+    "file": "vq35-family-v198-2000.wav",
+    "cleanFile": "vq35-family-v198-2000.wav",
+    "sources": [
+      {
+        "src": "vq37",
+        "time": 37.555,
+        "seconds": 0.849,
+        "measured": 1979.4,
+        "variation": 0.009,
+        "cycles": 14
+      }
+    ],
+    "duration": 0.84875
+  },
+  {
+    "rpm": 3000,
+    "base": 3026.572586698694,
+    "file": "vq35-family-v198-3000.wav",
+    "cleanFile": "vq35-family-v198-3000.wav",
+    "sources": [
+      {
+        "src": "vq37",
+        "time": 109.555,
+        "seconds": 0.833,
+        "measured": 3026.6,
+        "variation": 0.006,
+        "cycles": 21
+      }
+    ],
+    "duration": 0.832625
+  },
+  {
+    "rpm": 4000,
+    "base": 3966.1617155223294,
+    "file": "vq35-family-v198-4000.wav",
+    "cleanFile": "vq35-family-v198-4000.wav",
+    "sources": [
+      {
+        "src": "vq37",
+        "time": 137.555,
+        "seconds": 0.847,
+        "measured": 3966.2,
+        "variation": 0.006,
+        "cycles": 28
+      }
+    ],
+    "duration": 0.8471666666666666
+  },
+  {
+    "rpm": 5000,
+    "base": 4932.7134817714705,
+    "file": "vq35-family-v198-5000.wav",
+    "cleanFile": "vq35-family-v198-5000.wav",
+    "sources": [
+      {
+        "src": "vq37",
+        "time": 184.555,
+        "seconds": 0.851,
+        "measured": 4932.7,
+        "variation": 0.005,
+        "cycles": 35
+      }
+    ],
+    "duration": 0.8514583333333333
+  },
+  {
+    "rpm": 5900,
+    "base": 5882.982345216672,
+    "file": "vq35-family-v198-5900.wav",
+    "cleanFile": "vq35-family-v198-5900.wav",
+    "sources": [
+      {
+        "src": "vq37",
+        "time": 219.555,
+        "seconds": 0.857,
+        "measured": 5883.0,
+        "variation": 0.004,
+        "cycles": 42
+      }
+    ],
+    "duration": 0.8567083333333333
+  }
+]

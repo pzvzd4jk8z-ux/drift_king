@@ -12,7 +12,10 @@ function porscheMechanical149(car,d,cust){
  const group=(p,n)=>{const g=new T.Group();g.name='930 '+n;p.add(g);return g};
  const env=dynEnvRT.texture,mats={};
  const mat=(name,color,rough=.58,metal=.38)=>mats[name]||(mats[name]=new T.MeshStandardMaterial({name:'930 '+name,color:C(color),roughness:rough,metalness:metal,envMap:env,envMapIntensity:.85,side:T.DoubleSide}));
+ // V175 period-style motorsport hardware: forged arms, green dampers, gold zinc adjustable spring plates.
+ const zPlate=mat('custom zinc adjustable spring plate','#a78b4b',.34,.82),anod=mat('custom dark blue anodised locknuts','#253b69',.31,.72),shock=mat('custom gas damper green','#326c4b',.37,.45),racing=mat('custom black chromoly fabricated arms','#242831',.36,.71),lock=mat('custom electroless nickel adjuster','#b5b4aa',.33,.79),mix=mat('custom bronze monoball bearing','#9b7c42',.42,.78);
  const cast=mat('cast aluminium','#838a88',.55,.65),alloy=mat('machined aluminium','#a7aaa7',.36,.74),steel=mat('galvanised steel','#737c80',.46,.72),grey=mat('magnesium crankcase','#5d6260',.62,.55),black=mat('rubber - underseal','#17191b',.85,.04),dark=mat('powder-coated steel','#2b3032',.66,.35),shell=mat('inner body steel','#393b3d',.73,.30),heat=mat('weathered heat shield','#8e8172',.65,.58),copper=mat('hot turbine and exhaust','#6b5043',.66,.65),gold=mat('yellow zinc fasteners','#96845b',.42,.65),brass=mat('oil fittings','#b79655',.42,.68),red=mat('ignition boots','#913e32',.66,.08),fin=mat('dense aluminium cooling fins','#a8aba7',.56,.66),creme=mat('aged reservoir plastic','#cfc6a2',.76,.04);
+ for(const o of [...bg.children])if(o.name==='930 tailpipe'||o.name==='930 tailpipe wall'||o.name==='930 exhaust interior'){bg.remove(o);o.geometry?.dispose()}
  const V=(x,y,z)=>new T.Vector3(x,y,z),Y=V(0,1,0);
  const mesh=(p,n,g,m)=>{const o=new T.Mesh(g,m);o.name='930 '+n;o.castShadow=true;o.receiveShadow=true;p.add(o);return o};
  const box=(p,n,x,y,z,w,h,l,m,rx=0,ry=0,rz=0)=>{const o=mesh(p,n,new T.BoxGeometry(w,h,l),m);o.position.set(x,y,z);o.rotation.set(rx,ry,rz);return o};
@@ -34,6 +37,8 @@ function porscheMechanical149(car,d,cust){
   for(let k=0;k<4;k++)box(monocoque,'pressed floor longitudinal rib',s*(.13+.115*k),.179,.18,.027,.018,1.62,dark);
   for(const z of [-.54,.87])box(monocoque,'front/rear bulkhead',s*.39,.265,z,.42,.16,.075,shell);
  }
+ // V175 raised upper transaxle/bulkhead closure: seal cabin, leave lower drivetrain exposed.
+ const rearBulk175=plate(monocoque,'raised stamped rear transaxle closure',[[-.46,-.71],[.46,-.71],[.463,-1.25],[.38,-1.34],[-.38,-1.34],[-.463,-1.25]],.018,shell);rearBulk175.position.y=.415;
  box(monocoque,'central shift / clutch tunnel',0,.247,.17,.23,.118,1.84,shell);box(monocoque,'tunnel access seam',0,.179,.17,.136,.013,1.70,dark);
  // V151: Full structural inner wheelhouses behind all four wheels.
  // Actual prepared GLB arch mouth measured about the running wheel centres.
@@ -56,6 +61,10 @@ function porscheMechanical149(car,d,cust){
   const volumes=[];for(const sx of [-1,1])for(const f of [true,false]){const z=f?frontZ:rearZ,x0=f?.36:.445,zz=.438;
    volumes.push([p=>sx*p[0]-x0,p=>.712-sx*p[0],p=>p[1]-.17,p=>(f?.755:.778)-p[1],p=>p[2]-z+zz,p=>z+zz-p[2]])
   }
+  // V175: the imported scan also had an opaque, perfectly flat false chassis plate
+  // under the entire car. Remove ONLY its low central region; preserve wheelhouse
+  // backing, painted shell, sill lips, front/rear bumper seams and actual stamped floor.
+  volumes.push([p=>p[0]+.605,p=>.605-p[0],p=>p[1]-.060,p=>.184-p[1],p=>p[2]+1.32,p=>1.70-p[2]]);
   const split=(poly,plane,keep)=>{let out=[];for(let i=0;i<poly.length;i++){let p=poly[i],q=poly[(i+1)%poly.length],a=plane(p),b=plane(q),inside=keep?a>=0:a<0,j=keep?b>=0:b<0;if(inside)out.push(p);if(inside!==j){let w=a/(a-b);out.push(p.map((v,k)=>v+(q[k]-v)*w))}}return out};
   const get=i=>[a.getX(i),a.getY(i),a.getZ(i),n.getX(i),n.getY(i),n.getZ(i),t.getX(i),t.getY(i)],P=[],N=[],UV=[];
   for(let i=0;i<(idx?.count||a.count);i+=3){
@@ -65,7 +74,7 @@ function porscheMechanical149(car,d,cust){
   }
   const ng=new T.BufferGeometry();ng.setAttribute('position',new T.Float32BufferAttribute(P,3));ng.setAttribute('normal',new T.Float32BufferAttribute(N,3));ng.setAttribute('uv',new T.Float32BufferAttribute(UV,2));ng.normalizeNormals();ng.computeBoundingSphere();g.dispose();old.geometry=ng;
  }
- const houses=group(bg,'structural four pressed wheelhouse wells'),whmat=mat('textured wheelhouse underseal','#666367',.91,.08);
+ const houses=group(bg,'structural four pressed wheelhouse wells'),whmat=mat('matte black molded wheelhouse protection','#292b2d',.94,.035);
  whmat.vertexColors=true;whmat.envMapIntensity=.38;
  const blend=(a,t)=>{const j=Math.min(a.length-2,Math.max(0,Math.floor(t*(a.length-1)))),f=t*(a.length-1)-j;const k=f*f*(3-2*f);return a[j]*(1-k)+a[j+1]*k};
  const qFront=[.408,.406,.405,.400,.397,.424,.435,.431,.431,.415,.406,.404,.403];
@@ -73,7 +82,7 @@ function porscheMechanical149(car,d,cust){
  const rFront=[.398,.420,.432,.444,.436,.433,.438,.444,.455,.472,.438,.418,.412];
  const rRear=[.431,.418,.463,.494,.463,.454,.450,.462,.478,.478,.442,.414,.420];
  const xFront=[.647,.617,.558,.469,.390,.354,.343,.351,.386,.455,.537,.596,.627];
- const xRear=[.655,.638,.607,.534,.446,.432,.430,.435,.465,.538,.601,.633,.650];
+ const xRear=[.655,.638,.607,.534,.493,.493,.493,.493,.493,.538,.601,.633,.650];
  const lower=(f,zz)=>f?.187+.066*Math.max(0,Math.min(1,(zz-1.56)/.24)):.180+.027*Math.max(0,Math.min(1,(-zz-.97)/.40));
  const crown=(f,j)=>{const a=j*pi,q=blend(f?qFront:qRear,j),z=(f?frontZ:rearZ)+q*Math.cos(a),y=R+q*Math.sin(a);return{z,y,q}};
  // V152: aperture lips measured from the real V148 painted shell (25
@@ -92,7 +101,7 @@ function porscheMechanical149(car,d,cust){
  // Smooth crown endpoints match the deep steel stamping exactly, then
  // follow the measured throat. A few mm of extra radial overlap joins
  // both the stamping and the turned outer metal lip without a light slit.
- const edge152=(f,u)=>[blend(f?lipRFront:lipRRear,u)+.015,blend(f?lipXFront:lipXRear,u)-.004];
+ const edge152=(f,u)=>[blend(f?lipRFront:lipRRear,u)+(f?.017:.009),blend(f?lipXFront:lipXRear,u)-.004];
  const linerPoint152=(f,u,v)=>{
   const a=u*pi,zc=f?frontZ:rearZ,p=crown(f,u),r0=blend(f?rFront:rRear,u),x0=blend(f?xFront:xRear,u),[r1,x1]=edge152(f,u);
   const x=x0+(x1-x0)*v;
@@ -128,7 +137,7 @@ function porscheMechanical149(car,d,cust){
  const wallX=(f,u,v)=>{ // stamped double curvature plus broad raised swages, all behind the wheel's swept inner side
   const ridge=Math.exp(-Math.pow((v-.78)/.055,2))*.005+Math.exp(-Math.pow((v-.27)/.07,2))*.004;
   const web=Math.exp(-Math.pow((u-.24)/.04,2))*.006+Math.exp(-Math.pow((u-.76)/.04,2))*.006;
-  return(f?.312:.405)+.010*Math.cos(pi*(u-.5))*(1-v)+ridge+web*Math.sin(pi*v)
+  return(f?.312:.477)+.010*Math.cos(pi*(u-.5))*(1-v)+ridge+web*Math.sin(pi*v)
  };
  car.porscheWheelhouses151=[];
  for(const sx of [-1,1])for(const f of [true,false]){
@@ -171,9 +180,9 @@ function porscheMechanical149(car,d,cust){
  }
  const front=group(under,'front luggage tub & crossmember'),rear=group(under,'rear torsion tube & structure');
  // Front fuel tank has a stamped seam and filler, not a visible generic engine.
- box(front,'front luggage tub floor',0,.318,1.48,.96,.058,.88,shell);
- const tank=plate(front,'pressed front fuel tank',[[-.43,1.76],[.41,1.76],[.48,1.57],[.40,1.14],[-.40,1.14],[-.48,1.57]],.208,dark);tank.position.y=.29;
- box(front,'fuel tank upper press seam',0,.49,1.46,.88,.018,.58,steel);for(const x of [-.29,.29])box(front,'fuel tank retaining straps',x,.506,1.47,.038,.019,.55,dark);
+ const tub176=plate(front,'front luggage tub floor, tapered around wheel openings',[[-.307,1.04],[.307,1.04],[.307,1.60],[.37,1.73],[.43,1.90],[-.43,1.90],[-.37,1.73],[-.307,1.60]],.055,shell);tub176.position.y=.289;
+ const tank=plate(front,'pressed front fuel tank',[[-.38,1.76],[.38,1.76],[.291,1.59],[.287,1.14],[-.287,1.14],[-.291,1.59]],.208,dark);tank.position.y=.29;
+ box(front,'fuel tank upper press seam',0,.49,1.46,.605,.018,.58,steel);for(const x of [-.29,.29])box(front,'fuel tank retaining straps',x,.506,1.47,.038,.019,.55,dark);
  cyl(front,'fuel filler neck',[.37,.48,1.62],[.45,.575,1.76],.037,steel);ring(front,'fuel filler neck seal',.45,.574,1.76,.040,.006,black,'y');
  box(front,'spare wheel well',0,.258,1.91,.73,.11,.34,shell);ring(front,'rolled spare-wheel well rim',0,.388,1.91,.30,.015,shell,'y');
  box(front,'battery tray',-.34,.38,1.75,.22,.025,.17,dark);box(front,'compact front battery',-.34,.46,1.75,.18,.12,.15,black);for(const x of [-.398,-.282])cyl(front,'battery terminal',[x,.52,1.75],[x,.54,1.75],.014,gold);
@@ -205,6 +214,23 @@ function porscheMechanical149(car,d,cust){
  // Upper bay group uses the existing lid-open control. At a damaged/missing
  // rear panel, expose the SAME upper engine rather than drawing a dummy.
  const powertrain=group(under,'lower flat-six, exhaust & KKK turbine');
+ const fab=group(powertrain,'fabricated TIG stainless exhaust'),fabOut=[],fabIn=[],fabLip=[];
+ const fabM=mat('TIG brushed stainless, heat tint','#dedfe0',.32,.82);fabM.vertexColors=true;const sootM=mat('deep oxidised internal exhaust tube','#464442',.68,.64);
+ const cs=[C('#a0a9ad'),C('#b97831'),C('#71468a'),C('#3159a6'),C('#9f7d64')];
+ const fabPipe=(name,pts,r,steps=16,N=12,welds=[.28,.65],open=false)=>{
+  const path=new T.CatmullRomCurve3(pts.map(q=>V(...q))),frames=path.computeFrenetFrames(steps,false),P=[],Nrm=[],Col=[],I=[],IP=[],IN=[],LP=[],LI=[];
+  for(let j=0;j<=steps;j++){const t=j/steps,p=path.getPointAt(t),n=frames.normals[j],b=frames.binormals[j];
+   let near=1;for(const w of welds)near=Math.min(near,Math.abs(t-w));
+   const base=near<.025?cs[4]:near<.065?cs[3]:near<.10?cs[2]:near<.14?cs[1]:cs[0],fac=Math.max(0,1-near/.18),col=cs[0].clone().lerp(base,fac);
+   for(let i=0;i<N;i++){const a=i/N*2*pi,v=n.clone().multiplyScalar(Math.cos(a)).addScaledVector(b,Math.sin(a));const ridge=.0026*Math.exp(-Math.pow(near/.026,2))*(1+.33*Math.sin(a*12));P.push(...p.clone().addScaledVector(v,r+ridge).toArray());Nrm.push(...v.toArray());const c=col.clone();if(open&&t>.78)c.lerp(cs[2].clone().lerp(cs[3],Math.min(1,(t-.78)/.18)),.72*Math.sin(pi*Math.min(1,(t-.78)/.24))+.10);c.multiplyScalar(.94+.06*Math.sin(a*7+t*23));Col.push(c.r,c.g,c.b);if(open){IP.push(...p.clone().addScaledVector(v,r-.003).toArray());IN.push(...v.clone().negate().toArray())}}
+  }
+  for(let j=0;j<steps;j++)for(let i=0;i<N;i++){const a=j*N+i,b=j*N+(i+1)%N;I.push(a,b,b+N,a,b+N,a+N)}
+  // Consistent outward normals from explicit radial vectors; triangle winding checked against normals.
+  const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(P,3));g.setAttribute('normal',new T.Float32BufferAttribute(Nrm,3));g.setAttribute('color',new T.Float32BufferAttribute(Col,3));g.setIndex(I);fabOut.push(g);
+  if(open){const ib=[];for(let i=0;i<I.length;i+=3)ib.push(I[i],I[i+2],I[i+1]);const ig=new T.BufferGeometry();ig.setAttribute('position',new T.Float32BufferAttribute(IP,3));ig.setAttribute('normal',new T.Float32BufferAttribute(IN,3));ig.setIndex(ib);fabIn.push(ig);const j=steps*N;for(let i=0;i<N;i++){LP.push(...P.slice((j+i)*3,(j+i+1)*3),...IP.slice((j+i)*3,(j+i+1)*3));let a=i*2,b=((i+1)%N)*2;LI.push(a,b,b+1,a,b+1,a+1)}const lg=new T.BufferGeometry();lg.setAttribute('position',new T.Float32BufferAttribute(LP,3));lg.setIndex(LI);lg.computeVertexNormals();fabLip.push(lg)}
+ };
+ const fabMerge=(arr,mat,tag)=>{if(!arr.length)return;const P=[],N=[],C0=[],I=[];let off=0;for(const q of arr){const p=q.attributes.position,n=q.attributes.normal,c=q.attributes.color;P.push(...p.array);N.push(...n.array);if(c)C0.push(...c.array);for(const j of q.index.array)I.push(off+j);off+=p.count;q.dispose()}const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(P,3));g.setAttribute('normal',new T.Float32BufferAttribute(N,3));if(C0.length)g.setAttribute('color',new T.Float32BufferAttribute(C0,3));g.setIndex(I);g.computeBoundingSphere();mesh(fab,tag,g,mat)};
+ 
  const caseZ=-1.60;
  box(powertrain,'two-piece flat-six split crankcase',0,.345,caseZ,.265,.255,.65,grey);ball(powertrain,'rounded sump',0,.232,caseZ,.165,.075,.29,cast);box(powertrain,'sump cover and gasket',0,.171,caseZ,.238,.027,.45,grey);
  for(let k=0;k<7;k++)box(powertrain,'long crankcase bottom ribs',-.09+k*.03,.163,caseZ,.011,.021,.43,cast);
@@ -218,7 +244,7 @@ function porscheMechanical149(car,d,cust){
    for(let f=0;f<10;f++){const x=s*(.143+.020*f);cyl(powertrain,'individual air-cooling cylinder fin',[x-s*.004,.409,z],[x+s*.004,.409,z],.100,fin,18)}
    box(powertrain,'finned lower cylinder head casting',s*.351,.332,z,.145,.16,.185,cast);for(let f=0;f<5;f++)box(powertrain,'head cooling rib',s*(.301+.022*f),.335,z,.007,.176,.196,fin);
    box(powertrain,'exhaust manifold flange',s*.345,.246,z,.12,.026,.13,heat);for(const a of [-1,1])bolt(powertrain,s*.345,.235,z+a*.049,.008,'y',steel);
-   pipe(powertrain,'individual stainless exhaust primary',[[s*.345,.237,z],[s*(.40+.017*k),.175,z-.02],[s*.398,.153,z-.08],[s*.235,.166,-1.83]],.024,heat,12,9);
+   fabPipe('individual welded primary',[[s*.345,.237,z],[s*(.40+.017*k),.175,z-.02],[s*.398,.153,z-.08],[s*.235,.166,-1.83]],.024,12,10,[.25,.67]);
   }
   box(powertrain,'lower ribbed valve cover',s*.424,.337,caseZ,.065,.132,.575,dark);
   for(let f=0;f<4;f++)box(powertrain,'lower valve cover longitudinal ridge',s*.458,.284+.028*f,caseZ,.014,.010,.555,grey);
@@ -237,7 +263,13 @@ function porscheMechanical149(car,d,cust){
  cyl(turbo,'bearing oil jacket',[-.285,.29,-1.884],[-.267,.29,-1.884],.048,steel,16);pipe(turbo,'hot turbine inlet collector',[[.235,.166,-1.83],[.07,.166,-1.885],[-.13,.185,-1.9],[-.29,.235,-1.884]],.041,heat,14);
  pipe(turbo,'hot gas crossover to turbine',[[-.235,.166,-1.83],[-.31,.21,-1.91],[-.315,.266,-1.965]],.039,heat,12);
  cyl(turbo,'external wastegate body',[-.17,.23,-1.80],[-.17,.35,-1.80],.049,steel,16);cyl(turbo,'wastegate diaphragm cap',[-.17,.33,-1.80],[-.17,.354,-1.80],.063,gold,20);pipe(turbo,'wastegate bypass',[[-.17,.235,-1.80],[-.12,.196,-1.84],[.06,.21,-1.92]],.027,heat,12);
- cyl(powertrain,'transverse rear muffler',[-.14,.233,-1.914],[.43,.233,-1.914],.071,dark,20);for(const x of [-.12,.40])cyl(powertrain,'muffler folded end flange',[x-.006,.233,-1.914],[x+.009,.233,-1.914],.075,steel,20);pipe(powertrain,'turbo outlet to transverse muffler',[[-.32,.29,-1.94],[-.24,.22,-1.97],[-.12,.233,-1.914]],.041,heat,12);pipe(powertrain,'muffler to genuine rear tailpipe',[[.37,.233,-1.914],[.47,.218,-1.876],[.55,.235,-1.82],[.55,.235,-1.914]],.046,steel,12);
+ cyl(powertrain,'custom small transverse polished muffler',[-.13,.233,-1.914],[.31,.233,-1.914],.071,lock,20);
+ for(const x of [-.115,.295]){ring(powertrain,'hand welded can end seam',x,.233,-1.914,.071,.003,heat,'x',22);cyl(powertrain,'V band can end flange',[x-.007,.233,-1.914],[x+.009,.233,-1.914],.075,zPlate,20)}
+ fabPipe('turbo to custom compact silencer',[[-.315,.29,-1.94],[-.24,.22,-1.965],[-.12,.233,-1.914]],.041,14,14,[.27,.68]);
+ // Single rear-facing, genuinely open flared stainless/titanium pipe. Curves forward before turning to its photographed outlet.
+ fabPipe('open welded tail pipe',[[.31,.233,-1.914],[.40,.226,-1.80],[.50,.229,-1.72],[.55,.235,-1.765],[.55,.235,-1.895],[.55,.235,-2.015]],.056,26,24,[.19,.42,.64,.83,.94],true);
+ fabMerge(fabOut,fabM,'custom TIG welded outer tubes');fabMerge(fabIn,sootM,'open inner exhaust walls');fabMerge(fabLip,lock,'rolled open exhaust lip');
+ 
  pipe(powertrain,'rear engine mounting carrier',[[-.45,.41,-1.77],[-.36,.31,-1.93],[0,.28,-1.97],[.36,.31,-1.93],[.45,.41,-1.77]],.028,dark,16,10);
  // Upper period motor casing, cooling fan and six plug leads. The oversized
  // silver intercooler occupies the top of the original Yoshida engine bay.
@@ -291,20 +323,20 @@ function porscheMechanical149(car,d,cust){
   if(isF){
    const frontBush=A(.335,.234,z+.285,'front A-arm forward torsion-bar bushing'),rearBush=A(.33,.25,z-.24,'front A-arm rear torsion-bar support');
    // A-shaped control arm stamped and ribbed, attached along longitudinal torsion rod.
-   link('longitudinal front torsion bar',frontBush,rearBush,.032,dark);joint('front A-arm forward bushing',frontBush,.050,black);joint('front A-arm rear bushing',rearBush,.052,black);
-   link('front pressed A-arm front leg',frontBush,lower,.039,dark,'cast',.68);link('front pressed A-arm rear leg',rearBush,lower,.041,dark,'cast',.68);
+   link('longitudinal front torsion bar',frontBush,rearBush,.032,dark);joint('front A-arm forward bushing',frontBush,.050,mix);joint('front A-arm rear bushing',rearBush,.052,mix);
+   link('front pressed A-arm front leg / fabricated chromoly',frontBush,lower,.039,racing,'cast',.68);link('front pressed A-arm rear leg / fabricated chromoly',rearBush,lower,.041,racing,'cast',.68);
    link('front A-arm support bridge',frontBush,rearBush,.025,steel,'rod',.8,.18,.82);
-   const top=A(.446,R+.352,z-.047,'MacPherson upper strut mount');link('MacPherson strut lower cartridge',upr,top,.044,dark,'rod',1,0,.67);link('MacPherson hard chrome piston',upr,top,.024,alloy,'rod',1,.65,1);link('MacPherson rubber bump stop',upr,top,.038,black,'boot',1,.59,.79);joint('upper strut bearing',top,.054,cast);
-   const rack=A(.308,.300,z-.235,'steering rack inner ball joint'),steer=H(-.138,-.026,-.123);link('front rack and pinion steering tie rod',rack,steer,.016,steel);link('steering rack protective bellows',rack,steer,.037,black,'boot',1,0,.30);joint('outer tie-rod ball joint',steer,.022,cast);
+   const top=A(.446,R+.352,z-.047,'MacPherson upper strut mount');link('MacPherson strut lower cartridge',upr,top,.044,shock,'rod',1,0,.67);link('custom strut anodised threaded collar',upr,top,.052,zPlate,'hex',1,.40,.48);link('custom damper lock collar',upr,top,.048,anod,'hex',1,.49,.54);link('MacPherson hard chrome piston',upr,top,.024,alloy,'rod',1,.65,1);link('MacPherson rubber bump stop',upr,top,.038,black,'boot',1,.59,.79);joint('upper strut bearing',top,.054,cast);
+   const rack=A(.308,.300,z-.235,'steering rack inner ball joint'),steer=H(-.138,-.026,-.123);link('front rack and pinion steering tie rod',rack,steer,.016,lock);link('turbo tie-rod adjustment sleeve',rack,steer,.023,racing,'hex',1,.34,.68);link('tie rod gold locknut',rack,steer,.024,zPlate,'hex',1,.29,.34);link('tie rod titanium locknut',rack,steer,.024,anod,'hex',1,.68,.73);link('steering rack protective bellows',rack,steer,.037,black,'boot',1,0,.30);joint('outer tie-rod ball joint',steer,.022,cast);
    const sway=A(.37,.244,z-.12,'front anti-roll bar end');link('anti-roll drop link',sway,H(-.177,-.081,.018),.015,steel);joint('anti-roll drop joint',sway,.024,black);
   }else{
    const inner=A(.294,.258,z+.28,'930 semi trailing arm inner chassis pickup'),outer=A(.57,.276,z+.36,'rear torsion spring plate pivot');
    // Forged/cast aluminium banana arm: wider toward hub, not four wishbones.
-   link('930 aluminium semi-trailing banana arm inner web',inner,lower,.060,cast,'cast',.76);link('930 semi-trailing arm outer web',outer,lower,.052,cast,'cast',.70);link('semi-trailing arm integral carrier rib',inner,H(-.135,.06,.025),.029,cast,'cast',.75,.14,.95);joint('rear inner trailing-arm bushing',inner,.049,black);joint('rear torsion spring plate bearing',outer,.061,steel);
-   link('rear torsion spring plate',outer,H(-.098,-.035,.090),.040,steel,'plate',.64);link('spring plate folded reinforcing web',outer,H(-.105,-.078,.020),.024,dark,'cast',.8,.1,.95);
-   const top=A(.44,R+.408,z-.094,'rear separate damper tower'),lo=H(-.115,-.08,-.10);link('rear separate hydraulic damper casing',lo,top,.037,dark,'rod',1,0,.57);link('rear polished damper piston',lo,top,.018,alloy,'rod',1,.53,1);link('rear damper bump stop',lo,top,.033,black,'boot',1,.63,.79);joint('rear damper upper mount',top,.045,cast);
+   link('930 aluminium semi-trailing banana arm inner web',inner,lower,.060,cast,'cast',.76);link('930 semi-trailing arm outer web',outer,lower,.052,cast,'cast',.70);link('semi-trailing arm integral carrier rib',inner,H(-.135,.06,.025),.029,cast,'cast',.75,.14,.95);joint('rear inner trailing-arm bushing',inner,.049,mix);joint('rear torsion spring plate bearing',outer,.061,steel);
+   link('rear torsion spring plate',outer,H(-.098,-.035,.090),.042,zPlate,'plate',.64);link('separate height adjustable spring plate insert',outer,H(-.098,-.035,.090),.052,racing,'plate',.67,.43,.91);link('adjustable spring plate eccentric gold fastener',outer,H(-.098,-.035,.090),.045,lock,'hex',.88,.54,.60);link('adjustable spring plate lock screw',outer,H(-.098,-.035,.090),.043,anod,'hex',.88,.64,.69);link('spring plate folded reinforcing web',outer,H(-.105,-.078,.020),.024,dark,'cast',.8,.1,.95);
+   const top=A(.44,R+.408,z-.094,'rear separate damper tower'),lo=H(-.115,-.08,-.10);link('rear separate hydraulic damper casing',lo,top,.037,shock,'rod',1,0,.57);link('rear damper collar',lo,top,.045,zPlate,'hex',1,.35,.42);link('rear rebound adjustment lock',lo,top,.042,anod,'hex',1,.48,.54);link('rear polished damper piston',lo,top,.018,alloy,'rod',1,.53,1);link('rear damper bump stop',lo,top,.033,black,'boot',1,.63,.79);joint('rear damper upper mount',top,.045,cast);
    const cv=H(-.152,0,0),out=diff(s);link('driven rear halfshaft',out,cv,.024,steel);link('inner CV joint boot',out,cv,.052,black,'boot',1,0,.25);link('outer CV joint boot',cv,out,.052,black,'boot',1,0,.25);joint('inner CV coupler',out,.067,grey);joint('outer CV stub joint',cv,.057,cast);
-   const bar=A(.42,.238,z-.24,'rear anti-roll bar pickup');link('rear anti-roll drop link',bar,H(-.157,-.102,.015),.013,steel);joint('rear anti-roll bushing',bar,.026,black)
+   const bar=A(.42,.238,z-.24,'rear anti-roll bar pickup');link('rear anti-roll drop link',bar,H(-.157,-.102,.015),.013,lock);link('adjustable rose-joint drop link sleeve',bar,H(-.157,-.102,.015),.018,anod,'hex',1,.28,.71);joint('rear anti-roll bushing',bar,.026,black)
   }
   // Flexible brake return line follows the non-spinning knuckle, not wheel
   // rotation. A spring clip and nipple ensure the line does not float.
@@ -312,13 +344,13 @@ function porscheMechanical149(car,d,cust){
  }
  cyl(front,'front anti-roll bar transverse length',[-.40,.244,frontZ-.12],[.40,.244,frontZ-.12],.017,steel);cyl(rear,'rear anti-roll bar transverse length',[-.44,.238,rearZ-.24],[.44,.238,rearZ-.24],.018,steel);
  for(const b of batches.values()){
-  let g;if(b.kind==='ball')g=new T.SphereGeometry(1,12,8);else if(b.kind==='boot'){const ps=[];for(let i=0;i<=24;i++){let t=i/24;ps.push(new T.Vector2(.64+.25*Math.sin(t*5*pi)**2+.12*(1-t),t-.5))}g=new T.LatheGeometry(ps,12)}else if(b.kind==='plate'){g=new T.BoxGeometry(1.7,1,.72)}else g=new T.CylinderGeometry(1,.82,1,b.kind==='cast'?8:10,1);
+  let g;if(b.kind==='ball')g=new T.SphereGeometry(1,12,8);else if(b.kind==='boot'){const ps=[];for(let i=0;i<=24;i++){let t=i/24;ps.push(new T.Vector2(.64+.25*Math.sin(t*5*pi)**2+.12*(1-t),t-.5))}g=new T.LatheGeometry(ps,12)}else if(b.kind==='plate'){g=new T.BoxGeometry(1.7,1,.72)}else if(b.kind==='hex')g=new T.CylinderGeometry(1,1,1,6,1);else g=new T.CylinderGeometry(1,.82,1,b.kind==='cast'?8:10,1);
   const o=new T.InstancedMesh(g,b.m,b.list.length);o.name='930 live articulated '+b.kind+' batch';o.castShadow=true;o.receiveShadow=true;o.frustumCulled=false;o.instanceMatrix.setUsage(T.DynamicDrawUsage);rig.add(o);b.mesh=o
  }
  // Batch precise static geometry per material, independently by mechanical
  // assembly, so each remains damageable and does not waste per-part draws.
  for(const o of [monocoque,front,rear,frontOilCooler,oilTank,transaxle,powertrain,turbo,engine,fanCase,fan,intercooler]){
-  const keep=[frontOilCooler,turbo,fanCase,fan,intercooler].filter(x=>x!==o);porscheBatch146(o,keep)
+  const keep=[frontOilCooler,turbo,fanCase,fan,intercooler,fab].filter(x=>x!==o);porscheBatch146(o,keep)
  }
  const m=car.porscheMech149={engine,under,front,rear,transaxle,powertrain,oilTank,frontOilCooler,intercooler,fan,rig,mats,wheels,anchors,links,joints,batches,engineShift:V(0,0,0),transShift:V(0,0,0),last:null,damage:0,opened:false};
  // Intercooler and oil cooler fins cannot stay perfectly planar after a hard

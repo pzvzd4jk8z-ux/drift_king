@@ -235,8 +235,8 @@ function trafficOptics172(ty,atlas){
 }
 function trafficLampState172(lamps,brake,blink){const base=(brake?4:0)+(blink?8:0);return lamps.map(x=>Math.min(2.1,Math.max(0,x))+base)}
 function trafficMaterial44(ty,map,wheelMap){
- const mat=new THREE.MeshPhysicalMaterial({map,metalness:.04,roughness:.47,clearcoat:.48,clearcoatRoughness:.27,envMapIntensity:.85,side:THREE.DoubleSide});
- const restored164=FUSED69.has(ty.asset);const trafficNight172={value:1};mat.userData.trafficNight172=trafficNight172;
+ const mat=new THREE.MeshPhysicalMaterial({map,metalness:.04,roughness:.47,clearcoat:1,clearcoatRoughness:.27,ior:1.51,reflectivity:.62,envMapIntensity:.85,side:THREE.DoubleSide});
+ const restored164=FUSED69.has(ty.asset),park204=!!ty.park204;const trafficNight172={value:park204?0:1};mat.userData.trafficNight172=trafficNight172;
  // The CAD palette UVs are deliberately constant per authored material. Use
  // these material islands for paint (including dark cars) instead of a broad
  // height band which stained doors, wheels and roof at different heights.
@@ -257,7 +257,8 @@ function trafficMaterial44(ty,map,wheelMap){
   (shader.uniforms||(shader.uniforms={})).fractureMap93={value:glassTexture93()};shader.uniforms.trafficNight172=trafficNight172;
   if(fused69)(shader.uniforms||(shader.uniforms={})).wheelTex69={value:wheelMap||map};
   shader.vertexShader=shader.vertexShader.replace('#include <common>',`#include <common>
-  attribute vec4 hit44;attribute vec4 scar44;attribute vec4 lamps44;attribute vec4 tint44;
+  attribute vec4 hit44;attribute vec4 lamps44;attribute vec4 tint44;
+  ${park204?'attribute float parkAlarm204;varying float vParkAlarm204;':'attribute vec4 scar44;'}
   attribute vec2 panel46;attribute vec4 partA46;attribute vec4 partB46;attribute vec4 center46;attribute vec4 crush65;
   varying float vHide46;varying float vPane46;varying float vWheel69;varying float vWheelTag69;
   ${axisFn69}
@@ -266,7 +267,8 @@ function trafficMaterial44(ty,map,wheelMap){
   vec4 axle69=wheelAxis69(panel46.y);float ca69=1.,sa69=0.;
   if(panel46.y>.5){float a69=tint44.w/axle69.z;ca69=cos(a69);sa69=sin(a69);vec2 n69=objectNormal.yz*axle69.zw;objectNormal.yz=vec2(ca69*n69.x-sa69*n69.y,sa69*n69.x+ca69*n69.y)/axle69.zw;}
   `).replace('#include <begin_vertex>',`#include <begin_vertex>
-  vHit44=hit44;vScar44=scar44;vLamps44=lamps44;vTint44=tint44.xyz;vLocal44=position;vWheel69=tint44.w;vWheelTag69=panel46.y;
+  vHit44=hit44;vScar44=${park204?'vec4(0.)':'scar44'};vLamps44=lamps44;vTint44=tint44.xyz;vLocal44=position;vWheel69=tint44.w;vWheelTag69=panel46.y;
+  ${park204?'vParkAlarm204=parkAlarm204;':''}
   if(panel46.y>.5){vec2 p69=(position.yz-axle69.xy)/axle69.zw;transformed.yz=vec2(ca69*p69.x-sa69*p69.y,sa69*p69.x+ca69*p69.y)*axle69.zw+axle69.xy;}
 
   float stage46=panel46.x<.5?0.:panel46.x<1.5?partA46.x:panel46.x<2.5?partA46.y:panel46.x<3.5?partA46.z:panel46.x<4.5?partA46.w:partB46.x;
@@ -309,6 +311,7 @@ function trafficMaterial44(ty,map,wheelMap){
   ${axisFn69}
   ${fused69?'uniform sampler2D wheelTex69;':''}
   uniform sampler2D fractureMap93;uniform float trafficNight172;
+  ${park204?'varying float vParkAlarm204;':''}
   float hash44(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
   `).replace('#include <color_fragment>',`#include <color_fragment>
   if(vHide46>.5)discard;
@@ -454,16 +457,18 @@ function trafficMaterial44(ty,map,wheelMap){
   ${ty.asset==='corolla'?'diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.50,.54,.58),head172*.75);':''}
   float flute172=.76+.24*pow(abs(sin(p44.x*96.+p44.y*40.)),2.);
   float lightTex172=.62+.38*sqrt(clamp(lightness44*2.7,0.,1.));
-  float brake172=mod(floor(vLamps44.x/4.),2.),blink172=step(8.,vLamps44.x);
+  float brake172=mod(floor(vLamps44.x/4.),2.),blink172=step(8.,x44>0.?vLamps44.y:vLamps44.x);
   vec4 lampDamage172=mod(vLamps44,4.);
   float frontDamage172=${bike?'max(lampDamage172.x,lampDamage172.y)':'(x44>0.?lampDamage172.y:lampDamage172.x)'};
   float rearDamage172=${bike?'max(lampDamage172.z,lampDamage172.w)':'(x44>0.?lampDamage172.w:lampDamage172.z)'};
   float frontOn172=1.-smoothstep(.38,.67,frontDamage172),rearOn172=1.-smoothstep(.38,.67,rearDamage172);
-  vec3 emission172=vec3(1.58,1.51,1.38)*head172*frontOn172*trafficNight172*flute172*lightTex172
-      +vec3(.86,.016,.005)*tail172*rearOn172*(.54*trafficNight172+1.50*brake172)*lightTex172
-      +vec3(1.45,.38,.026)*amber172*blink172*mix(rearOn172,frontOn172,step(0.,z44));
+  float alarm204=${park204?'clamp(vParkAlarm204,0.,1.)':'0.'};
+  float drivingLight204=max(trafficNight172,alarm204),signal204=max(blink172,alarm204);
+  vec3 emission172=vec3(1.58,1.51,1.38)*head172*frontOn172*drivingLight204*flute172*lightTex172
+      +vec3(1.,.017,.005)*tail172*rearOn172*(.78*drivingLight204+1.36*brake172)*lightTex172
+      +vec3(1.45,.38,.026)*amber172*signal204*mix(rearOn172,frontOn172,step(0.,z44));
   float bright44=paint164;
-  diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*vTint44,bright44*${bike||heavy?'0.06':'.50'});
+  diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*vTint44,bright44*${bike||heavy?'0.14':'.88'});
   // Coherent glass tone, no shiny white baked streaks on the cabin.
   ${restored164||['scania-semi','isuzu'].includes(ty.asset)?'':`diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.034,.051,.067),glazing164*.55);`}
   float scrapeLine44=1.-smoothstep(.025,.12,abs(sin(p44.y*116.+p44.z*1.6+sin(p44.z*7.)*.28)));
@@ -519,12 +524,15 @@ function trafficMaterial44(ty,map,wheelMap){
   `).replace('#include <emissivemap_fragment>',`#include <emissivemap_fragment>
   totalEmissiveRadiance+=emission172;
   `).replace('#include <roughnessmap_fragment>',`#include <roughnessmap_fragment>
-  roughnessFactor=clamp(mix(.71,.34,paint164)* (1.-.70*glass44) + .24*tire164-.18*metal164+.32*scuff44+.32*scraped44,.12,.95);
+  float lum202=dot(diffuseColor.rgb,vec3(.299,.587,.114));float paintR202=mix(.215,.272,smoothstep(.055,.71,lum202));
+  roughnessFactor=clamp(mix(.71,paintR202,paint164)* (1.-.70*glass44) + .24*tire164-.18*metal164+.32*scuff44+.32*scraped44,.12,.95);
   roughnessFactor=mix(roughnessFactor,.24,optic165*(1.-wheel165));
   ${['scania-semi','isuzu'].includes(ty.asset)?`roughnessFactor=mix(roughnessFactor,.155,glass44*(1.-wheel165));`:''}
   roughnessFactor=mix(roughnessFactor,wheelRough165,wheel165);
   `).replace('#include <metalnessmap_fragment>',`#include <metalnessmap_fragment>
-  metalnessFactor=mix(metalnessFactor,.25,paint164*(1.-wheel165));
+  float mx202=max(diffuseColor.r,max(diffuseColor.g,diffuseColor.b)),mn202=min(diffuseColor.r,min(diffuseColor.g,diffuseColor.b));
+  float paintM202=clamp(mix(.115,.21,smoothstep(.08,.64,(mx202-mn202)/(mx202+.05))),.12,.78);
+  metalnessFactor=mix(metalnessFactor,paintM202,paint164*(1.-wheel165));
   metalnessFactor=mix(metalnessFactor,.20,optic165*(1.-wheel165));
   metalnessFactor=mix(metalnessFactor,wheelMetal165,wheel165);
   `).replace('#include <normal_fragment_begin>',`#include <normal_fragment_begin>
@@ -534,11 +542,12 @@ function trafficMaterial44(ty,map,wheelMap){
   `).replace('#include <lights_physical_fragment>',`#include <lights_physical_fragment>
   #ifdef USE_CLEARCOAT
    float paint49=max(paint164,glass44*${['scania-semi','isuzu'].includes(ty.asset)?'.85':'.28'})*(1.-clamp(scuff44+scraped44,0.,.85));
-   material.clearcoat*=max(paint49,optic165*.75)*(1.-wheel165);
+   material.clearcoat*=max(paint49*mix(.48,.92,paint164),optic165*.36)*(1.-wheel165);
+   material.clearcoatRoughness=mix(material.clearcoatRoughness,.074,paint164*(1.-wheel165)*(1.-clamp(scuff44+scraped44,0.,.85)));
   #endif
   `);
  };
- mat.customProgramCacheKey=()=>['traffic172',ty.asset,ty.L,ty.W,ty.H].join('-');
+ mat.customProgramCacheKey=()=>['traffic204',ty.asset,ty.L,ty.W,ty.H,park204?'park':'road'].join('-');
  return mat;
 }
 // Motorcyclist made as an independently posed, combined, vertex-coloured mesh.

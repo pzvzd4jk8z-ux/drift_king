@@ -1,0 +1,57 @@
+{
+  "source": "Pole Position - Mazda RX-7 1990/Mazda_RX7_t7_Ext_Idle_Blips_Steadies_in_Neutral_Off_Wide_AB_CMC6.wav",
+  "crc32": 1719789594,
+  "archive": "Sonniss GDC2019 Part 4 of 8",
+  "license": "https://sonniss.com/gdc-bundle-license/",
+  "recording": "1990 RX-7 (FC), ported 13B, exterior no-load; pitch-adapted for FD, not FD recording",
+  "anchors": [
+    {
+      "nominal": 1000,
+      "measured_fire_hz": 72.522,
+      "estimated_source_rpm": 2176,
+      "source_start": 9.0,
+      "source_duration": 0.331,
+      "samples": 11520,
+      "cycles": 6,
+      "codec_snr_db": 48.09,
+      "peak": 0.8641237169846131,
+      "rms": 0.28500000000000003
+    },
+    {
+      "nominal": 2500,
+      "measured_fire_hz": 110.423,
+      "estimated_source_rpm": 3313,
+      "source_start": 45.0,
+      "source_duration": 0.4,
+      "samples": 8448,
+      "cycles": 11,
+      "codec_snr_db": 39.58,
+      "peak": 0.92,
+      "rms": 0.24108324344428325
+    },
+    {
+      "nominal": 4500,
+      "measured_fire_hz": 183.22,
+      "estimated_source_rpm": 5497,
+      "source_start": 59.0,
+      "source_duration": 0.436,
+      "samples": 8533,
+      "cycles": 20,
+      "codec_snr_db": 36.96,
+      "peak": 0.8120593148800372,
+      "rms": 0.285
+    },
+    {
+      "nominal": 6500,
+      "measured_fire_hz": 223.409,
+      "estimated_source_rpm": 6702,
+      "source_start": 75.2,
+      "source_duration": 0.519,
+      "samples": 8566,
+      "cycles": 29,
+      "codec_snr_db": 30.4,
+      "peak": 0.9199999999999999,
+      "rms": 0.2487716147366124
+    }
+  ]
+}

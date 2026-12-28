@@ -54,19 +54,88 @@ const CARS={
     body:[[0,.66,.28,.82],[.06,.78,.24,.88],[.15,.85,.2,.92],[.3,.87,.2,.93],[.5,.87,.2,.92],[.65,.87,.2,.91],[.78,.86,.2,.86],[.88,.82,.2,.78],[.95,.76,.22,.74],[1,.68,.28,.70]],
     cab:{conv:true,u0:.41,u1:.50,base:.9,w:[[0,.62],[.3,.72],[.7,.72],[1,.62]],top:[[0,1.1],[1,1.1]]},
     wing:'none',popups:false},
-  chaser:{id:'chaser',glassK:0.94,pilB:[-0.38,-0.18],pilAC:[0.50,0.60,-1.08,0.45],win:{y0:0.99,z0:-1.68,z1:1.06,xMax:0.74,rz0:-1.07,rz1:0.34},carbonZ:[[0.85,2.31,0.62,'h'],[0.3,-1.1,0.58,'r',1.25],[-1.65,-2.5,0.62,'t',0.64]],ringOld:true,kitUV:[0.8109, 0.1373],ex:0.04,noflush:true,sq:[0.75,0.77],wadj:{3:{cz:-1.11,cy:0.375,cx:0.06}},name:'TOYOTA CHASER JZX100',sub:'1JZ-GTE · FR · 1480 кг',
+  chaser:{id:'chaser',glassK:0.94,pilB:[-0.38,-0.18],pilAC:[0.50,0.60,-1.08,0.45],win:{y0:0.99,z0:-1.68,z1:1.06,xMax:0.74,rz0:-1.07,rz1:0.34},carbonZ:[[0.85,2.31,0.62,'h'],[0.3,-1.1,0.58,'r',1.25],[-1.65,-2.5,0.62,'t',0.64]],ringOld:true,kitUV:[0.8109, 0.1373],ex:0.04,noflush:true,sq:[0.75,0.77],wadj:{3:{cz:-1.11,cy:0.375,cx:0.06}},name:'TOYOTA CHASER TOURER V (JZX100)',sub:'1998–2001 · 1JZ-GTE · FR · 1480 кг',
     mass:1480,L:4.78,W:1.755,wb:2.70,a:1.32,tw:1.5,hcg:0.52,R:0.325,Tmax:400,xp:0.6,redline:7200,idle:900,
     gears:[3.827,2.36,1.685,1.312,1.0,0.793],fd:3.769,muF:1.08,muR:1.02,Ik:1.0,steer:0.56,lock:0.6,
-    defColor:'#e8e8ea',stats:[8,5,8],wf:0.22,wr:0.245,exhaust:[-0.45,0.45],tail:'rect',
+    defColor:'#e8e8ea',stats:[8,5,8],wf:0.22,wr:0.245,exhaust:[-.468],tail:'rect',
     body:[[0,.68,.30,.95],[.06,.78,.24,.98],[.15,.84,.2,.99],[.3,.86,.2,.99],[.5,.86,.2,.97],[.65,.86,.2,.93],[.78,.85,.2,.88],[.88,.82,.2,.82],[.95,.76,.24,.78],[1,.68,.3,.74]],
     cab:{u0:.30,u1:.74,base:.9,w:[[0,.62],[.2,.74],[.5,.76],[.8,.72],[1,.60]],top:[[0,.99],[.12,1.14],[.28,1.33],[.5,1.40],[.75,1.33],[.9,1.15],[1,.99]]},
     wing:'small',popups:false},
-  p930:{id:'p930',name:'PORSCHE 911 TURBO (930)',sub:'YOSHIDA SPECIAL · RR · 1280 кг',L:4.29,W:1.775,wb:2.272,a:1.35,tw:1.39,hcg:.43,R:.315,mass:1280,Tmax:768,xp:.73,redline:7100,idle:950,
+  p930:{id:'p930',name:'PORSCHE 911 TURBO (930)',sub:'YOSHIDA SPECIAL · RR · 1150 кг',L:4.29,W:1.775,wb:2.272,a:1.35,tw:1.39,hcg:.43,R:.315,mass:CREW_MASS201.p930,Tmax:752,xp:.73,redline:7100,idle:950,
     gears:[2.25,1.304,.893,.656],fd:4.22,muF:1.18,muR:1.24,Ik:.85,steer:.58,lock:.43,defColor:'#671f30',stats:[10,7,9],wf:.225,wr:.285,exhaust:[-.49],tail:'rect',
     body:[[0,.69,.27,.68],[.07,.84,.21,.78],[.20,.887,.19,.88],[.36,.81,.19,.88],[.52,.78,.19,.86],[.68,.78,.20,.84],[.81,.80,.20,.78],[.93,.75,.22,.71],[1,.64,.27,.58]],
     cab:{u0:.25,u1:.68,base:.84,w:[[0,.53],[.2,.65],[.5,.69],[.8,.66],[1,.58]],top:[[0,.88],[.15,1.05],[.3,1.22],[.5,1.31],[.73,1.30],[.88,1.15],[1,.9]]},wing:'none',popups:false}
 };
 
+
+// NEO PROJECT Z33 — one garage car; both original variants remain in the tandem NPC event.
+for(const [id,n,col,rim,Tmax] of [['neo_blue','NISSAN FAIRLADY Z33','#245ca8','#666b75',460]]){
+ CARS[id]={...CARS.s15,id,name:n,sub:'NEO PROJECT · BELLUS MARE · FR · 1360 кг',defColor:col,rim177:rim,mass:CREW_MASS201[id],L:4.54,W:2.06,wb:2.649,a:1.3326,tw:1.735,hcg:.43,R:.333,Tmax,xp:.794,redline:7100,idle:900,gears:[3.794,2.324,1.624,1.271,1,.794],fd:3.538,muF:1.16,muR:1.07,Ik:.88,steer:.66,lock:.57,wf:.315,wr:.335,exhaust:[-.44,.44],popups:false,wing:'gt',tail:'slim',stats:[8,9,8],cab:{...CARS.s15.cab,conv:false,base:.78,u0:.29,u1:.73}};
+}
+// V185: metric engine PS, not wheel horsepower. Engine and crew use the same unit.
+function peakPSPerNm185(xp,rl){let best=0;for(let x=.30;x<=.990001;x+=.01){
+ best=Math.max(best,Math.max(.3,1-((x-xp)/.55)**2)*x*rl/7127)
+}return best}
+const CREW_POWER185=Object.freeze({
+ p930:610,rx7:500,supra:650,r34:650,neo_red:390,neo_blue:400
+});
+function crewAccel185(ps,mass,v,traction,cda=.70){
+ // Wheel power divided by road speed, less rolling and aero resistance.
+ // AI road/passing/parking authority stays separate from engine capability.
+ const speed=Math.max(0,v),available=ps*735.49875*.88/Math.max(8,speed)-.5*1.225*cda*speed*speed-.012*mass*9.81;
+ return Math.min(traction,Math.max(0,available/mass))
+}
+// V203: individual sprung mass response; spring rates are calibrated game
+// wheel rates (N/mm), not claimed manufacturer measurements.
+const SUSP203=Object.freeze({
+ s15:{f:39,r:34,roll:2.55,pitch:1.55,hz:2.15,damp:.78,bump:.064,droop:.084,share:.52},
+ sx180:{f:35,r:31,roll:2.75,pitch:1.62,hz:2.02,damp:.76,bump:.068,droop:.086,share:.52},
+ ae86:{f:29,r:26,roll:2.88,pitch:1.70,hz:2.00,damp:.77,bump:.070,droop:.090,share:.51},
+ s2000:{f:49,r:43,roll:1.95,pitch:1.10,hz:2.45,damp:.84,bump:.052,droop:.069,share:.52},
+ chaser:{f:41,r:35,roll:3.05,pitch:1.82,hz:1.92,damp:.82,bump:.063,droop:.091,share:.53},
+ rx7:{f:46,r:41,roll:2.02,pitch:1.20,hz:2.40,damp:.82,bump:.055,droop:.074,share:.51},
+ supra:{f:49,r:43,roll:2.29,pitch:1.34,hz:2.24,damp:.83,bump:.058,droop:.077,share:.53},
+ r34:{f:50,r:44,roll:2.32,pitch:1.32,hz:2.26,damp:.83,bump:.058,droop:.078,share:.54},
+ p930:{f:59,r:76,roll:1.37,pitch:.85,hz:2.68,damp:.87,bump:.044,droop:.060,share:.48},
+ neo_blue:{f:83,r:70,roll:1.14,pitch:.76,hz:2.90,damp:.89,bump:.038,droop:.055,share:.53},
+ neo_red:{f:83,r:70,roll:1.14,pitch:.76,hz:2.90,damp:.89,bump:.038,droop:.055,share:.53}
+});
+function suspPercent203(x){return clamp(Number.isFinite(+x)?+x:100,75,150)}
+function suspConfig203(id,t={}){
+ const b=SUSP203[id]||SUSP203.s15,stage=clamp(Number(t.susp)||0,0,2)|0;
+ const stageGain=[1,1.42,1.86][stage],f=stageGain*suspPercent203(t.suspF203??100)/100,r=stageGain*suspPercent203(t.suspR203??100)/100;
+ const avg=(f+r)*.5,damp=clamp((b.damp+stage*.045)*suspPercent203(t.suspDamp203??100)/100,.63,1.30);
+ const share=clamp(b.share*f/(b.share*f+(1-b.share)*r),.40,.64);
+ return {id,stage,fRate:b.f*f,rRate:b.r*r,roll:b.roll*Math.PI/180/avg,pitch:b.pitch*Math.PI/180/avg,
+  hz:b.hz*Math.sqrt(avg),damp,share,bump:b.bump/Math.sqrt(avg),droop:b.droop/Math.sqrt(avg),
+  responseF:clamp(1+.16*Math.log(f),.91,1.30),responseR:clamp(1+.16*Math.log(r),.91,1.30)}
+}
+function suspState203(){return {roll:0,rv:0,pitch:0,pv:0,heave:0,hv:0,road:null,roadV:0}}
+function damped203(x,v,target,hz,z,dt){
+ const w=2*Math.PI*hz;
+ // stable semi-implicit oscillator at the simulation's 240 Hz step.
+ const n=Math.max(1,Math.ceil(dt*120)),h=dt/n;
+ for(let i=0;i<n;i++){v+=(w*w*(target-x)-2*z*w*v)*h;x+=v*h}
+ return [x,v]
+}
+function suspStep203(v,dt){
+ const p=v.susp203||(v.susp203=suspConfig203(v.base.id)),q=v.suspState203||(v.suspState203=suspState203());
+ const roll=clamp(v.ayF/9.81,-1.25,1.25)*p.roll,pitch=-clamp(v.axF/9.81,-1.3,1.3)*p.pitch;
+ // The actual body roll is slower than tire lateral response; it recovers
+ // through the damper rather than snapping or rocking at every steering tap.
+ [q.roll,q.rv]=damped203(q.roll,q.rv,roll,p.hz,p.damp,dt);
+ [q.pitch,q.pv]=damped203(q.pitch,q.pv,pitch,p.hz*.92,p.damp,dt);
+}
+function suspRoad203(q,p,ground,dt,flying){
+ if(flying||q.road===null||Math.abs(q.road-ground)>.55){q.road=ground;q.roadV=0;return 0}
+ [q.road,q.roadV]=damped203(q.road,q.roadV,ground,p.hz*1.12,p.damp,Math.min(dt,.065));
+ return clamp(q.road-ground,-Math.min(.045,p.bump*.72),Math.min(.065,p.droop*.80));
+}
+function crewTilt203(id,ax,ay){
+ // Their chassis are purpose-built, with short, stiff suspension. Do not alter encounter pace.
+ const b=id==='p930'?[1.20,.78]:id==='rx7'?[1.40,.83]:id==='supra'?[1.52,.94]:id==='r34'?[1.43,.88]:[.98,.70],K=Math.PI/180/9.81;
+ return {pitch:clamp(-ax*b[1]*K,-.040,.040),roll:clamp(ay*b[0]*K,-.045,.045)}
+}
 
 const glazing={
  chaser:{
@@ -86,7 +155,7 @@ const glazing={
  supra:{
   // A80. Short roof, bowed scuttle, progressively tighter returns at the lower corners.
   front:[[0,77.4],[15,76.8],[31,74.3],[46,70.5],[55.4,66.8],[60,63.9],[61.8,60.9],[61.8,56.8],[59.8,47],[55.6,30],[50.4,11.4],[48.3,6.8],[44.5,4.2],[34,3.8],[18,4.1],[0,4.6]],
-  back:[[0,-163.2],[21,-162.6],[37,-160.45],[43.4,-156.6],[46,-150],[46.5,-137],[45,-119],[43,-110],[39,-106],[24,-104.5],[0,-104.3]],
+  back:[[0,-168.1],[16,-167.4],[30,-165.7],[40,-162.9],[46,-159.1],[49.6,-154],[51,-147],[50.6,-139],[49.2,-129],[47,-119.5],[44,-112],[40.6,-107.7],[35.2,-104.5],[28,-102.8],[16,-101.5],[0,-101.1]],
   f:[0,128.4,-.267,-.00096,.0023,.000003],r:[100,123.6,-.224,-.00102,.00213,0],
   left:[
    [[-96,103.5],[-94,106.4],[-86,110],[-73.4,114.4],[-69.5,114.8],[-68.4,111.7],[-68.6,101.5],[-70.5,98.6],[-84.4,98.9],[-93,101]],
@@ -272,10 +341,10 @@ async function vkGzip140(bytes,decode=false,limit=VK140.rawMax){
 }
 
 const MN146_PROFILES=[
- {id:'p930',color:'#682338',rim:'#c4a26b',accel:8.6,brake:9.6,grip:1.13,lane:1,gap:112},
- {id:'rx7',color:'#254b90',rim:'#bd995d',accel:8.0,brake:9.3,grip:1.12,lane:3,gap:87},
- {id:'supra',color:'#bcc4ca',rim:'#686c74',accel:7.8,brake:9.6,grip:1.10,lane:0,gap:62},
- {id:'r34',color:'#393f49',rim:'#9fa5ad',accel:8.2,brake:10.1,grip:1.16,lane:4,gap:36}
+ {id:'p930',ps:CREW_POWER185.p930,color:'#682338',rim:'#c4a26b',accel:8.6,brake:9.6,grip:1.13,lane:1,gap:112},
+ {id:'rx7',ps:CREW_POWER185.rx7,color:'#254b90',rim:'#bd995d',accel:8.0,brake:9.3,grip:1.12,lane:3,gap:87},
+ {id:'supra',ps:CREW_POWER185.supra,color:'#bcc4ca',rim:'#686c74',accel:7.8,brake:9.6,grip:1.10,lane:0,gap:62},
+ {id:'r34',ps:CREW_POWER185.r34,color:'#393f49',rim:'#9fa5ad',accel:8.2,brake:10.1,grip:1.16,lane:4,gap:36}
 ];
 
 // Original 3D interpretations of period BBS LM, VOLK TE37, WORK Meister S1
@@ -639,6 +708,28 @@ function mnSetOptics171(v,head=1,brake=0,signal=0){
  if(v?.mnPopup171)v.mnPopup171.visible=head>.5;
 }
 
+function mnCoat202(fs,u,m){
+ if(!fs||m.isMeshPhysicalMaterial!==true)return fs;
+ if(fs.includes('float paintW=')&&fs.includes('float coatWeightDK=')){m.envMapIntensity=1.46;return fs}
+ if(fs.includes('float pPaint=')&&fs.includes('uFinish146')){
+  // The Porsche's captured native shell predates the shared scan lacquer.
+  m.envMapIntensity=1.46;m.ior=1.51;m.reflectivity=.62;
+  fs=fs.replace('mix(0.19,0.26,smoothstep(0.05,0.65,bLum))','mix(.215,.272,smoothstep(.055,.71,bLum))')
+    .replace('mix(0.18,0.44,smoothstep(0.12,0.55,bSat))+0.32*flakeV','mix(.115,.21,smoothstep(.08,.64,bSat))');
+  if(!fs.includes('float coatWeightDK=')){
+   u.dkShowroom=finalPass.uniforms.showroom;
+   fs=fs.replace('#include <common>','#include <common>\nuniform float dkShowroom;')
+     .replace('#include <output_fragment>','float flankWeight22=0.;float coatWeightDK=pPaint;'+lacquerLight+'\n#include <output_fragment>')
+     .replace('material.clearcoatRoughness=clamp(mix(mix(material.clearcoatRoughness,0.0525,pGlass),0.45,pTrim),0.0525,1.0);','material.clearcoatRoughness=mix(clamp(mix(mix(material.clearcoatRoughness,0.0525,pGlass),0.45,pTrim),0.0525,1.0),.074,pPaint);');
+  }
+  return fs;
+ }
+ if(fs.includes('uKitSatin')&&fs.includes('float coatWeightDK=')){
+  m.envMapIntensity=1.46;
+  return fs.replace('mix(.212,.267,smoothstep(.055,.71,bLum))','mix(.215,.272,smoothstep(.055,.71,bLum))').replace('clamp(pM,0.14,0.78)','clamp(pM,0.12,0.78)').replace(':.078,0.24,uKitSatin)',':.074,0.24,uKitSatin)');
+ }
+ return fs;
+}
 async function mnLoad153(p){
  const res=await fetch('midnight153/'+p.id+'.bin?v=172');if(!res.ok)throw Error('NPC asset '+res.status);
  const a=new Uint8Array(await res.arrayBuffer()),raw=a[0]===31&&a[1]===139?await vkGzip140(a,true,24*1024*1024):a;
@@ -653,7 +744,8 @@ async function mnLoad153(p){
   for(const k of ['clearcoatNormalScale','specularColor','attenuationColor'])if(q[k]&&m[k]?.fromArray)m[k].fromArray(q[k]);if(q.defines)m.defines={...q.defines};
   for(const [k,t] of Object.entries(q.tex))m[k]=tex(t);
   if(q.vs){m.userData.mnCustomShader156=true;const u={},fs171=mnOpticShader171(q,p.id);if(fs171){u.mnHead171=mnLights171.head;u.mnSignal171=mnLights171.signal;}for(const [k,v] of Object.entries(q.u)){u[k]={value:val(v)};if(/brake/i.test(k)&&typeof u[k].value==='number')brakes.push(u[k]);if(k==='uPorscheHead153')u[k].value.set(1,1)}
-   if(q.rawShader){m.uniforms=u;m.vertexShader=q.vs;m.fragmentShader=fs171||q.fs}else{m.onBeforeCompile=sh=>{Object.assign(sh.uniforms,u);sh.vertexShader=q.vs;sh.fragmentShader=fs171||q.fs};m.customProgramCacheKey=()=> 'mn171:'+p.id+':'+i}
+   const fs202=mnCoat202(fs171||q.fs,u,m);
+   if(q.rawShader){m.uniforms=u;m.vertexShader=q.vs;m.fragmentShader=fs202}else{m.onBeforeCompile=sh=>{Object.assign(sh.uniforms,u);sh.vertexShader=q.vs;sh.fragmentShader=fs202};m.customProgramCacheKey=()=> 'mn202:'+p.id+':'+i}
   }
   return m;
  });

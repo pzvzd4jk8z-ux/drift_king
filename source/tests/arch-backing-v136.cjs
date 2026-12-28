@@ -7,7 +7,7 @@ const scene=new THREE.Scene(),assets={},cust={body:'#dedede',carbon:false,wing:'
 function canvas(w=640,h=308){const noop=()=>{},grad={addColorStop:noop};return {width:w,height:h,getContext(){return new Proxy({createImageData:(w,h)=>({data:new Uint8ClampedArray(w*h*4)}),getImageData:(x,y,w,h)=>({data:new Uint8ClampedArray(w*h*4)}),createLinearGradient:()=>grad,createRadialGradient:()=>grad,measureText:t=>({width:t.length*10})},{get:(o,k)=>k in o?o[k]:noop,set:(o,k,v)=>(o[k]=v,true)})}}}
 const ctx=vm.createContext({THREE,console,performance,scene,glbAssets:assets,glbFlips:{},opts:()=>option,cust,renderer:{capabilities:{getMaxAnisotropy:()=>8}},dynEnvRT:{texture:new THREE.Texture()},finalPass:{uniforms:{showroom:{value:0}}},C:x=>new THREE.Color(x).convertSRGBToLinear(),HDR:(x,k)=>new THREE.Color(x).convertSRGBToLinear().multiplyScalar(k),mkCanvas:canvas,document:{createElement:()=>canvas()},VK:{on:false},state:'race',veh:{vx:20,vz:3,speed:30,ayF:0,axF:0}});
 const code=pure+chunk('const AUTO_GLSL_COMMON=','function buildCar(')+chunk('function glbTex(','function buildGlbInterior(')+chunk('function buildGlbKit(','// «Наклейки»')+chunk('const LIVERY86=','function rebuildOverlay(')+chunk('function ensureRest72(','// ---------- частицы ----------')+chunk('function tools27(','function view27(')+chunk('const ENG={','const REBUILD=')+chunk('function record37(','function mark40(')+chunk('const tmpV=new THREE.Vector3(),tmpD','function updateDebris(')+chunk('function mark40(','function quote37(')+`
- ({CARS,makeGlbMesh,buildLamps19,pocket21,bumperAP23,valance20,trueno21,buildGlbKit,makeAutoPartMat,mountExhaust22,flameMaterial70,ensureRest72,damageState36,initAttach72,registerAttachment72,dentDelta72,makeDent72,bendAttachment72,impact36,animate36,clear36,flushAttach72,bodyMatrix72,eject40,repairCar,belongs72,restore37,buildGlbGlass,glass36,glassImpact93,glassState93,glassPoint93,windowLoops,glazing,glassV6,updateGlass93,glassCabin93,Vehicle,handleImpacts,resetTrafficDamage44,makeDent72,dentDelta72,stress36,record37,inner39,archImpact38})`;
+ ({CARS,makeGlbMesh,buildLamps19,pocket21,bumperAP23,valance20,trueno21,buildGlbKit,makeAutoPartMat,mountExhaust22,flameMaterial70,ensureRest72,damageState36,initAttach72,registerAttachment72,dentDelta72,makeDent72,bendAttachment72,impact36,animate36,clear36,flushAttach72,bodyMatrix72,eject40,repairCar,belongs72,restore37,buildGlbGlass,glass36,glassImpact93,glassState93,glassPoint93,windowLoops,glazing,glassV6,updateGlass93,glassCabin93,Vehicle,handleImpacts,resetTrafficDamage44,makeDent72,dentDelta72,stress36,record37,inner39,archImpact38,applyBodyDent98})`;
 const a=vm.runInContext(code,ctx);
 const selected=process.env.ONLY?.split(',')||Object.keys(a.CARS),corner=Number(process.env.CORNER||2),front=corner<2,sign=front?1:-1;
 async function glb(n){
@@ -45,6 +45,18 @@ const chain=(m,ancestor)=>{for(let p=m;p;p=p.parent)if(p===ancestor)return true;
     assert(f.parts.every(m=>chain(m,c.kit)));
    }
    a.damageState36(c);a.initAttach72(c);
+   const checkBolts=(f)=>{
+    const bolts=f.boltMesh181,skin=f.skin181;assert(bolts&&skin&&bolts.parent===skin);assert.equal(bolts.count,11);
+    const ps=skin.geometry.attributes.position,mat=new THREE.Matrix4(),center=new THREE.Vector3(),v=new THREE.Vector3();
+    for(let i=0;i<bolts.count;i++){bolts.getMatrixAt(i,mat);center.setFromMatrixPosition(mat);v.fromBufferAttribute(ps,(2+4*i)*10+6);assert(Math.abs(center.distanceTo(v)-.004)<.00001,'rivet jumped off deformed skin')}
+   };
+   if(wide){
+    for(const f of c.flares38)checkBolts(f);
+    const f=c.flares38[0],p=f.skin181.geometry.attributes.position,before=new THREE.Vector3().fromBufferAttribute(p,226),dir=new THREE.Vector3(-1,0,0);
+    const field=a.makeDent72(d,before.clone(),dir,7,0,c.glbMesh.userData.wheels);
+    a.applyBodyDent98(c,field);const after=new THREE.Vector3().fromBufferAttribute(p,226);assert(before.distanceTo(after)>.001,'test impact must move rivet location');
+    for(const f of c.flares38)checkBolts(f);
+   }
    // Front and rear bumpers must not take any wheel arch's backing.
    for(const id of [0,1]){
     const sign=id===0?1:-1;const point=new THREE.Vector3(0,.35,sign*d.L*.5),dir=new THREE.Vector3(0,0,-sign);
@@ -55,6 +67,7 @@ const chain=(m,ancestor)=>{for(let p=m;p;p=p.parent)if(p===ancestor)return true;
     if(wide){
      a.archImpact38(c,point,dir,45);assert(c.hit36.arch38[q].stage===2);
      assert(f.parts.every(m=>chain(m,c.hit36.arch38[q].node)&&!chain(m,c.kit)));
+     assert(chain(f.boltMesh181,c.hit36.arch38[q].node)&&!chain(f.boltMesh181,c.bodyG));checkBolts(f);
     }else{
      a.stress36(c,q+2,q<2?13.5:20.5,side,dir,point);assert.equal(c.hit36.parts[q+2].stage,2);
      assert(f.parts.every(m=>m.parent===c.hit36.parts[q+2].node));
@@ -66,7 +79,8 @@ const chain=(m,ancestor)=>{for(let p=m;p;p=p.parent)if(p===ancestor)return true;
    // every piece to the original parent, without deleting its geometry.
    for(const m of all)assert(!chain(m,c.bodyG));
    a.clear36(c);assert(all.every(m=>chain(m,c.kit)&&m.visible&&m.geometry.attributes.position.count>0));
-   console.log(id,wide?'wide':'stock','all four backing/cover detach and repair OK');
+   if(wide)for(const f of c.flares38){checkBolts(f);assert(chain(f.boltMesh181,c.kit)&&f.boltMesh181.visible)}
+   console.log(id,wide?'wide':'stock','all four backing/cover detach and repair OK; rivets attached to skin');
    scene.remove(c.root);
   }
  }

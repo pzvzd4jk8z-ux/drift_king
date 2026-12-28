@@ -1,0 +1,44 @@
+{
+  "tirepop200": {
+    "samples": 50160,
+    "snr": 16.08,
+    "codec": "ima",
+    "peak": 0.93,
+    "duration": 2.09
+  },
+  "fire200": {
+    "samples": 112320,
+    "snr": 34.07,
+    "codec": "ima",
+    "peak": 0.72,
+    "duration": 4.68
+  },
+  "ignition200": {
+    "samples": 51600,
+    "snr": 29.64,
+    "codec": "ima",
+    "peak": 0.88,
+    "duration": 2.15
+  },
+  "explosion200": {
+    "samples": 17688,
+    "snr": 27.31,
+    "codec": "ima",
+    "peak": 0.96,
+    "duration": 0.737
+  },
+  "wrench200": {
+    "samples": 34080,
+    "snr": 18.1,
+    "codec": "ima",
+    "peak": 0.8,
+    "duration": 1.42
+  },
+  "lift200": {
+    "samples": 40800,
+    "snr": 25.16,
+    "codec": "ima",
+    "peak": 0.64,
+    "duration": 1.7
+  }
+}

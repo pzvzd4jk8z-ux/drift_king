@@ -41,7 +41,7 @@ for(const id of ids){
  assert(g.events.every(e=>e.length>=0&&e.length<=.66&&e.dur<=.115&&e.engine===g.p.key));console.log(id,h.p.key,'stock lift threshold',Math.round(h.p.lift*A.CARS[id].redline),'RPM; stock/tuned events',h.events.length,g.events.length)
 }
 const rotary=scenario('rx7',{},.92,{gradual:true,rng:.24});assert(rotary.events.length>=2&&rotary.events.every(e=>e.reason==='lift'));
-const na=scenario('ae86',{},.92,{rng:.4});assert.equal(na.events.length,0);
+const na=scenario('ae86',{},.92,{rng:.4});assert(na.events.length<=1&&na.events.every(e=>e.length===0),'stock NA: soft audible crack without visible flame');
 const swapped=scenario('ae86',{eng:'b13',exh:3,ecu:2},.92,{rng:.2});assert(swapped.p.key==='b13'&&swapped.events.length>=2);
 const shifted=scenario('supra',{ecu:3,exh:3},.94,{lift:false,shift:true,rng:.15});assert(shifted.events.length&&shifted.events[0].reason==='shift');
 const lim=scenario('rx7',{ecu:3,exh:3},1.01,{lift:false,limiter:true,rng:.15});assert(lim.events.length>=1&&lim.events.length<8&&lim.events.every(e=>e.reason==='limiter'));

@@ -15,7 +15,23 @@ const instrument=code.replace(' ({CARS,buildCar',` const wrap115=(n,f)=>function
 const def=a.CARS.p930;Object.assign(cust,{body:def.defColor,rim:'#c9bfb1',camF:.5,camR:.8,offF:0,offR:0,rimStyle:'star5',finish86:'factory',caliper86:'#d11111',spokes:5,stripeCol:'#ff2d95',kitCol:'body',lip:false,skirts:false,diffu:false,ride:0,neon:'off',porscheKit146:true,porscheWing146:true,porscheValance146:true});
 ctx.veh=new a.Vehicle(def);ctx.selCar='p930';ctx.save={};ctx.displayQuote37=()=>{};ctx.damagePct=0;ctx.state='menu';
 const c=a.buildCar(def,cust);ctx.car=c;scene.add(c.root);a.applyCustom(c,cust);a.restore37(c);c.root.updateMatrixWorld(true);
-assert(c.porsche148&&c.porscheCabin149&&c.porscheMech149&&c.porscheDamage149);assert(c.cabin114.eye.x>0);assert(c.porscheMech149.links.length===56);assert(c.porscheCenterMirror149&&c.mirrors118.length===3);assert(c.porscheDamage149.records.every(r=>!r.m.isInstancedMesh));
+assert(c.porsche148&&c.porscheCabin149&&c.porscheMech149&&c.porscheDamage149);assert(c.cabin114.eye.x>0);assert.equal(c.porscheMech149.links.length,78);assert(c.porscheCenterMirror149&&c.mirrors118.length===3);assert(c.porscheDamage149.records.every(r=>!r.m.isInstancedMesh));
+// V175: exact tail-pipe ray, no near disk; live customized parts share the articulated rig.
+const exhaust175=c.porscheMech149.powertrain.getObjectByName('930 fabricated TIG stainless exhaust');
+assert(exhaust175);const pipe175=exhaust175.children.find(m=>m.name.includes('open inner exhaust walls'));assert(pipe175);
+assert(!c.bodyG.getObjectByName('930 exhaust interior'));
+const hits175=[];
+for(const dx of [0,-.013,.013])for(const dy of [0,-.01,.01]){
+ const point=new THREE.Vector3(.55+dx,.235+dy,-2.035);const ray=new THREE.Raycaster(point,new THREE.Vector3(0,0,1),0,.40);
+ const hit=ray.intersectObject(c.root,true).find(h=>h.object.visible);
+ hits175.push(hit?{distance:hit.distance,name:hit.object.name}:null);
+}
+console.log('P930 custom exhaust ray depths',hits175);assert(hits175.every(h=>!h||h.distance>.11),'an early flat cap obstructs the pipe');
+const customLinks=c.porscheMech149.links.filter(x=>/adjust|collar|locknut|lock screw|eccentric/.test(x.name));
+assert(customLinks.length>=18);
+const animated=customLinks.find(x=>x.name.includes('turbo tie-rod adjustment sleeve'));assert(animated?.liveA&&animated.liveB);
+const before=animated.liveB.clone();c.wheels[0].pivot.rotation.y=.35;a.syncPorscheMechanical149(c,0,null,true);assert(animated.liveB.distanceTo(before)>.005);c.wheels[0].pivot.rotation.y=0;a.syncPorscheMechanical149(c,0,null,true);
+console.log('P930 V175 custom adjustable suspension remains live; exhaust pipe is not capped');
 for(const side of [-1,1]){const r=c.porscheMirrorGlass149[side],src=ctx.porscheSource148.find(o=>o.name===`mirrorGlass${side<0?'L':'R'}__8`);assert(r.surface.geometry.attributes.position.array.every((x,i)=>x===src.geometry.attributes.position.array[i]));const sh={uniforms:{},vertexShader:THREE.ShaderLib.physical.vertexShader,fragmentShader:THREE.ShaderLib.physical.fragmentShader};r.surface.material.onBeforeCompile(sh);assert(sh.fragmentShader.includes('rearLookup123'));assert(sh.uniforms.p149Ready===r.record.center123.ready)}
 // V153: real optical textures, independent head/brake controls and lid-mounted locks.
 const lamps153=[],locks153=[];

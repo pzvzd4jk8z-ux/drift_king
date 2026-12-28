@@ -48,12 +48,12 @@ function porscheCabin149(car,d,cust){
  const bezel151=(w,h,r,th,x,y,z,m,p=inner,n='rounded lip')=>{const a=roundedShape151(w,h,r),b=roundedShape151(w-th*2,h-th*2,Math.max(.001,r-th));a.holes.push(new T.Path(b.getPoints(8).reverse()));const o=mesh(new T.ShapeGeometry(a,6),m,p,n);o.position.set(x,y,z);return o};
  const staticG=grp('trim, dash and carpet');
  // Tunnel and bulkheads close wheel wells from inside; curved sections stay within actual 930 shell.
- box(1.13,.027,1.36,0,.291,-.05,carpet,staticG,'floor carpet');box(.18,.12,1.19,0,.354,-.04,carpet,staticG,'covered transmission tunnel');
- grid(20,12,(u,v)=>{const x=(u-.5)*1.12,y=.316+v*.45,z=-.74-.21*Math.sin(v*pi*.5)+.12*Math.pow(Math.abs(x)/.56,2);return[x,y,z]},carpet,staticG,'rear pressed bulkhead and carpet');
+ grid(16,18,(u,v)=>{const z=-.73+1.36*v,h=.457+.108*Math.max(0,Math.min(1,(z+.63)/.16));return[(2*u-1)*h,.305,z]},carpet,staticG,'floor carpet fitted around wheelhouse');box(.18,.12,1.19,0,.354,-.04,carpet,staticG,'covered transmission tunnel');
+ grid(20,12,(u,v)=>{const y=.316+v*.45,h=.457+.103*Math.max(0,Math.min(1,(y-.66)/.105)),x=(2*u-1)*h,z=-.74-.21*Math.sin(v*pi*.5)+.12*Math.pow(Math.abs(x)/.56,2);return[x,y,z]},carpet,staticG,'rear pressed bulkhead and carpet');
  grid(24,12,(u,v)=>{const x=(u-.5)*1.06,z=-.89-v*.23,y=.756+.023*v-.013*(x/.53)**2;return[x,y,z]},carpet,staticG,'rear carpeted parcel shelf');
  for(const sx of [-1,1]){
   // Inner wheel-house cover: custom varying profile follows floor and rear bench, not a flat wall.
-  grid(18,12,(u,v)=>{const z=-1.05+u*.44,y=.31+v*(.34+.08*Math.sin(u*pi)),x=sx*(.58-.18*Math.sin(v*pi*.83)*Math.sin(u*pi));return[x,y,z]},burg,staticG,'covered rear wheelhouse');
+  grid(18,12,(u,v)=>{const z=-1.05+u*.44,y=.31+v*(.34+.08*Math.sin(u*pi)),x=sx*(.456-.090*Math.sin(v*pi*.83)*Math.sin(u*pi));return[x,y,z]},burg,staticG,'covered rear wheelhouse');
   box(.08,.035,1.02,sx*.525,.33,.02,vinyl,staticG,'inner sill trim');
   box(.34,.012,.37,sx*.335,.32,.115,rubber,staticG,'ribbed footwell mat');for(let k=0;k<15;k++)box(.325,.004,.008,sx*.335,.329,-.05+.021*k,vinyl,staticG,'floor mat rib');
  }
