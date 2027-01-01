@@ -217,7 +217,7 @@ const lift=front?0:id==='chaser'?(pipe[1]+r-lo)*step(1.73,.14,Math.abs(dx)/r):(p
 return lo+Math.max(lift,id==='s2000'&&!front?.067*step(.58,.42,a):0)+(front?.042:.068)*(a/W)**5
 };
 const lip=front?(id==='chaser'?.037:.021):.014;
-const fairGrid208=id==='chaser'?Array.from({length:13},(_,j)=>Array.from({length:17},(_,i)=>{
+const fairGrid208=Array.from({length:13},(_,j)=>Array.from({length:17},(_,i)=>{
 const x=W*i/16,y=lo+(hi-lo)*j/12;
 let sum=0,total=0;
 for(let v=-2;v<=2;v++)for(let u=-2;u<=2;u++){
@@ -225,7 +225,7 @@ const xx=Math.min(W,Math.abs(x+u*.026)),yy=Math.max(lo,Math.min(hi,y+v*.025)),re
 sum+=w*(sample(xx,yy,ref)-ref);total+=w;
 }
 return .085*Math.tanh(sum/total/.085);
-})):null;
+}));
 function smoothFit208(x,y){
 const u=Math.min(16,Math.abs(x)/W*16),v=Math.max(0,Math.min(12,(y-lo)/(hi-lo)*12));
 const weights=t=>[(1-t)**3/6,(3*t**3-6*t*t+4)/6,(-3*t**3+3*t*t+3*t+1)/6,t**3/6];
@@ -247,7 +247,7 @@ function depth(x,y){
 const u=Math.abs(x)/W,v=step(.665,1,u),top=step(hi-.118,hi,y);
 const d=section(x,y),join=1-(1-v)*(1-top);
 if(join===0)return d;
-const base=id==='chaser'?d+smoothFit208(x,y):.5*sample(x,y,d)+.25*(sample(x-.028,y,d)+sample(x+.028,y,d));
+const base=d+smoothFit208(x,y);
 if(!front&&id==='chaser'){
 const delta=base-d;
 const original=d+delta*join*(1-.55*step(.495,.31,y)*step(.26,.12,Math.abs(Math.abs(x)-.468)))-.006*step(.886,1,u);
@@ -331,7 +331,7 @@ tmp.lerp(dir,b).normalize();n.setXYZ(i,tmp.x,tmp.y,tmp.z)
 }
 n.needsUpdate=true
 }
-if(id==='chaser'){
+{
 const p=g.attributes.position,n=g.attributes.normal,e=.002;
 const surfaceDepth=(x,y)=>depth(x,y)-.007*step(.021,0,opening(x,y));
 for(let i=0;i<p.count;i++){
@@ -390,18 +390,8 @@ p.setX(i,x+side*coverage*(desired-side*x));
 N.needsUpdate=true;p.needsUpdate=true;
 continue;
 }
-const cap=surface('Bumper side return',paint,ny,5,(u,v)=>{
-const y=lower(W)+(hi-lower(W))*u;
-return [side*(W-.028*v),y,s*(depth(W,y)-.047*v)]
-},side===s);
-const normals=cap.geometry.attributes.normal;
-for(let j=0;j<normals.count;j++){
-const q=(j%(ny+1))/ny;
-const axis=new T.Vector3(side,.15*(q-.43),.24*s).normalize();
-const seam=tangent10(side*W,lower(W)+(hi-lower(W))*q);
-axis.lerp(seam,1-step(0,4,Math.floor(j/(ny+1)))).normalize();
-normals.setXYZ(j,axis.x,axis.y,axis.z);
-}
+const cap=bodySideReturn211(c,skin,side,s,W,lower(W),hi,depth,opening,surface,paint,tangent10,step);
+cap.userData.bumperSide209=front?0:1;
 }
 for(let [cx,cy,w,h,k,t,l] of holes){
 const pow=a=>Math.sign(a)*Math.abs(a)**(2/k);
@@ -571,6 +561,150 @@ rim.userData.ap1LampReturn207=true;
 }
 skin.attributes.position.needsUpdate=true;skin.computeBoundingSphere();
 }
+function sideSampler211(g,side,sign,y0,y1,z0,z1,minX){
+const P=g.attributes.position,I=g.index.array,N=g.attributes.normal,E=g.attributes.aExt,cell=.028,bins=new Map();
+for(let i=0;i<I.length;i+=3){
+let a=I[i],b=I[i+1],c=I[i+2];
+const ax=side*P.getX(a),bx=side*P.getX(b),cx=side*P.getX(c);
+if(Math.max(ax,bx,cx)<minX||Math.min(ax,bx,cx)<minX-.13)continue;
+if(E&&(E.getX(a)+E.getX(b)+E.getX(c))/3<.45)continue;
+const ay=P.getY(a),by=P.getY(b),cy=P.getY(c),az=sign*P.getZ(a),bz=sign*P.getZ(b),cz=sign*P.getZ(c);
+const ly=Math.min(ay,by,cy),hy=Math.max(ay,by,cy),lz=Math.min(az,bz,cz),hz=Math.max(az,bz,cz);
+if(hy<y0||ly>y1||hz<z0||lz>z1)continue;
+const dy=by-ay,dz=bz-az,ey=cy-ay,ez=cz-az,det=dy*ez-dz*ey;if(Math.abs(det)<1e-10)continue;
+const f={ax,bx,cx,ay,az,dy,dz,ey,ez,det};
+for(let y=Math.floor(Math.max(ly,y0)/cell);y<=Math.floor(Math.min(hy,y1)/cell);y++)for(let z=Math.floor(Math.max(lz,z0)/cell);z<=Math.floor(Math.min(hz,z1)/cell);z++){
+const k=y+':'+z;let v=bins.get(k);if(!v)bins.set(k,v=[]);v.push(f);
+}
+}
+return (y,z)=>{
+let x=null;for(const f of bins.get(Math.floor(y/cell)+':'+Math.floor(z/cell))||[]){
+const u=((y-f.ay)*f.ez-(z-f.az)*f.ey)/f.det,v=(f.dy*(z-f.az)-f.dz*(y-f.ay))/f.det,w=1-u-v;
+if(Math.min(u,v,w)<-.0001)continue;const a=w*f.ax+u*f.bx+v*f.cx;if(a>=minX&&(x===null||a>x))x=a;
+}return x;
+};
+}
+function fairRocker211(c,g){
+const id=c.def.id;if(!['rx7','supra','s2000'].includes(id))return;
+const [F,R]=g.userData.axles4||[c.wheels[0].pivot.position.z,c.wheels[2].pivot.position.z];
+const w=c.def.W*.5,z0=R+.49,z1=F-.49,y0=.185,y1=id==='supra'?.355:.382;
+if(z1-z0<.50)return;
+const M=10,N=38,P=g.attributes.position,E=g.attributes.aExt,A=g.attributes.normal;
+const ray=[-1,1].map(s=>sideSampler211(g,s,1,y0-.04,y1+.045,z0-.06,z1+.06,w-.24));
+let grid=Array.from({length:M+1},(_,i)=>Array.from({length:N+1},(_,j)=>{
+const y=y0+(y1-y0)*i/M,z=z0+(z1-z0)*j/N,a=ray[0](y,z),b=ray[1](y,z);
+if(a===null||b===null||Math.abs(a-b)>.065)return null;
+return (a+b)*.5;
+}));
+const measured=grid.flat().filter(x=>x!==null).length;
+if(measured<(M+1)*(N+1)*.52)return;
+for(let pass=0;pass<4;pass++){
+const prev=grid;grid=prev.map((row,i)=>row.map((v,j)=>{
+let sum=0,count=0;
+for(let dy=-1;dy<=1;dy++)for(let dz=-2;dz<=2;dz++){
+const x=prev[Math.max(0,Math.min(M,i+dy))][Math.max(0,Math.min(N,j+dz))];if(x===null)continue;
+const k=(2-Math.abs(dy))*(3-Math.abs(dz));sum+=k*x;count+=k;
+}return count?sum/count:v;
+}));
+}
+const sm=THREE.MathUtils.smoothstep;
+function field(y,z){
+const u=Math.max(0,Math.min(M,(y-y0)/(y1-y0)*M)),v=Math.max(0,Math.min(N,(z-z0)/(z1-z0)*N)),i=Math.min(M-1,Math.floor(u)),j=Math.min(N-1,Math.floor(v)),a=u-i,b=v-j;
+const x=[grid[i][j],grid[i+1][j],grid[i][j+1],grid[i+1][j+1]];if(x.some(v=>v===null))return null;
+return x[0]*(1-a)*(1-b)+x[1]*a*(1-b)+x[2]*(1-a)*b+x[3]*a*b;
+}
+const keys=new Array(P.count),move=new Map();
+for(let i=0;i<P.count;i++){
+const x=P.getX(i),y=P.getY(i),z=P.getZ(i),s=Math.sign(x),a=Math.abs(x);
+if(a<w-.21||y<y0||y>y1||z<z0||z>z1)continue;
+const key=[x,y,z].map(v=>Math.round(v*50000)).join(':');keys[i]=key;
+if((E&&E.getX(i)<.45)||A.getX(i)*s<.30)continue;
+const target=field(y,z);if(target===null||Math.abs(target-a)>.037)continue;
+const scoop=id==='supra'?1-sm(z,-.93,-.82)*(1-sm(z,-.30,-.21))*sm(y,.26,.33):1;
+const blend=sm(y,y0,y0+.035)*(1-sm(y,y1-.043,y1))*sm(z,z0,z0+.095)*(1-sm(z,z1-.095,z1))*scoop;
+const dx=s*Math.max(-.014,Math.min(.014,target-a))*blend;
+if(Math.abs(dx)>1e-5&&!move.has(key))move.set(key,{dx,blend});
+}
+let changed=0;
+for(let i=0;i<P.count;i++){
+const k=move.get(keys[i]);if(!k)continue;const x=P.getX(i),y=P.getY(i),z=P.getZ(i),s=Math.sign(x);P.setX(i,x+k.dx);changed++;
+const u=field(y-.006,z),v=field(y+.006,z),p=field(y,z-.006),q=field(y,z+.006);
+if([u,v,p,q].some(x=>x===null)||A.getX(i)*s<.30)continue;
+const norm=new THREE.Vector3(s,(u-v)/.012,(p-q)/.012).normalize(),n=new THREE.Vector3().fromBufferAttribute(A,i);
+n.lerp(norm,k.blend*.55).normalize();A.setXYZ(i,n.x,n.y,n.z);
+}
+P.needsUpdate=A.needsUpdate=true;g.userData.rocker211={measured,changed};g.computeBoundingBox();g.computeBoundingSphere();
+}
+function bodySideReturn211(c,skin,side,sign,W,y0,y1,depth,opening,surface,paint,tangent,step){
+const T=THREE,id=c.def.id,front=sign>0,wh=c.glbMesh.userData.wheels?.[(front?0:2)+(side<0?1:0)],F=wh?.cz??(front?c.def.a:-(c.def.wb-c.def.a)),axle=sign*F,cy=wh?.cyv||wh?.cy||c.def.R||.32;
+const ri=(wh?.rv||wh?.r||c.def.R||.32)*1.02+.032,N=40,K=20;
+const zStart=y=>depth(side*W,y)-.007*step(.021,0,opening(side*W,y));
+const startZ=zStart((y0+y1)/2);
+const bounds=[y0-.075,y1+.075,Math.min(axle-.08,startZ-.35),startZ+.52,W-.19];
+const baseRay=sideSampler211(skin,side,sign,...bounds);
+const archRay=[];
+if(id==='rx7')c.kit?.traverse(m=>{const a=m.userData.arch160||m.userData.arch130;if(a&&a.q===(front?0:2)+(side<0?1:0))archRay.push(sideSampler211(m.geometry,side,sign,...bounds));});
+const cover=(y,z)=>{let x=null;for(const f of archRay){const v=f(y,z);if(v!==null&&(x===null||v>x))x=v}return x;};
+const ray=(y,z)=>{const a=baseRay(y,z),b=cover(y,z);return a===null?b:b===null?a:Math.max(a,b);};
+const rows=[];
+for(let i=0;i<=N;i++){
+const y=y0+(y1-y0)*i/N,z=zStart(y);
+const wheelBound=axle+Math.sqrt(Math.max(0,ri*ri-(y-cy)**2))+.026;
+const end=Math.min(z-.027,Math.max(wheelBound,z-({rx7:.17,supra:.21,s2000:.16}[id]||.16)));
+const hits=[];
+for(const yy of [-.013,0,.013])for(const zz of [-.012,0,.012]){const x=ray(y+yy,end+zz);if(x!==null)hits.push(x);}
+hits.sort((a,b)=>a-b);
+const target=hits.length?hits[Math.floor(hits.length*.5)]:null;
+rows.push({y,z,end,x:target,valid:hits.length>0});
+}
+for(let i=0;i<=N;i++)if(rows[i].x===null){
+let best=-1;for(let j=1;j<=4&&best<0;j++)for(const p of [i-j,i+j])if(p>=0&&p<=N&&rows[p].valid){best=p;break;}
+if(best>=0){rows[i].x=rows[best].x;}
+else{
+rows[i].x=W-.025;rows[i].end=rows[i].z-.047;
+}
+}
+for(let q=0;q<5;q++){
+const prev=rows.map(r=>r.x);
+for(let i=1;i<N;i++)rows[i].x=.25*prev[i-1]+.5*prev[i]+.25*prev[i+1];
+}
+const clamp=(a,b,x)=>Math.max(a,Math.min(b,x));
+for(const r of rows)r.x=clamp(W-.095,W+.105,r.x)+.002;
+function point(row,v){
+const {y,z,end,x}=row,dz=end-z,e=.003;
+const delta=(depth(side*(W+e),y)-depth(side*(W-e),y))/(2*e);
+const m0=Math.max(0,Math.min(.075,Math.abs(dz)/Math.max(.7,Math.abs(delta))));
+const q1=ray(y,end+.015),q0=ray(y,end-.015),m1=q1!==null&&q0!==null?clamp(-.042,.042,(q1-q0)/.030*dz):0;
+let X=W+(x-W)*v*v*(3-2*v)+m0*v*(1-v)*(1-v)+m1*v*v*(v-1),Z=z+dz*v;
+if(archRay.length){const a=cover(y,Z);if(a!==null&&X>a-.002)X-=Math.max(0,X-a+.002)*step(0,.15,v);}
+return [X,Z];
+}
+const cap=surface(id+' fitted bumper corner V211',paint,N,K,(u,v)=>{
+const r=rows[Math.round(u*N)],[x,z]=point(r,v);return [side*x,r.y,sign*z];
+},side===sign);
+const P=cap.geometry.attributes.position,an=cap.geometry.attributes.normal;
+for(let j=0;j<=K;j++)for(let i=0;i<=N;i++){
+const k=j*(N+1)+i,v=j/K,r=rows[i],nn=new T.Vector3().fromBufferAttribute(an,k);
+if(nn.x*side<0)nn.negate();
+if(j<5)nn.lerp(tangent(side*W,r.y),1-step(0,4,j)).normalize();
+an.setXYZ(k,nn.x,nn.y,nn.z);
+}
+an.needsUpdate=true;
+const p=skin.attributes.position,ext=skin.attributes.aExt;
+for(let i=0;i<p.count;i++){
+const x=p.getX(i)*side,y=p.getY(i),z=p.getZ(i)*sign;
+if(x<W-.14||y<y0-.005||y>y1+.005||(ext&&ext.getX(i)<.45))continue;
+const t=clamp(0,1,(y-y0)/(y1-y0))*N,k=Math.min(N-1,Math.floor(t)),f=t-k;
+const z0=rows[k].z*(1-f)+rows[k+1].z*f,z1=rows[k].end*(1-f)+rows[k+1].end*f;
+const v=(z-z0)/(z1-z0);if(v<=0||v>=1)continue;
+const X=point(rows[k],v)[0]*(1-f)+point(rows[k+1],v)[0]*f;
+const w=step(0,.12,v)*(1-step(.90,1,v))*step(y0-.005,y0+.018,y)*(1-step(y1-.018,y1+.005,y));
+if(x>X-.003)p.setX(i,side*(x+(X-.003-x)*w));
+}
+p.needsUpdate=true;
+cap.userData.body211={side,sign,N,K,rows:rows.map(r=>[r.y,r.z,r.end,r.x,r.valid])};
+return cap;
+}
 function seatChaserArches209(c,skin){
 const p=skin.attributes.position,ext=skin.attributes.aExt;
 const covers=[];c.kit?.traverse(m=>{if(m.userData.arch130)covers.push(m)});
@@ -619,6 +753,30 @@ if(hit>.60&&x>hit-.003){p.setX(i,side*(hit-.003));recessed++;}
 }
 g.userData.seat209=recessed;P.needsUpdate=true;g.computeBoundingSphere();g.computeBoundingBox();
 }
+}
+function orientPaintedArches211(c){
+if(c.def.id==='chaser')return;
+c.kit?.traverse(m=>{
+const data=m.userData.arch130||m.userData.arch160;if(!data||!m.geometry.index)return;
+const side=data.side??data.sx??(data.q%2===0?1:-1),g=m.geometry,P=g.attributes.position,N=g.attributes.normal,I=g.index.array;
+const group=g.groups.find(q=>q.materialIndex===0);if(!group||!N)return;
+const A=new THREE.Vector3(),B=new THREE.Vector3(),C=new THREE.Vector3(),U=new THREE.Vector3(),V=new THREE.Vector3();
+const face=(i)=>{A.fromBufferAttribute(P,I[i]);B.fromBufferAttribute(P,I[i+1]);C.fromBufferAttribute(P,I[i+2]);U.subVectors(B,A);V.subVectors(C,A);return U.cross(V);};
+let facing=0,area=0;
+for(let i=group.start;i<group.start+group.count;i+=3){const v=face(i);facing+=side*v.x;area+=Math.abs(v.x);}
+if(area>1e-8&&facing<-.60*area){
+for(let i=0;i<I.length;i+=3){const v=I[i+1];I[i+1]=I[i+2];I[i+2]=v;}
+g.index.needsUpdate=true;
+}
+const sums=new Float32Array(P.count*3);
+for(let i=group.start;i<group.start+group.count;i+=3){
+const f=face(i);if(f.x*side<=.25*f.length())continue;
+for(let j=0;j<3;j++){const k=I[i+j]*3;sums[k]+=f.x;sums[k+1]+=f.y;sums[k+2]+=f.z;}
+}
+let corrected=0;
+for(let i=0;i<P.count;i++){const k=i*3;A.set(sums[k],sums[k+1],sums[k+2]);if(A.lengthSq()<1e-16)continue;B.fromBufferAttribute(N,i);if(A.dot(B)<0){B.negate();N.setXYZ(i,B.x,B.y,B.z);corrected++;}}
+N.needsUpdate=true;g.userData.arch211={corrected,side};
+});
 }
 function ap1SeatRim206(c,g){
 const p=g.attributes.position,n=g.attributes.normal,a=g.attributes.aExt;
@@ -683,10 +841,11 @@ return shape-.083*endF-.084*endR;
 }
 function formWings179(c,meshes,studio=false){
 const id=c.def.id;
+if(id==='supra'&&typeof formSupra212==='function')return formSupra212(c,meshes,studio);
 const [door,front,rear,h,radius,slope,reach,rocker]={
 rx7:[.847,.025,.044,.874,.196,.031,1.87,.22],
 supra:[.859,.032,.045,.969,.218,.019,1.94,.18],
-s2000:[studio?.815:.749,studio?.052:.061,studio?.064:.038,.929,.221,.028,1.77,.21],
+s2000:[studio?.815:.787,studio?.052:.071,studio?.064:.067,.929,.221,.028,1.77,.21],
 chaser:[studio?.858:.829,.021,.025,.994,.182,.014,2.01,.157]
 }[id];
 const fade=(a,b,x)=>{const t=Math.max(0,Math.min(1,(x-a)/(b-a)));return t*t*(3-2*t)};
@@ -812,8 +971,32 @@ group.count+=ix.length;for(const q of g.groups.slice(1))q.start+=ix.length
 g.computeBoundingSphere();g.computeBoundingBox()
 }
 }
+function ap1RearWidth214(c,shells){
+const R=c.glbMesh.geometry.userData.axles4?.[1]??c.wheels[2].base.z;
+const sm=(a,b,x)=>{const u=Math.max(0,Math.min(1,(x-a)/(b-a)));return u*u*(3-2*u)};
+const f=(x,y,z)=>.043*Math.exp(-(((z-R)/.43)**2))*sm(.17,.34,y)*(1-sm(.845,.945,y))*sm(.52,.735,Math.abs(x));
+for(const g of shells){
+const p=g.attributes.position,n=g.attributes.normal,e=g.attributes.aExt,outer=g.groups.length?new Uint8Array(p.count):null;
+if(outer)for(const part of g.groups)if(!part.materialIndex)for(let j=part.start;j<part.start+part.count;j++)outer[g.index.getX(j)]=1;
+const keys=new Array(p.count),moves=new Map();
+for(let i=0;i<p.count;i++){
+const x=p.getX(i),y=p.getY(i),z=p.getZ(i),sg=Math.sign(x);
+if(Math.abs(x)<.51||y<.16||y>.95||Math.abs(z-R)>.95)continue;
+const key=[x,y,z].map(v=>Math.round(v*1e5)).join(':');keys[i]=key;
+if(outer?!outer[i]:e&&e.getX(i)<.37)continue;
+const d=f(x,y,z),h=.002;if(d<.00005)continue;
+moves.set(key,{d:sg*d,fx:sg*(f(x+h,y,z)-f(x-h,y,z))/(2*h),fy:sg*(f(x,y+h,z)-f(x,y-h,z))/(2*h),fz:sg*(f(x,y,z+h)-f(x,y,z-h))/(2*h)});
+}
+for(let i=0;i<p.count;i++){
+const m=moves.get(keys[i]);if(!m)continue;
+const x=p.getX(i)+m.d,a=n.getX(i)/Math.max(.5,1+m.fx),b=n.getY(i)-a*m.fy,d=n.getZ(i)-a*m.fz,L=Math.hypot(a,b,d)||1;
+p.setX(i,x);n.setXYZ(i,a/L,b/L,d/L);
+}
+p.needsUpdate=n.needsUpdate=true;g.computeBoundingSphere();g.computeBoundingBox();
+}
+}
 function flank08(id,studio){
-if(id==='chaser')return `
+if(id==='chaser'||id==='supra'&&typeof formSupra212==='function'||id==='rx7'&&typeof rx7Side212==='function')return `
  vec3 panel08=${studio?'formed08':'vOP'};float y08=panel08.y,z08=panel08.z,x08=abs(panel08.x);
  float flankWeight22=paintW*(1.-smoothstep(.015,.42,dmgW))*smoothstep(.60,.755,abs(vOP.x))*smoothstep(.20,.29,vOP.y)*(1.-smoothstep(.965,1.04,vOP.y))*(1.-smoothstep(2.035,2.24,abs(vOP.z)));
  float quarter22=0.;vec3 guide22=normal,rearGuide22=normal,bend25=vec3(0.);
@@ -871,8 +1054,11 @@ return `
   `:''}
   float quarter22=0.;
   vec3 rearGuide22=normal,bend25=vec3(0.);
+  ${id==='s2000'&&!studio?`// V217: preserve the physical wing crest through the general hood-normal pass.
+  vec3 apNative217=normal; float crest217=smoothstep(.43,.53,x08)*(1.-smoothstep(.755,.825,x08))*smoothstep(.70,.78,y08)*(1.-smoothstep(.93,.975,y08))*smoothstep(.48,.71,z08)*(1.-smoothstep(1.505,1.675,z08))*paintW*(1.-smoothstep(.015,.37,dmgW)); flankWeight22*=1.-.88*crest217;`:''}
   normal=normalize(mix(normal,guide22,flankWeight22*(1.-.115*smoothstep(.285,.38,y08)*(1.-smoothstep(.72,.79,y08)))));
   ${lidNormal09(id)}
+  ${id==='s2000'&&!studio?`normal=normalize(mix(normal,apNative217,crest217)); guide22=normalize(mix(guide22,apNative217,crest217)); flankWeight22*=1.-crest217;`:''}
   geometryNormal=normal;
  `
 }
@@ -1162,10 +1348,11 @@ function registerAxles13(c,shells){
 const front=c.wheels[0].base.z,rear=c.wheels[2].base.z;
 const delta=({chaser:2.73,s2000:2.4,supra:2.55,rx7:2.425}[c.def.id]-front+rear)/2;
 const sm=THREE.MathUtils.smoothstep;
+const fd220=c.def.id==='rx7'&&!!c.glbMesh.geometry.userData.rx7Fender160?.archFit220;
 const scan=c.glbMesh.userData.wheels.map(w=>({...w}));
 c.glbMesh.userData.wheels=scan;
 for(const g of new Set(shells)){
-if(g!==c.glbMesh.geometry)continue;
+if(g!==c.glbMesh.geometry&&!fd220)continue;
 const p=g.attributes.position,n=g.attributes.normal;
 for(let i=0;i<p.count;i++){
 const z=p.getZ(i),x=p.getX(i),y=p.getY(i),q=z>(front+rear)*.5;
@@ -1175,12 +1362,24 @@ if(weight)p.setZ(i,z+weight*shift)
 }
 p.needsUpdate=true;g.computeBoundingBox();g.computeBoundingSphere()
 }
+for(const parent of c.trim36||[])parent.traverse?.(m=>{
+const d=m.userData.body211;if(!d||!m.geometry)return;
+const g=m.geometry,p=g.attributes.position,n=g.attributes.normal,saved=n.array.slice();
+for(let j=1;j<=d.K;j++)for(let i=0;i<=d.N;i++){
+const k=j*(d.N+1)+i,z=p.getZ(k),x=p.getX(k),y=p.getY(k),q=z>(front+rear)*.5;
+const weight=(1-sm(Math.abs(z-(q?front:rear)),.455,.842))*sm(Math.abs(x),.365,.56)*(1-sm(y,.77,1.028))*sm(j/d.K,0,.7);
+if(weight)p.setZ(k,z+(q?delta:-delta)*weight);
+}
+p.needsUpdate=true;g.computeVertexNormals();
+for(let i=0;i<=d.N;i++)g.attributes.normal.setXYZ(i,saved[3*i],saved[3*i+1],saved[3*i+2]);
+g.attributes.normal.needsUpdate=true;g.computeBoundingBox();g.computeBoundingSphere();
+});
 c.wheels.forEach((w,i)=>{
 const dz=i<2?delta:-delta;
 w.pivot.position.z=w.base.z=scan[i].cz+=dz;
 const flare=c.flares38?.[i];if(flare)flare.cz+=dz;
 for(const o of new Set([...(flare?.parts||[]),...(c.archBacking136?.[i]||[])])){
-if(shells.includes(o.geometry)){o.geometry.translate(0,0,dz);o.geometry.computeBoundingSphere()}else o.position.z+=dz;
+if(shells.includes(o.geometry)){if(!fd220)o.geometry.translate(0,0,dz);o.geometry.computeBoundingSphere()}else o.position.z+=dz;
 if(o.userData.arch160)o.userData.arch160.cz+=dz;
 if(o.userData.jounceOpening203)o.userData.jounceOpening203.cz+=dz;
 }

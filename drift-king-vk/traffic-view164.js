@@ -56,6 +56,7 @@ if(y>hoodY-.17&&y<hoodY+.23&&t>hood&&t<.93&&a<.78&&nY>.34)return 5;
 return 0;
 }
 function partitionTraffic46(geo,ty){
+if(typeof trafficPartition224==='function')return trafficPartition224(geo,ty,trafficPanel46,trafficSeams46);
 const src=geo.index.array,ap=geo.attributes.position,an=geo.attributes.normal;
 const buckets=Array.from({length:6},()=>[]),remap=new Map(),orig=[],panels=[],idx=[];
 for(let i=0;i<src.length;i+=3){
@@ -216,6 +217,46 @@ default:return '';
 }
 }
 function trafficLampState172(lamps,brake,blink){const base=(brake?4:0)+(blink?8:0);return lamps.map(x=>Math.min(2.1,Math.max(0,x))+base)}
+const damageChannels272=['hit44','scar44','partA46','partB46','center46','crush65'];
+function intactBatch272(m,g){
+const n=m.count;
+if(!(n>0)||m.geometry!==g)return false;
+for(const k of damageChannels272){
+const a=g.attributes[k];
+if(!a?.isInstancedBufferAttribute||a.meshPerAttribute!==1||a.itemSize!==4||n>a.count||a.normalized)return false;
+const x=a.array;
+for(let i=0;i<4*n;i++)if(x[i]!==0)return false;
+}
+return true
+}
+function specializeRoad272(sh){
+let vs=sh.vertexShader,fs=sh.fragmentShader;
+for(const k of damageChannels272){
+const s='attribute vec4 '+k+';';
+if(vs.split(s).length!==2)return false;
+vs=vs.replace(s,'const vec4 '+k+'=vec4(0.);')
+}
+for(const k of ['vec4 vHit44','vec4 vScar44','float vHide46','float vPane46']){
+const s='varying '+k+';';
+if(fs.split(s).length!==2)return false;
+fs=fs.replace(s,'const '+k+'='+k.split(' ')[0]+'(0.);')
+}
+sh.vertexShader=vs;sh.fragmentShader=fs;return true
+}
+function selectRoad272(mat,use){
+if(!!mat.defines.DK_INTACT272===use)return;
+if(use)mat.defines.DK_INTACT272=1;else delete mat.defines.DK_INTACT272;
+mat.needsUpdate=true
+}
+function specializeParkUndamaged252(sh){
+let vs=sh.vertexShader,fs=sh.fragmentShader;
+const attrs=['hit44','lamps44','partA46','partB46','center46','crush65'];
+const vectors=['vHit44','vScar44','vLamps44'],scalars=['vHide46','vPane46'];
+for(const n of attrs){const a='attribute vec4 '+n+';';if(vs.split(a).length!==2)return false;vs=vs.replace(a,'const vec4 '+n+'=vec4(0.);')}
+for(const n of vectors){const a='varying vec4 '+n+';';if(fs.split(a).length!==2)return false;fs=fs.replace(a,'const vec4 '+n+'=vec4(0.);')}
+for(const n of scalars){const a='varying float '+n+';';if(fs.split(a).length!==2)return false;fs=fs.replace(a,'const float '+n+'=0.;')}
+sh.vertexShader=vs;sh.fragmentShader=fs;return true;
+}
 function trafficMaterial44(ty,map,wheelMap){
 const mat=new THREE.MeshPhysicalMaterial({map,metalness:.04,roughness:.47,clearcoat:1,clearcoatRoughness:.27,ior:1.51,reflectivity:.62,envMapIntensity:.85,side:THREE.DoubleSide});
 const restored164=FUSED69.has(ty.asset),park204=!!ty.park204;const trafficNight172={value:park204?0:1};mat.userData.trafficNight172=trafficNight172;
@@ -524,8 +565,10 @@ shader.fragmentShader=shader.fragmentShader.replace('#include <common>',`#includ
    material.clearcoatRoughness=mix(material.clearcoatRoughness,.074,paint164*(1.-wheel165)*(1.-clamp(scuff44+scraped44,0.,.85)));
   #endif
   `);
+if(park204&&MOB)specializeParkUndamaged252(shader);
+else if(!park204&&mat.defines?.DK_INTACT272)specializeRoad272(shader);
 };
-mat.customProgramCacheKey=()=>['traffic204',ty.asset,ty.L,ty.W,ty.H,park204?'park':'road'].join('-');
+mat.customProgramCacheKey=()=>['traffic204',ty.asset,ty.L,ty.W,ty.H,park204?(MOB?'park-static252':'park'):'road'].join('-');
 return mat;
 }
 function makeRiderGeometry76(mode,far=false){
@@ -606,7 +649,36 @@ function trafficMesh164(geo,tex,ty,wheelMap,n){
 const geometry=partitionTraffic46(geo,ty);
 for(const name of ['hit44','scar44','lamps44','partA46','partB46','center46','crush65','tint44'])geometry.setAttribute(name,new THREE.InstancedBufferAttribute(new Float32Array(n*4),4).setUsage(THREE.DynamicDrawUsage));
 const map=tex.clone();map.needsUpdate=true;
-const m=new THREE.InstancedMesh(geometry,trafficMaterial44(ty,map,wheelMap),n);m.frustumCulled=false;m.instanceMatrix.setUsage(THREE.DynamicDrawUsage);return m
+const m=new THREE.InstancedMesh(geometry,trafficMaterial44(ty,map,wheelMap),n);m.frustumCulled=false;m.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+if(MOB&&!m.receiveShadow){m.material.defines={...(m.material.defines||{}),DK_STATIC_NORECEIVE247:1};m.material.needsUpdate=true;m.onBeforeRender=guardRoadReceive248}
+return m
+}
+const trafficPanelDent237=new WeakMap();
+function prepareTrafficPanelDents237(geometry,ty,templates){
+if(!templates||ty.kind==='bike')return;
+const W=ty.W*.5,L=ty.L*.5,heavy=ty.kind==='truck'||ty.kind==='bus',end=heavy?1.90:1.22,side=heavy?.58:.52;
+const map=new Map();for(const [id,g] of templates){const a=g.attributes.position,q=new Float64Array(a.count*7);
+for(let i=0;i<a.count;i++){const k=i*7,x=a.getX(i),y=a.getY(i),z=a.getZ(i);
+q[k]=sstep(.12,.38,y)*(1-sstep(heavy?1.26:1.04,heavy?2.16:1.53,y));
+q[k+1]=1-sstep(.035,end,L-z);q[k+2]=1-sstep(.035,end,L+z);
+q[k+3]=1-sstep(.02,side,W-x);q[k+4]=1-sstep(.02,side,W+x);
+q[k+5]=.82+.18*Math.sin(y*18+z*2.7+x*3.1);q[k+6]=.57+.43*Math.cos(y*13-z*3.8+x*5.2);
+}map.set(id,{q,template:g,position:a,version:a.version});
+}trafficPanelDent237.set(geometry,map)
+}
+function dentDetachedTraffic237(source,id,g,ty,crush,center){
+const a=g.attributes.position,rec=trafficPanelDent237.get(source)?.get(id);
+if(!crush||!center||!rec||rec.template.attributes.position!==rec.position||rec.position.version!==rec.version||a.count*7!==rec.q.length){
+for(let i=0;i<a.count;i++){const p=trafficDent65(ty,a.getX(i),a.getY(i),a.getZ(i),crush,center);a.setXYZ(i,...p)}return false
+}
+const q=rec.q,W=ty.W*.5,L=ty.L*.5,heavy=ty.kind==='truck'||ty.kind==='bus',wr=W*.98+.16,zr=heavy?1.85:1.20;
+const cx=center[0]*W,cr=center[1]*W,cz=center[2]*L,cb=center[3]*L;
+const radial=(d,r)=>1-sstep(.12,1,Math.abs(d)/r);
+for(let i=0;i<a.count;i++){const k=i*7,x=a.getX(i),y=a.getY(i),z=a.getZ(i),gate=q[k],fold=q[k+5],buck=q[k+6];
+const f=q[k+1]*radial(x-cx,wr)*crush[0],r=q[k+2]*radial(x-cr,wr)*crush[1],l=q[k+3]*radial(z-cz,zr)*crush[2],b=q[k+4]*radial(z-cb,zr)*crush[3];
+const dz=gate*(-f+r)*fold,dx=gate*(-l+b)*fold,dy=gate*.205*(f+r+l+b)*buck;
+a.setXYZ(i,x+dx,y+dy,z+dz)
+}return true
 }
 function mnArray153(b,T){if(typeof b!=='string'){const bytes=b.slice();return new T(bytes.buffer)}const x=atob(b),a=new Uint8Array(x.length);for(let i=0;i<x.length;i++)a[i]=x.charCodeAt(i);return new T(a.buffer)}
 function mnDecode154(b,T,shape,code,count){

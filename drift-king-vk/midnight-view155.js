@@ -199,11 +199,13 @@ left:[
 dash:[.611,.025,.016],style:[.07,.94]
 },
 s2000:{
+openRoof249:true,
 front:[[0,46.6],[17,45.6],[35,43.2],[48,39.6],[55.6,35.6],[57.8,31.8],[57.2,25],[54.1,14.2],[51.8,8.5],[49.1,2.4],[46.7,-2.1],[44.5,-3.6],[37,-3.35],[28,-2.65],[15,-1.85],[0,-1.37]],
 f:[0,125.65,-.565,-.00024,.00232,.000042],
 dash:[.559,.019,.025],style:[.077,.79]
 }
 };
+if(typeof fitWindowPosts222==='function')fitWindowPosts222(glazing);
 function windowLoops(cfg){
 if(cfg.loops)return cfg.loops;
 const loops=[];
@@ -235,22 +237,21 @@ c.width=W;c.height=H;
 const ctx=c.getContext('2d',{willReadFrequently:true}),pixels=new Uint8Array(W*H*4);
 for(const {k,s,poly} of windowLoops(cfg)){
 const side=k>=2,scale=side?2:3;
+const rim218=typeof windowSurround218==='function'?windowSurround218(cfg,k,glazing):(side?2.75:2.1),pad218=Math.ceil(scale*rim218)+3;
 const px=(a,b)=>side?[512+2*(a+180),(s>0?0:512)+2*(b-65)]:[246+3*a,560+3*b];
 const points=poly.map(q=>px(...q)),xs=points.map(p=>p[0]),ys=points.map(p=>p[1]);
-const x=Math.floor(Math.min(...xs))-9,y=Math.floor(Math.min(...ys))-9,
-w=Math.ceil(Math.max(...xs))-x+10,h=Math.ceil(Math.max(...ys))-y+10;
+const x=Math.max(0,Math.floor(Math.min(...xs))-pad218),y=Math.max(0,Math.floor(Math.min(...ys))-pad218),w=Math.min(W,Math.ceil(Math.max(...xs))+pad218)-x,h=Math.min(H,Math.ceil(Math.max(...ys))+pad218)-y;
 ctx.clearRect(x,y,w,h);ctx.beginPath();
 points.forEach(([a,b],n)=>n?ctx.lineTo(a,b):ctx.moveTo(a,b));ctx.closePath();
 ctx.fillStyle=ctx.strokeStyle='#fff';ctx.fill();ctx.lineJoin='round';
 const inner=ctx.getImageData(x,y,w,h).data;
 ctx.lineWidth=2*scale*(side?.32:k===0?.85:.57);ctx.stroke();
 const outer=ctx.getImageData(x,y,w,h).data;
-ctx.lineWidth=2*scale*(side?2.75:2.1);ctx.stroke();
-const surround=ctx.getImageData(x,y,w,h).data;
+const soft=new Uint8Array(w*h);for(const [f,v] of [[1,.028],[.82,.065],[.64,.112],[.46,.162],[.29,.22]]){ctx.clearRect(x,y,w,h);ctx.lineWidth=2*scale*rim218*f;ctx.stroke();const band=ctx.getImageData(x,y,w,h).data;for(let i=0;i<soft.length;i++)soft[i]=Math.max(soft[i],Math.round(v*band[i*4+3]));}
 for(let j=0;j<h;j++)for(let i=0;i<w;i++){
 const off=4*((j+y)*W+x+i)+(k%2),src=(j*w+i)*4+3;
 pixels[off]=Math.max(pixels[off],inner[src]);
-pixels[off+2]=Math.max(pixels[off+2],outer[src],Math.round(.22*surround[src]));
+pixels[off+2]=Math.max(pixels[off+2],outer[src],soft[j*w+i]);
 }
 }
 const tex=new THREE.DataTexture(pixels,W,H);
@@ -359,10 +360,10 @@ title(s.kind==='te37'?'RAYS':s.kind==='meister'?'MEISTER S1':s.kind==='sp1'?'SP1
 title('MID NIGHT / LIMITED SERIES',199,25,s.kind==='te37'?'#303b42':'#34404a',468,4);title('JAPAN / MOTORSPORT',228,12,s.kind==='te37'?'#303b42':'#34404a',420,3);
 const t=new T.CanvasTexture(cv);t.encoding=T.sRGBEncoding;t.anisotropy=4;t.needsUpdate=true;MN_RIM_ATLAS159.set(style,t);return t
 }
-function mnRimGeometry158(style,R,hw,lugs,distant163=false){
+function mnRimGeometry158(style,R,hw,lugs,distant163=false,rimR217=null){
 const T=THREE,s=mnRimSpec158(style);if(!s)return null;
-const key=[style,R.toFixed(5),hw.toFixed(5),lugs,distant163?1:0].join(':');if(MN_RIM_CACHE158.has(key))return MN_RIM_CACHE158.get(key);
-const tau=2*Math.PI,rr=R-.105,yLip=hw*.96,deep=Math.min(s.deep,hw*.6),faceY=yLip-deep,
+const key=[style,R.toFixed(5),hw.toFixed(5),lugs,distant163?1:0,rimR217?.toFixed(5)||'legacy'].join(':');if(MN_RIM_CACHE158.has(key))return MN_RIM_CACHE158.get(key);
+const tau=2*Math.PI,rr=rimR217??(R-.105),yLip=hw*.96,deep=Math.min(s.deep,hw*.6),faceY=yLip-deep,
 hubY=faceY-(s.kind==='te37'?.037:s.kind==='meister'?.023:s.kind==='sp1'?.020:.012);
 const face=[],lip=[],barrel=[],bright=[],dark=[],marks=[];
 const lathe=(pts,arr,segments=56,dx=0,dz=0)=>{const g=new T.LatheGeometry(pts.map(v=>new T.Vector2(v[0],v[1])),distant163?Math.max(8,Math.ceil(segments*.53)):segments);if(dx||dz)g.translate(dx,0,dz);arr.push(g)};
@@ -444,8 +445,8 @@ const result={parts,hubY,rotorY:hubY-.052,rr,lugCount:lugs,spokeCount:s.kind==='
 if(MN_RIM_CACHE158.size>40)MN_RIM_CACHE158.delete(MN_RIM_CACHE158.keys().next().value);
 MN_RIM_CACHE158.set(key,result);return result
 }
-function mnRimBuild158(parent,style,R,hw,lugs,color,env,faceMat=null){
-const T=THREE,s=mnRimSpec158(style),g=mnRimGeometry158(style,R,hw,lugs);if(!s||!g)return null;
+function mnRimBuild158(parent,style,R,hw,lugs,color,env,faceMat=null,rimR217=null){
+const T=THREE,s=mnRimSpec158(style),g=mnRimGeometry158(style,R,hw,lugs,false,rimR217);if(!s||!g)return null;
 const linear=x=>new T.Color(x).convertSRGBToLinear(),mat=(x,r,m)=>new T.MeshPhysicalMaterial({color:linear(x),roughness:r,metalness:m,envMap:env,envMapIntensity:1.55,clearcoat:.32,clearcoatRoughness:.16,side:T.DoubleSide});
 const f=faceMat||mat(color||s.color,s.rough,.82);f.roughness=s.rough;f.metalness=s.kind==='te37'?.70:.84;f.clearcoat=s.kind==='te37'?.29:.48;f.clearcoatRoughness=.19;f.side=T.DoubleSide;
 const machined=mnMachined159(),polish=mat('#d6dde3',.18,.95);polish.roughnessMap=machined;

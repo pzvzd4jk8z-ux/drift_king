@@ -202,6 +202,21 @@ fragmentShader: `#include <common>
 					float fSigma = float(SIGMA);
 					float weightSum = gaussianPdf(0.0, fSigma);
 					vec3 diffuseSum = texture2D( colorTexture, vUv).rgb * weightSum;
+					// These bloom targets use linear filtering and clamp-to-edge.
+					// At equal source/destination size, adjacent Gaussian taps
+					// are exactly represented by a weighted bilinear sample.
+					// The horizontal lower-mip passes downsample a larger input;
+					// their tap spacing differs, hence the original sampling there.
+					if( direction.y > 0.5 || KERNEL_RADIUS == 3 ){
+						for( int i = 1; i < KERNEL_RADIUS; i += 2 ){
+							float x=float(i),w1=gaussianPdf(x,fSigma),w2=gaussianPdf(x+1.0,fSigma);
+							float w=w1+w2;
+							vec2 uvOffset=direction*invSize*(x+w2/w);
+							vec3 sample1=texture2D(colorTexture,vUv+uvOffset).rgb;
+							vec3 sample2=texture2D(colorTexture,vUv-uvOffset).rgb;
+							diffuseSum+=(sample1+sample2)*w;weightSum+=2.0*w;
+						}
+					}else{
 					for( int i = 1; i < KERNEL_RADIUS; i ++ ) {
 						float x = float(i);
 						float w = gaussianPdf(x, fSigma);
@@ -210,6 +225,7 @@ fragmentShader: `#include <common>
 						vec3 sample2 = texture2D( colorTexture, vUv - uvOffset).rgb;
 						diffuseSum += (sample1 + sample2) * w;
 						weightSum += 2.0 * w;
+					}
 					}
 					gl_FragColor = vec4(diffuseSum/weightSum, 1.0);
 				}`
